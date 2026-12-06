@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { links } from '../data/content';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap f-inner">
+    <p class="f-big" aria-hidden="true">Prabhav<span class="serif grad-text"> Kanneganti</span></p>
+    <div class="f-row">
+      <p>© {year} Prabhav Kanneganti. Built with Astro and a little WebGL.</p>
+      <ul role="list" class="f-links">
+        <li><a class="link-u" href={`mailto:${links.email}`}>Email</a></li>
+        <li><a class="link-u" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="link-u" href={links.github} target="_blank" rel="noopener">GitHub</a></li>
+        <li><a class="link-u" href={links.kaggle} target="_blank" rel="noopener">Kaggle</a></li>
+        <li><a href="#top" class="f-top" aria-label="Back to top"><Icon name="arrow-up" /></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { position: relative; z-index: var(--z-content); border-top: 1px solid var(--line); padding: 3rem 0 2rem; overflow: hidden; }
+  .f-inner { display: grid; gap: 2rem; }
+  .f-big { font-size: clamp(2.6rem, 11vw, 10rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; white-space: nowrap; }
+  .f-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); font-size: 0.9rem; }
+  .f-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; }
+  .f-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
+  .f-top { width: 44px; justify-content: center; border-radius: 50%; border: 1px solid var(--line-strong); }
+  .f-top :global(svg) { width: 18px; height: 18px; }
+  @media (max-width: 560px) { .f-big { white-space: normal; } }
+</style>

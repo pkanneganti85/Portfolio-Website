@@ -11,8 +11,7 @@ We are building a new, visually ambitious version on the `redesign` branch.
 - Never publish the phone number.
 
 ## Design direction
-- Look at the screenshots in `references/` before designing. Match their level of craft, not their exact layout.
-- Starting idea, which Prabhav can override: lightning blue + storm-grey clouds, atmospheric, depth/3D, a stylized Greek feel. Over-the-top visuals are welcome; this is a personal site.
+- The earlier storm / lightning / Greek direction was dropped (Dec 2026). Current direction: dark cinematic + bold playful, warm ember palette (amber, orange, coral, mint accent), Space Grotesk + Instrument Serif italic + JetBrains Mono, interactive WebGL particle orb in the hero. See `references/NOTES.md` and the tokens in `src/styles/global.css`.
 - Avoid generic AI-site defaults: purple gradients, Inter-on-white hero + three feature cards, emoji icons, buzzword slogans.
 
 ## Non-negotiables for a recruiter-facing site
@@ -23,6 +22,5 @@ We are building a new, visually ambitious version on the `redesign` branch.
 - Keep the old-URL fallback (`404.html`) or an equivalent.
 
 ## Deploying
-- Plain HTML/CSS/JS: GitHub Pages serves the repo root as is, so nothing extra is needed.
-- With a build step (Vite, React, Three.js via npm, etc.): add `.github/workflows/deploy.yml` that builds and deploys with `actions/deploy-pages`. Put `CNAME` in `public/` so it lands in the build output. Prabhav then switches Settings → Pages → Source to "GitHub Actions" at merge time.
+- The site is Astro (build step): `.github/workflows/deploy.yml` that builds and deploys with `actions/deploy-pages`. Put `CNAME` in `public/` so it lands in the build output. Prabhav then switches Settings → Pages → Source to "GitHub Actions" at merge time.
 - Preview locally (`npx vite` or `python3 -m http.server`) and check desktop plus a 390px-wide phone view before calling anything done.

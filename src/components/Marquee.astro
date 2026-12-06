@@ -1,0 +1,27 @@
+---
+// Decorative kinetic band. Hidden from assistive tech: the same words appear in Skills and Experience.
+const words = ['Datasets', 'Evaluation', 'Backend', 'Python', 'pandas', 'React', 'Firebase', 'Process mining', 'Java', 'Jupyter'];
+const row = [...words, ...words];
+---
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    {row.map((w, i) => (
+      <span class={i % 3 === 1 ? 'w serif' : 'w'}>{w}<svg class="star" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    position: relative; z-index: var(--z-content); overflow: hidden; padding: 1.4rem 0;
+    border-block: 1px solid var(--line); background: var(--bg);
+    transform: rotate(-1.5deg) scale(1.03); margin-block: 1rem;
+  }
+  .track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .w { display: inline-flex; align-items: center; gap: 2rem; padding-right: 2rem; font-size: clamp(2rem, 5vw, 4rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+  .w.serif { color: var(--amber); font-weight: 400; }
+  .star { width: 0.45em; height: 0.45em; color: var(--coral); flex: none; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+</style>

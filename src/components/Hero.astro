@@ -1,0 +1,223 @@
+---
+import Icon from './Icon.astro';
+import { links } from '../data/content';
+const first = 'Prabhav'.split('');
+const last = 'Kanneganti'.split('');
+---
+<section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+  <div class="hero-bg" aria-hidden="true">
+    <div class="glow"></div>
+    <canvas class="particles" data-particles></canvas>
+    <div class="streaks">
+      <i style="--y:31%;--w:38vw;--t:7s;--d:-1s"></i>
+      <i style="--y:46%;--w:22vw;--t:5.5s;--d:-3.2s"></i>
+      <i style="--y:58%;--w:30vw;--t:8s;--d:-5s"></i>
+      <i style="--y:71%;--w:18vw;--t:6.4s;--d:-2.4s"></i>
+    </div>
+  </div>
+
+  <div class="hero-inner wrap" data-hero-content>
+    <p class="tag hero-tag">
+      <span class="dot" aria-hidden="true"></span>
+      AI @ Purdue <span aria-hidden="true">·</span> Class of 2029
+    </p>
+
+    <h1 id="hero-title" class="name" data-kinetic aria-label="Prabhav Kanneganti">
+      <span class="line" aria-hidden="true">
+        {first.map((c, i) => <span class="ch" style={`--i:${i}`}>{c}</span>)}
+      </span>
+      <span class="line line-2" aria-hidden="true">
+        {last.map((c, i) => <span class="ch" style={`--i:${i + first.length}`}>{c}</span>)}
+      </span>
+    </h1>
+
+    <div class="hero-bottom">
+      <p class="lede">
+        I study Artificial Intelligence at Purdue and work on the
+        <span class="serif grad-text">data side</span> of machine learning: datasets, evaluation,
+        and the backend that ties it together.
+      </p>
+      <div class="hero-meta">
+        <dl class="facts">
+          <div><dt>Now</dt><dd>Undergraduate Researcher, healthcare chatbot memory</dd></div>
+          <div><dt>Open to</dt><dd>Summer 2027 internships &amp; research in ML, data, backend</dd></div>
+        </dl>
+        <div class="ctas">
+          <a class="btn btn-primary" href={`mailto:${links.email}`} data-magnetic>
+            <Icon name="mail" /> Email me
+          </a>
+          <a class="btn btn-ghost" href="#experience" data-magnetic>
+            See experience <Icon name="arrow-down" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+    <span class="tag">Scroll</span><span class="bar" aria-hidden="true"></span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative; min-height: 100svh; display: flex; align-items: flex-end;
+    padding: 7rem 0 clamp(3rem, 7vh, 5rem); overflow: hidden; isolation: isolate;
+  }
+  .hero-bg { position: absolute; inset: 0; z-index: var(--z-canvas); pointer-events: none; }
+  .glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(40% 50% at 72% 40%, rgba(255, 122, 47, 0.22), transparent 70%),
+      radial-gradient(30% 40% at 82% 62%, rgba(255, 90, 95, 0.16), transparent 70%),
+      radial-gradient(60% 60% at 20% 110%, rgba(255, 181, 71, 0.10), transparent 70%);
+  }
+  .particles { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s var(--ease-out); }
+  .particles.is-on { opacity: 1; }
+  .hero::after { /* vignette into page */
+    content: ''; position: absolute; inset: auto 0 0 0; height: 30%; z-index: var(--z-canvas);
+    background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none;
+  }
+  .streaks i {
+    position: absolute; left: 0; top: var(--y); width: var(--w); height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 214, 160, 0.9) 85%, #fff);
+    box-shadow: 0 0 12px rgba(255, 181, 71, 0.8);
+    transform: translateX(-110%); opacity: 0;
+    animation: streak var(--t) var(--ease-out) infinite; animation-delay: var(--d);
+  }
+  .streaks i::after { content: ''; position: absolute; right: -2px; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 4px rgba(255, 181, 71, 0.9); }
+  @keyframes streak {
+    0% { transform: translateX(-110%); opacity: 0; }
+    10% { opacity: 1; }
+    45% { opacity: 0.9; }
+    60%, 100% { transform: translateX(120vw); opacity: 0; }
+  }
+
+  .hero-inner { position: relative; z-index: var(--z-content); display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); will-change: transform; }
+  .hero-tag { color: var(--text); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(155, 242, 200, 0.6); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(155, 242, 200, 0); } 100% { box-shadow: 0 0 0 0 rgba(155, 242, 200, 0); } }
+
+  .name {
+    font-size: var(--step-hero); line-height: 0.86; letter-spacing: -0.055em; font-weight: 600;
+    display: grid; margin-left: -0.05em;
+  }
+  .line { display: block; white-space: nowrap; }
+  .line-2 { padding-left: clamp(0rem, 8vw, 9rem); }
+  .ch {
+    display: inline-block; font-variation-settings: 'wght' var(--w, 600);
+    transform: translate3d(0, var(--ty, 0), 0);
+    transition: font-variation-settings 380ms var(--ease-out), color 380ms;
+  }
+  .line-2 .ch:nth-child(n) { color: var(--text); }
+  :global(.js-motion) .ch { animation: ch-in 900ms var(--ease-out) backwards; animation-delay: calc(120ms + var(--i) * 28ms); }
+  @keyframes ch-in { from { opacity: 0; transform: translate3d(0, 0.5em, 0) rotate(6deg); filter: blur(6px); } }
+  .ch.hot { color: var(--amber); }
+
+  .hero-bottom { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
+  .lede { font-size: var(--step-2); line-height: 1.3; letter-spacing: -0.02em; max-width: 30ch; }
+  .lede .serif { font-size: 1.12em; }
+  .hero-meta { display: grid; gap: 1.5rem; justify-items: start; }
+  .facts { display: grid; gap: 0.75rem; }
+  .facts div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: baseline; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+  .facts dt { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); }
+  .facts dd { color: var(--muted); font-size: 0.98rem; line-height: 1.45; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  :global(.js-motion) .hero-tag, :global(.js-motion) .hero-bottom > * { animation: fade-up 900ms var(--ease-out) backwards; }
+  :global(.js-motion) .hero-tag { animation-delay: 60ms; }
+  :global(.js-motion) .lede { animation-delay: 180ms; }
+  :global(.js-motion) .hero-meta { animation-delay: 300ms; }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } }
+
+  .scroll-cue { position: absolute; right: var(--gutter); bottom: 2rem; z-index: var(--z-content); display: grid; justify-items: center; gap: 0.6rem; min-width: 44px; }
+  .scroll-cue .tag { writing-mode: vertical-rl; font-size: 0.68rem; }
+  .scroll-cue .bar { width: 1px; height: 54px; background: linear-gradient(var(--amber), transparent); transform-origin: top; animation: cue 2.2s var(--ease-out) infinite; }
+  @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  @media (max-width: 860px) {
+    .hero { align-items: flex-end; padding-top: 6rem; }
+    .hero-bottom { grid-template-columns: 1fr; }
+    .line-2 { padding-left: 0; }
+    .scroll-cue { display: none; }
+    .glow { background: radial-gradient(70% 45% at 60% 28%, rgba(255, 122, 47, 0.24), transparent 70%), radial-gradient(50% 40% at 30% 40%, rgba(255, 90, 95, 0.14), transparent 70%); }
+  }
+  @media (max-width: 420px) {
+    .facts div { grid-template-columns: 4.6rem 1fr; gap: 0.75rem; }
+    .ctas .btn { flex: 1 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .streaks { display: none; }
+  }
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  const content = document.querySelector<HTMLElement>('[data-hero-content]')!;
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-particles]')!;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // ----- Particle field: load after the page is interactive, never blocking LCP -----
+  const start = () => {
+    import('../scripts/particles').then(({ initParticles }) => {
+      initParticles(canvas, hero, { reduced, finePointer });
+    }).catch(() => { /* static glow stays as fallback */ });
+  };
+  const idle = (cb: () => void) =>
+    'requestIdleCallback' in window ? (window as any).requestIdleCallback(cb, { timeout: 2500 }) : setTimeout(cb, 1200);
+  if (document.readyState === 'complete') idle(start);
+  else window.addEventListener('load', () => idle(start), { once: true });
+
+  // ----- Kinetic name: letters near the cursor get heavier and lift -----
+  if (finePointer && !reduced) {
+    const chars = Array.from(document.querySelectorAll<HTMLElement>('[data-kinetic] .ch'));
+    let centers: { x: number; y: number }[] = [];
+    let mx = -9999, my = -9999, raf = 0, active = false;
+    const measure = () => {
+      centers = chars.map((c) => {
+        const r = c.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      });
+    };
+    const frame = () => {
+      raf = 0;
+      const R = Math.max(160, window.innerWidth * 0.14);
+      chars.forEach((c, i) => {
+        const p = centers[i];
+        const d = Math.hypot(mx - p.x, my - p.y);
+        const k = Math.max(0, 1 - d / R);
+        const e = k * k * (3 - 2 * k);
+        // 600 at rest, down to 300 right under the cursor: the name "breathes" around the pointer.
+        c.style.setProperty('--w', String(Math.round(600 - 300 * e)));
+        c.style.setProperty('--ty', `${(-0.06 * e).toFixed(3)}em`);
+        c.classList.toggle('hot', e > 0.55);
+      });
+    };
+    hero.addEventListener('pointerenter', () => { active = true; measure(); });
+    hero.addEventListener('pointermove', (e) => {
+      if (!active) { active = true; measure(); }
+      mx = e.clientX; my = e.clientY;
+      if (!raf) raf = requestAnimationFrame(frame);
+    });
+    hero.addEventListener('pointerleave', () => { mx = my = -9999; active = false; if (!raf) raf = requestAnimationFrame(frame); });
+    window.addEventListener('resize', () => { if (active) measure(); });
+    window.addEventListener('scroll', () => { if (active) measure(); }, { passive: true });
+  }
+
+  // ----- Scroll-out: hero content drifts up and fades as you leave -----
+  if (!reduced) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const h = hero.offsetHeight;
+      const y = Math.min(window.scrollY, h);
+      if (y >= h) return;
+      const p = y / h;
+      content.style.transform = `translate3d(0, ${(-y * 0.18).toFixed(1)}px, 0)`;
+      content.style.opacity = String(1 - p * 0.9);
+      canvas.style.transform = `translate3d(0, ${(y * 0.25).toFixed(1)}px, 0) scale(${1 + p * 0.15})`;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  }
+</script>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page moved | Prabhav Kanneganti" description="This page moved. The site is now one page." noindex>
+  <main id="main" class="nf">
+    <p class="tag">[ No signal ]</p>
+    <h1 class="nf-code" aria-label="404">404</h1>
+    <p class="nf-copy">This page moved. The site is one page now, so I'm taking you home in a few seconds.</p>
+    <a class="btn btn-primary" href="/">Go to the homepage</a>
+  </main>
+</Base>
+
+<script is:inline>
+  // Old URLs (e.g. /projects.html) land here: send visitors home.
+  setTimeout(function () { window.location.replace('/'); }, 5000);
+</script>
+
+<style>
+  .nf {
+    min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 1.5rem;
+    padding: 2rem var(--gutter); text-align: center;
+    background: radial-gradient(60% 50% at 50% 50%, rgba(255, 90, 95, 0.18), transparent 70%), var(--bg);
+  }
+  .nf-code {
+    font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em;
+    font-size: clamp(8rem, 32vw, 22rem); line-height: 0.85;
+    color: #fff8ef;
+    text-shadow: -0.03em 0 0 rgba(255, 60, 90, 0.85), 0.03em 0 0 rgba(80, 160, 255, 0.75), 0 0 0.25em rgba(255, 181, 71, 0.5);
+    animation: jitter 3s steps(1) infinite;
+  }
+  @keyframes jitter {
+    0%, 92%, 100% { transform: none; }
+    94% { transform: translateX(-4px) skewX(-4deg); }
+    96% { transform: translateX(3px); }
+  }
+  .nf-copy { max-width: 38ch; color: var(--muted); font-size: var(--step-1); }
+</style>
