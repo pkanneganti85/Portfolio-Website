@@ -1,271 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <title>Prabhav Kanneganti</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: steelblue;
-            color: white;
-        }
-
-        header {
-            background-color: steelblue;
-            color: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1em 2em;
-        }
-
-        header nav a {
-            color: white;
-            margin: 0 15px;
-            text-decoration: none;
-            font-size: 20px;
-
-            font-family: 'Times New Roman', Times, serif;
-        }
-
-        .hero {
-            display: flex;
-            align-items: center;
-            padding: 40px;
-            flex-wrap: wrap;
-        }
-
-        .image-container {
-            width: 260px;
-            height: 335px;
-            background-color: #0072bc;
-            border-radius: 130px 130px 0 0;
-            overflow: hidden;
-            margin-right: 40px;
-            margin-left: 170px;
-        }
-
-        .image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .hero h1 {
-            font-size: 36px;
-            line-height: 1.6;
-            text-align: justify;
-            margin: 0;
-            max-width: 800px;
-        }
-
-        .intro {
-            padding: 0 40px;
-            display: flex;
-            justify-content: flex-start;
-        }
-
-        .intro-header {
-            display: flex;
-            align-items: flex-start;
-            gap: 40px;
-            justify-content: space-between;
-            width: 100%;
-        }
-
-        .intro h1 {
-            font-size: 22px;
-            margin: 0;
-            white-space: nowrap;
-            margin-left: 500px;
-        }
-
-        .intro-text {
-            font-size: 24px;
-            line-height: 1.8;
-            text-align: justify;
-            flex: 1;
-            font-family: 'Times New Roman', Times, serif
-        }
-
-        .gallery {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            padding: 40px;
-            gap: 20px;
-        }
-
-        .gallery img {
-            width: 450px;
-            height: 450px;
-            border-radius: 10px;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-            /* smooth animation */
-        }
-
-        /* Zigzag effect */
-        .gallery img:nth-child(odd) {
-            transform: translateY(-20px);
-        }
-
-        .gallery img:nth-child(even) {
-            transform: translateY(20px);
-        }
-
-        .quote-section {
-            background-color: white;
-            color: steelblue;
-            text-align: center;
-            padding: 80px 20px;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        .quote-author {
-            margin-top: 20px;
-            font-size: 14px;
-            font-weight: normal;
-        }
-
-        .arrow-buttons {
-            display: flex;
-            justify-content: space-between;
-            padding: 20px 40px;
-            background-color: white;
-        }
-
-        .arrow-buttons button {
-            background-color: cornflowerblue;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 36px;
-            height: 36px;
-            font-size: 18px;
-            cursor: pointer;
-        }
-
-        .footer {
-            background-color: lightsteelblue;
-            text-align: center;
-            padding: 30px 20px;
-            color: white;
-            font-size: 14px;
-        }
-
-        .footer p {
-            margin: 8px 0;
-        }
-
-        .footer a {
-            color: white;
-            text-decoration: underline;
-        }
-
-        iframe {
-            border: none;
-            margin-top: 20px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prabhav Kanneganti | AI at Purdue</title>
+  <meta name="description" content="Prabhav Kanneganti, Artificial Intelligence student at Purdue University (Class of 2029). Research, projects, and experience in ML data, evaluation, and backend work.">
+  <meta property="og:title" content="Prabhav Kanneganti | AI at Purdue">
+  <meta property="og:description" content="Artificial Intelligence student at Purdue. ML data, evaluation, and backend.">
+  <meta property="og:image" content="https://prabhavkanneganti.com/assets/img/headshot.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1622'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%236fa8dc'>PK</text></svg>">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-    <header>
-        <a href="/" style="text-decoration: none; color: white; font-size: 30px; font-weight: bold;">
-            Prabhav Kanneganti
-        </a>
-        <nav>
-            <a href="Contact.HTML">Contact</a>
-            <a href="Athletics.html">Athletics</a>
-            <a href="Projects.HTML">Projects and Technology</a>
-            <a href="Resume.HTML">Resume</a>
-            <a href="Resources.HTML">Resources</a>
-            <a href="mailto:pkanneganti08@gmail.com">📧</a>
-            <a href="https://www.linkedin.com/in/prabhavkanneganti/"><b>in</b></a>
-        </nav>
-    </header>
-
-    <section class="hero">
-        <div class="image-container">
-            <img src="pk.jpg" alt="Profile" />
-        </div>
-        <h1>
-            I am a Junior (soon to be senior) at North Hunterdon High School with a strong passion for Computer Science / AI, Sports, Music, and
-            Community Service.
-        </h1>
-    </section>
-    <section class="intro">
-        <div class="intro-header">
-            <h1>Intro</h1>
-            <div class="intro-text">
-                I was raised in Clinton Township, New Jersey, in a home grounded in music, spirituality, and a strong
-                work ethic, inspired by my parents
-                careers in the IT industry. From an early age, I developed a deep appreciation for technology,
-                computers, sports, and music—interests
-                that continue to shape my personal and professional aspirations.
-                Throughout elementary and middle school, I was actively involved in basketball and soccer, earning
-                medals in youth basketball tournaments hosted by High Bridge Township. During this time,
-                my enthusiasm for video games also sparked a growing interest in game design and development, which
-                ultimately led to my passion for computer science.
-                At North Hunterdon High School, I joined the cross country and track teams, further strengthening my
-                commitment to athletics while continuing to
-                pursue my passion for Computers. As a member and leader of the Computer Science Club, I have
-                created games and problem-solving activities, organized awareness sessions on Python programming, AI ChatGPT and its safety for members 
-                and actively participated in hackathons and coding challenges, won the 1st place awards.
-                I am particularly passionate about AI, web design projects and regularly engage in community service
-                initiatives.
-            </div>
-    </section>
-
-    <section class="gallery">
-        <img src="image28.jpeg" alt="Prabhav Kanneganti">
-        <img src="image32.jpeg" alt="Prabhav Kanneganti">
-        <img src="IMG_6144.jpg" alt="Prabhav Kanneganti">
-    </section>
-
-    <section class="quote-section" id="quoteBox">
-        <div id="quoteText">"Reach for the stars so if you fall you land on a cloud"</div>
-        <div class="quote-author" id="quoteAuthor">Kanye West</div>
-    </section>
-
-    <div class="arrow-buttons">
-        <button onclick="prevQuote()">&larr;</button>
-        <button onclick="nextQuote()">&rarr;</button>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">Prabhav Kanneganti</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav" class="nav">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <footer class="footer">
-        <p><b>Prabhav Kanneganti</b></p>
-        <p><u><i>Current song on repeat:</i></u></p>
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/hwBySTM4Ngs?si=Ab7Xd9zLx2xMJw-3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>    </footer>
-    <script>
-        const quotes = [
-            { text: "Reach for the stars so if you fall you land on a cloud", author: "Kanye West" },
-            { text: "The only limit to our realization of tomorrow is our doubts of today", author: "Franklin D. Roosevelt" },
-            { text: "Believe you can and you're halfway there", author: "Theodore Roosevelt" }
-        ];
+  <main id="top">
 
-        let current = 0;
-        function updateQuote() {
-            document.getElementById("quoteText").textContent = `"${quotes[current].text}"`;
-            document.getElementById("quoteAuthor").textContent = quotes[current].author;
-        }
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="eyebrow">Artificial Intelligence · Purdue University · Class of 2029</p>
+        <h1>I work on the data side of machine learning.</h1>
+        <p class="lede">
+          I'm a first-year AI major at Purdue. I'm most interested in the parts of ML that decide whether a
+          model actually works: the datasets, the evaluation, and the backend that ties it together.
+          Right now that means undergraduate research on a healthcare chatbot and building features for a
+          student app with ACM SIGAPP.
+        </p>
+        <div class="hero-links">
+          <a class="btn btn-primary" href="mailto:pkannega@purdue.edu">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/prabhavkanneganti/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/pkanneganti85" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/img/headshot.jpg" alt="Headshot of Prabhav Kanneganti" width="675" height="900">
+      </div>
+    </section>
 
-        function nextQuote() {
-            current = (current + 1) % quotes.length;
-            updateQuote();
-        }
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section wrap">
+      <h2 class="section-title">Experience</h2>
 
-        function prevQuote() {
-            current = (current - 1 + quotes.length) % quotes.length;
-            updateQuote();
-        }
-    </script>
+      <div class="timeline">
+        <article class="role">
+          <div class="role-head">
+            <div>
+              <h3>Undergraduate Researcher</h3>
+              <p class="org">Personalized Healthcare Chatbot Team · Purdue University</p>
+            </div>
+            <p class="dates">Dec 2026 – Present</p>
+          </div>
+          <p>
+            HCI research team building a personalized healthcare chatbot with long-term user memory.
+            I evaluate how reliably that memory works, design test cases for persona-fact accuracy, and
+            support the backend memory systems.
+          </p>
+          <ul class="tags"><li>LLMs</li><li>Evaluation</li><li>Test design</li><li>Backend</li></ul>
+        </article>
 
+        <article class="role">
+          <div class="role-head">
+            <div>
+              <h3>Software Development Contributor</h3>
+              <p class="org">Purdue ACM SIGAPP · BoilerCrib</p>
+            </div>
+            <p class="dates">Sep 2026 – Present</p>
+          </div>
+          <p>
+            BoilerCrib is a Purdue housing platform with pricing, maps, and student reviews. I'm building
+            its bug report feature: I built the backend endpoint (covered by a 20-case test script) and
+            the JavaScript report form, and fixed the shared login and API auth handling.
+          </p>
+          <ul class="tags"><li>Backend APIs</li><li>JavaScript</li><li>Testing</li><li>GitHub PRs</li></ul>
+        </article>
+
+        <article class="role">
+          <div class="role-head">
+            <div>
+              <h3>Fintech Intern</h3>
+              <p class="org">Breakthrough Life Sciences · Princeton, NJ</p>
+            </div>
+            <p class="dates">Jul 2025 – Sep 2026</p>
+          </div>
+          <p>
+            I worked with the Celonis and AI teams on process mining, data analytics, and AI-driven
+            process improvement. I used Celonis to help identify duplicate invoices, and supported data
+            analysis and process-optimization simulations.
+          </p>
+          <ul class="tags"><li>Celonis</li><li>Process mining</li><li>Data analytics</li></ul>
+        </article>
+
+        <article class="role">
+          <div class="role-head">
+            <div>
+              <h3>Digital Product Developer Intern</h3>
+              <p class="org">STEM.E Youth Career Development Program (nonprofit)</p>
+            </div>
+            <p class="dates">Apr 2025 – Mar 2026</p>
+          </div>
+          <p>
+            I built a React + Firebase ticketing component for the nonprofit's volunteer app, with ticket
+            creation, editing, search, pagination, and filtering. I also implemented three-level role-based
+            access with Discord OAuth, and shipped my code through GitHub pull requests.
+          </p>
+          <ul class="tags"><li>React</li><li>Firebase</li><li>OAuth</li><li>Role-based access</li></ul>
+          <p class="links"><a href="https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app" target="_blank" rel="noopener">Project repo →</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section wrap">
+      <h2 class="section-title">Projects</h2>
+      <div class="cards">
+
+        <article class="card">
+          <p class="card-meta">Data analysis · Fall 2026</p>
+          <h3>What Makes a Video Game Sell?</h3>
+          <p>
+            Team data analysis project for CS 17600 (Data Engineering in Python). We're analyzing video
+            game sales, ratings, and Steam data in Python and pandas to find what drives sales.
+          </p>
+          <ul class="tags"><li>Python</li><li>pandas</li><li>Data analysis</li></ul>
+        </article>
+
+        <article class="card">
+          <p class="card-meta">AI research · Inspirit AI Scholars · Jun–Jul 2024</p>
+          <h3>Safe ChatGPT: Gender Bias in LLMs</h3>
+          <p>
+            Mentored project in Inspirit AI's Scholars program. I tested ChatGPT's outputs for gender
+            bias and studied how neural networks are trained.
+          </p>
+          <ul class="tags"><li>LLMs</li><li>Bias testing</li><li>Neural networks</li></ul>
+          <p class="links"><a href="https://docs.google.com/presentation/d/1JwUtzJ9NfvPROUmWET3JoiIPQxgBTGCzblMhdNNz4Do/edit?usp=sharing" target="_blank" rel="noopener">Slides and demo →</a></p>
+        </article>
+
+        <article class="card card-img">
+          <img src="assets/img/hackmcstx-award.jpg" alt="HackMCSTX First Place Themed Award certificate" loading="lazy">
+          <div>
+            <p class="card-meta">Hackathon · April 2025</p>
+            <h3>Planet Protector: 1st Place Themed Award, HackMCST X</h3>
+            <p>
+              An Earth Day website with a live carbon-emissions API and a Scratch mini-game. It took
+              1st place in the themed track out of 40 teams.
+            </p>
+            <ul class="tags"><li>JavaScript</li><li>APIs</li><li>HTML/CSS</li></ul>
+            <p class="links"><a href="https://pkanneganti85.github.io/Hackathon-Apr-2025/HomePage.HTML" target="_blank" rel="noopener">Live site →</a> <a href="https://github.com/pkanneganti85/Hackathon-Apr-2025" target="_blank" rel="noopener">Code →</a></p>
+          </div>
+        </article>
+
+      </div>
+      <p class="more"><a href="https://www.kaggle.com/prabhavkanneganti/code" target="_blank" rel="noopener">More notebooks on Kaggle →</a></p>
+    </section>
+
+    <!-- EDUCATION + SKILLS -->
+    <section id="education" class="section wrap two-col">
+      <div>
+        <h2 class="section-title">Education</h2>
+        <div class="edu">
+          <h3>Purdue University</h3>
+          <p class="org">B.S. Artificial Intelligence · Expected May 2029</p>
+          <p class="sub">Current coursework</p>
+          <p>Data Engineering in Python (CS 17600) · Calculus I · The Data Mine Seminar · Strategy and AI in Society</p>
+        </div>
+        <div class="edu">
+          <h3>Pre-college &amp; honors</h3>
+          <p><b>AI in Modern Society</b>, Stevens Institute of Technology (Summer 2025): neural networks, forward and backpropagation, model training.</p>
+          <p><b>AI Scholars Program</b>, Inspirit AI (Summer 2024): ML and LLM fundamentals, gender bias project.</p>
+          <p><b>George Eastman Young Leaders Award</b>, University of Rochester (2025)</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title">Skills</h2>
+        <div class="skill-group">
+          <p class="sub">Languages</p>
+          <ul class="tags"><li>Python</li><li>Java</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+        </div>
+        <div class="skill-group">
+          <p class="sub">Frameworks &amp; technologies</p>
+          <ul class="tags"><li>React</li><li>Firebase</li><li>pandas</li></ul>
+        </div>
+        <div class="skill-group">
+          <p class="sub">Tools</p>
+          <ul class="tags"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Jupyter</li><li>LaTeX</li><li>Celonis</li><li>Figma</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section wrap">
+      <h2 class="section-title">Outside class</h2>
+      <div class="about">
+        <div class="about-text">
+          <p>
+            I grew up in Clinton, New Jersey, and ran varsity cross country and track at North Hunterdon
+            High School (mostly the 800, mile, and two-mile). Running is still my main thing. I also lift,
+            bike, and play pickup soccer when I can.
+          </p>
+          <p>
+            Before Purdue I was an officer of my high school's Computer Science Club (2022–2026), where I
+            organized meetings and taught Python and Java to peers. I've also done 190+ hours of community
+            service with the Hunterdon Art Museum, the library's Reading Buddies program, and youth track
+            mentoring.
+          </p>
+        </div>
+        <div class="about-photos">
+          <img src="assets/img/xc-race.jpg" alt="Racing in a cross country meet" loading="lazy">
+          <img src="assets/img/summit.jpg" alt="At a scenic overlook after a hike" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section wrap contact">
+      <h2 class="section-title">Get in touch</h2>
+      <p>I'm looking for <b>Summer 2027 internships and research</b> in ML, data, or backend engineering. The fastest way to reach me is email.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="mailto:pkannega@purdue.edu">pkannega@purdue.edu</a>
+        <a class="btn" href="https://www.linkedin.com/in/prabhavkanneganti/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/pkanneganti85" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© <span id="yr">2026</span> Prabhav Kanneganti · West Lafayette, IN</div>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    const btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open'); btn.setAttribute('aria-expanded', false);
+    }));
+  </script>
 </body>
-
 </html>
