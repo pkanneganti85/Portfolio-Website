@@ -1,25 +1,25 @@
 ---
 import { Picture } from 'astro:assets';
-import headshot from '../assets/img/headshot.jpg';
-import summit from '../assets/img/summit.jpg';
+import me from '../assets/img/me.jpg';
+import jetski from '../assets/img/jetski.jpg';
 import { education } from '../data/content';
 ---
-<section class="section about" id="about" aria-labelledby="about-title">
+<section class="section about" id="about" aria-labelledby="about-title" data-handoff>
   <div class="wrap about-grid">
-    <div class="photos" data-reveal data-tilt-group>
-      <figure class="ph ph-back" data-tilt>
-        <Picture src={summit} formats={['avif', 'webp']} widths={[320, 480]} sizes="(max-width: 860px) 46vw, 260px" alt="Prabhav at a scenic overlook above a town, giving a peace sign" loading="lazy" decoding="async" />
+    <div class="photos" data-reveal>
+      <figure class="ph ph-main">
+        <Picture src={me} formats={['avif', 'webp']} widths={[360, 540, 760]} sizes="(max-width: 860px) 70vw, 380px" alt="Prabhav in a charcoal t-shirt, smiling, in a sunlit room" loading="lazy" decoding="async" />
       </figure>
-      <figure class="ph ph-front" data-tilt>
-        <Picture src={headshot} formats={['avif', 'webp']} widths={[360, 540, 675]} sizes="(max-width: 860px) 62vw, 340px" alt="Headshot of Prabhav Kanneganti in a navy suit and tie" loading="lazy" decoding="async" />
+      <figure class="ph ph-side">
+        <Picture src={jetski} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 860px) 52vw, 300px" alt="Prabhav riding a jet ski on bright blue water" loading="lazy" decoding="async" />
       </figure>
-      <span class="sticker" aria-hidden="true">Clinton, NJ <span>→</span> West Lafayette, IN</span>
+      <p class="place" aria-hidden="true"><span>Clinton, NJ</span><i></i><span>West Lafayette, IN</span></p>
     </div>
 
     <div class="about-copy">
       <p class="tag" data-reveal><span class="num">01</span> About</p>
       <h2 id="about-title" class="about-title" data-reveal style="--d:1">
-        Hi, I'm Prabhav. I build the <span class="serif grad-text">data and backend</span> pieces behind machine learning.
+        Hi, I'm Prabhav. I build the <em class="serif accent">data and backend</em> pieces behind machine learning.
       </h2>
       <div class="prose" data-reveal style="--d:2">
         <p>
@@ -45,30 +45,27 @@ import { education } from '../data/content';
 </section>
 
 <style>
+  .about {
+    position: relative; z-index: 1; background: var(--bg); min-height: 100svh;
+    display: flex; align-items: center; transform-origin: 50% 0%;
+  }
   .about-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
-  .photos { position: relative; aspect-ratio: 4 / 4.6; max-width: 480px; width: 100%; perspective: 1000px; }
-  .ph {
-    position: absolute; margin: 0; border-radius: var(--radius-lg); overflow: hidden;
-    border: 1px solid var(--line-strong); background: var(--surface);
-    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
-    transform: rotate(var(--r, 0deg)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform 500ms var(--ease-out);
+  .photos { position: relative; aspect-ratio: 4 / 4.7; max-width: 500px; width: 100%; }
+  .ph { position: absolute; margin: 0; overflow: hidden; background: var(--surface); }
+  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .ph:hover :global(img) { transform: scale(1.04); }
+  .ph-main { left: 0; top: 0; width: 66%; aspect-ratio: 3 / 4.2; z-index: 1; }
+  .ph-main :global(img) { object-position: 50% 30%; }
+  .ph-side { right: 0; bottom: 8%; width: 52%; aspect-ratio: 4 / 3; z-index: 2; outline: 10px solid var(--bg); }
+  .place {
+    position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 0.6rem;
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
   }
-  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .ph-front { --r: -3deg; left: 0; top: 6%; width: 70%; aspect-ratio: 3 / 4; z-index: 2; }
-  .ph-back { --r: 7deg; right: 0; top: 0; width: 54%; aspect-ratio: 3 / 4; z-index: 1; filter: saturate(0.9); }
-  .photos:hover .ph-back { --r: 10deg; }
-  .photos:hover .ph-front { --r: -5deg; }
-  .sticker {
-    position: absolute; z-index: 3; right: 2%; bottom: 4%;
-    padding: 0.55rem 0.9rem; border-radius: 999px; background: var(--mint); color: var(--ink);
-    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500;
-    transform: rotate(-6deg); box-shadow: 0 10px 30px -10px rgba(155, 242, 200, 0.6);
-  }
-  .sticker span { display: inline-block; }
+  .place i { width: 2.2rem; height: 1px; background: var(--gold); }
 
   .about-copy { display: grid; gap: 1.5rem; }
-  .about-title { font-size: var(--step-3); letter-spacing: -0.035em; line-height: 1.04; }
+  .about-title { font-size: calc(var(--step-3) * 1.12); line-height: 1.02; }
+  .about-title em { font-style: italic; }
   .prose { display: grid; gap: 1rem; color: var(--muted); max-width: 60ch; font-size: var(--step-0); }
   .prose p:first-child { color: var(--text); }
   .quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); margin-top: 0.5rem; }

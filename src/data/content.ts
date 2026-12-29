@@ -92,8 +92,9 @@ export type Project = {
   badge?: string;
   tags: string[];
   links: { label: string; href: string }[];
-  image?: 'award';
-  hue: 'amber' | 'coral' | 'mint';
+  image: 'award' | 'boxplot' | 'certificate';
+  imageAlt: string;
+  facts?: string[];
 };
 
 export const projects: Project[] = [
@@ -111,7 +112,7 @@ export const projects: Project[] = [
       { label: 'Code', href: 'https://github.com/pkanneganti85/Hackathon-Apr-2025' },
     ],
     image: 'award',
-    hue: 'coral',
+    imageAlt: 'HackMCST X First Place Themed Award certificate',
   },
   {
     id: 'video-game-sales',
@@ -119,18 +120,23 @@ export const projects: Project[] = [
     context: 'CS 17600 Data Analysis Project, Purdue',
     date: 'Fall 2026',
     summary:
-      'A team analysis of video game sales, ratings, and Steam data in Python and pandas, looking for what actually drives sales.',
-    tags: ['Python', 'pandas', 'Data analysis', 'Team'],
-    links: [],
-    hue: 'amber',
+      'A four-person team analysis of what drives video game sales: we cleaned and merged three Kaggle datasets (16,719, 6,825 and 64,016 rows) in Python and pandas.',
+    facts: [
+      'Games with critic scores of 80+ have a much higher sales ceiling.',
+      'North America and Europe account for over 81% of global sales.',
+    ],
+    tags: ['Python', 'pandas', 'Data cleaning', 'Visualization'],
+    links: [{ label: 'Read the report (PDF)', href: '/files/cs17600-video-game-sales-report.pdf' }],
+    image: 'boxplot',
+    imageAlt: 'Box plot from the report: sales distribution by critic score tier, with much higher sales for games scoring 80 and above',
   },
   {
     id: 'inspirit-ai',
-    title: 'Inspirit AI Scholars',
-    context: 'Mentored research project, Remote',
+    title: 'Unbiased LLMs: Safe ChatGPT',
+    context: 'Inspirit AI Scholars, Remote',
     date: 'Jun – Jul 2024',
     summary:
-      'Tested ChatGPT outputs for gender bias and studied how neural networks are trained, in a mentored project.',
+      'A mentored project testing ChatGPT outputs for gender bias, alongside studying how neural networks are trained. Completed July 7, 2024.',
     tags: ['LLM evaluation', 'Bias testing', 'Neural networks'],
     links: [
       {
@@ -138,7 +144,8 @@ export const projects: Project[] = [
         href: 'https://docs.google.com/presentation/d/1JwUtzJ9NfvPROUmWET3JoiIPQxgBTGCzblMhdNNz4Do/edit?usp=sharing',
       },
     ],
-    hue: 'mint',
+    image: 'certificate',
+    imageAlt: 'Inspirit AI certificate of completion, AI Scholars Program, Unbiased LLMs: Safe ChatGPT project, July 7, 2024',
   },
 ];
 

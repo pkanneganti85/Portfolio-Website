@@ -6,7 +6,7 @@ import { experience } from '../data/content';
   <div class="wrap">
     <header class="section-head">
       <p class="tag" data-reveal="fast"><span class="num">02</span> Experience</p>
-      <h2 id="exp-title" data-reveal="fast" style="--d:1">Where I've <span class="serif grad-text">worked</span></h2>
+      <h2 id="exp-title" data-reveal="fast" style="--d:1">Where I've <span class="serif accent">worked</span></h2>
     </header>
 
     <ol class="jobs" role="list">
@@ -38,7 +38,7 @@ import { experience } from '../data/content';
 </section>
 
 <style>
-  .experience { background: linear-gradient(to bottom, transparent, var(--bg-2) 18%, var(--bg-2) 82%, transparent); }
+  .experience { background: var(--bg); }
   .jobs { border-top: 1px solid var(--line-strong); }
   .job {
     position: relative;
@@ -47,18 +47,18 @@ import { experience } from '../data/content';
   }
   .job::before {
     content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 100%;
-    background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-out);
+    background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-out);
   }
   .job:hover::before { transform: scaleX(1); }
   .when { display: grid; gap: 0.5rem; align-content: start; justify-items: start; padding-top: 0.3rem; }
   .dates { font-family: var(--font-mono); font-size: 0.86rem; color: var(--text); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
   .now {
     display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 0.7rem;
-    text-transform: uppercase; letter-spacing: 0.08em; color: var(--mint);
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--champagne);
   }
-  .now::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
-  .role { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
-  .org { margin-top: 0.3rem; font-size: var(--step-1); color: var(--amber); line-height: 1.35; }
+  .now::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--champagne); }
+  .role { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+  .org { margin-top: 0.3rem; font-size: var(--step-1); color: var(--gold); line-height: 1.35; }
   .org-note { color: var(--muted); }
   .bullets { margin-top: 1rem; padding-left: 1.1rem; display: grid; gap: 0.5rem; color: var(--muted); max-width: 68ch; line-height: 1.55; }
   .bullets li::marker { color: var(--dim); }

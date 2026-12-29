@@ -11,7 +11,7 @@ We are building a new, visually ambitious version on the `redesign` branch.
 - Never publish the phone number.
 
 ## Design direction
-- The earlier storm / lightning / Greek direction was dropped (Dec 2026). Current direction: dark cinematic + bold playful, warm ember palette (amber, orange, coral, mint accent), Space Grotesk + Instrument Serif italic + JetBrains Mono, interactive WebGL particle orb in the hero. See `references/NOTES.md` and the tokens in `src/styles/global.css`.
+- The storm / Greek direction (dropped Dec 2026) and the ember / particle-orb direction (dropped Dec 28 2026) are both gone. Current direction: black, off-white #EDEAE4 and greys with one solid antique gold #C6A15B (never a gradient), Cormorant Garamond display + Manrope body + JetBrains Mono labels. Goth-Styling-like hero (PRABHAV / KANNEGANTI overlapping the beach photo, play tile that opens the two-colour ink film, AI/ML art tile), sticky hero → About scroll handoff. No custom cursor, no marquee. See `references/NOTES.md` and the tokens in `src/styles/global.css`.
 - Avoid generic AI-site defaults: purple gradients, Inter-on-white hero + three feature cards, emoji icons, buzzword slogans.
 
 ## Non-negotiables for a recruiter-facing site

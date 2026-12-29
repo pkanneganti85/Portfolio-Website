@@ -5,7 +5,6 @@ import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
 import Projects from '../components/Projects.astro';
-import Marquee from '../components/Marquee.astro';
 import Beyond from '../components/Beyond.astro';
 import Skills from '../components/Skills.astro';
 import Contact from '../components/Contact.astro';
@@ -14,21 +13,23 @@ import Footer from '../components/Footer.astro';
 <Base>
   <Nav />
   <main id="main" tabindex="-1">
-    <Hero />
-    <About />
+    <div class="stack">
+      <Hero />
+      <About />
+    </div>
     <Experience />
     <Projects />
-    <Marquee />
     <Beyond />
     <Skills />
     <Contact />
   </main>
   <Footer />
-  <div class="cursor" aria-hidden="true">
-    <div class="cursor-ring is-hidden"><span></span></div>
-    <div class="cursor-dot is-hidden"></div>
-  </div>
 </Base>
+
+<style>
+  /* Hero sticks only until About has fully covered it */
+  .stack { position: relative; }
+</style>
 
 <script>
   import '../scripts/interactions';

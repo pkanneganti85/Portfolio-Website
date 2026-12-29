@@ -1,17 +1,14 @@
 // One-off: generates public/og.png (1200x630) and public/apple-touch-icon.png. Run: node scripts/make-og.mjs
 import sharp from 'sharp';
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-<defs>
-  <radialGradient id="a" cx="78%" cy="40%" r="45%"><stop offset="0" stop-color="#ff7a2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient>
-  <radialGradient id="b" cx="88%" cy="70%" r="35%"><stop offset="0" stop-color="#ff5a5f" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a5f" stop-opacity="0"/></radialGradient>
-  <linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#ffb547"/><stop offset=".5" stop-color="#ff7a2f"/><stop offset="1" stop-color="#ff5a5f"/></linearGradient>
-</defs>
-<rect width="1200" height="630" fill="#0a0908"/><rect width="1200" height="630" fill="url(#a)"/><rect width="1200" height="630" fill="url(#b)"/>
-<text x="72" y="110" font-family="Menlo, monospace" font-size="24" fill="#b0a79b" letter-spacing="3">AI @ PURDUE · CLASS OF 2029</text>
-<text x="66" y="300" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="150" letter-spacing="-7" fill="#f3ede4">Prabhav</text>
-<text x="66" y="440" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="150" letter-spacing="-7" fill="url(#t)">Kanneganti</text>
-<text x="72" y="540" font-family="Helvetica Neue, Arial, sans-serif" font-size="34" fill="#f3ede4">ML data · evaluation · backend</text>
-<text x="1128" y="540" text-anchor="end" font-family="Menlo, monospace" font-size="24" fill="#9bf2c8">prabhavkanneganti.com</text>
+<rect width="1200" height="630" fill="#000"/>
+<path d="M90 70c.9 10 8 17.1 18 18-10 .9-17.1 8-18 18-.9-10-8-17.1-18-18 10-.9 17.1-8 18-18Z" fill="#c6a15b"/>
+<text x="128" y="96" font-family="Menlo, monospace" font-size="22" fill="#aaa59c" letter-spacing="4">ARTIFICIAL INTELLIGENCE · PURDUE</text>
+<text x="66" y="300" font-family="Cormorant Garamond, Didot, Bodoni 72, Georgia, serif" font-size="168" letter-spacing="-2" fill="#edeae4">PRABHAV</text>
+<text x="1134" y="470" text-anchor="end" font-family="Cormorant Garamond, Didot, Bodoni 72, Georgia, serif" font-size="168" letter-spacing="-2" fill="#edeae4">KANNEGANTI</text>
+<line x1="72" y1="540" x2="160" y2="540" stroke="#c6a15b" stroke-width="2"/>
+<text x="180" y="548" font-family="Menlo, monospace" font-size="22" fill="#edeae4" letter-spacing="3">DATASETS · EVALUATION · BACKEND</text>
+<text x="1128" y="548" text-anchor="end" font-family="Menlo, monospace" font-size="22" fill="#c6a15b" letter-spacing="2">prabhavkanneganti.com</text>
 </svg>`;
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile('public/og.png');
 const fav = (await import('node:fs')).readFileSync('public/favicon.svg');

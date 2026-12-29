@@ -2,7 +2,7 @@
 
 Personal portfolio of Prabhav Kanneganti, Artificial Intelligence at Purdue University (Class of 2029).
 
-Built with [Astro](https://astro.build) + TypeScript, a small custom WebGL particle hero, and [Lenis](https://lenis.darkroom.engineering) smooth scrolling. It builds to a fully static site.
+Built with [Astro](https://astro.build) + TypeScript and [Lenis](https://lenis.darkroom.engineering) smooth scrolling, plus a small canvas engine for the hand-drawn ink film. It builds to a fully static site.
 
 ## Run locally
 
@@ -18,8 +18,8 @@ npm run preview    # serves dist/
 - `content/CONTENT.md`: the source of truth for every fact on the site
 - `src/data/content.ts`: that content as typed data the pages render
 - `src/components/`: one component per section (Hero, About, Experience, Projects, Beyond, Skills, Contact)
-- `src/scripts/particles.ts`: the WebGL hero (device-aware particle count, DPR cap, pauses off-screen)
-- `src/scripts/interactions.ts`: scroll reveals, smooth scroll, custom cursor, magnetic buttons, card tilt
+- `src/scripts/film/`: the "A day, in ink" film behind the hero's play tile: `ink.ts` (brush engine), `scenes.ts` (the nine panels), `audio.ts` (Web Audio piano at 77 BPM, brush scratches, key clicks), `player.ts` (dialog, X / mute / replay). Loaded only when the play button is pressed.
+- `src/scripts/interactions.ts`: scroll reveals, smooth scroll, and the sticky hero → About scroll handoff
 - `src/styles/global.css`: design tokens and shared styles
 - `src/assets/img/`: photos (Astro converts them to AVIF/WebP at build time)
 - `public/`: `CNAME`, favicon, `og.png` (regenerate with `node scripts/make-og.mjs`)
@@ -41,6 +41,6 @@ Old page URLs land on the 404 page, which sends visitors to the homepage.
 
 ## Accessibility and motion
 
-- `prefers-reduced-motion`: no smooth scroll, reveals, marquee or cursor effects; the hero shows a still frame.
-- Touch devices get no custom cursor or tilt; GPU-less devices (software WebGL) keep a static gradient instead of particles.
+- `prefers-reduced-motion`: no smooth scroll, reveals or scroll handoff; the ink film shows each panel fully drawn instead of painting it stroke by stroke.
+- Touch devices use native scrolling; phones get a stacked hero and no scroll handoff.
 - Without JavaScript all content is visible.

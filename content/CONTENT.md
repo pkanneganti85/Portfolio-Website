@@ -42,6 +42,11 @@ Apr 2025 – Mar 2026 · Remote
 
 ### What Makes a Video Game Sell? (CS 17600 Data Analysis Project, Purdue, Fall 2026)
 - Analyzing video game sales, ratings, and Steam data in Python and pandas with a team to identify what drives sales.
+- Final report title: "Analyzing Drivers of Video Game Sales" (Fall 2026 CS 17600, L11 team 02). Team of 4.
+- Cleaned and merged three Kaggle datasets: Video Game Sales (16,719 rows), Sales of Video Games (6,825 rows), Video Game Sales 2024 (64,016 rows).
+- Findings: games with critic scores of 80+ have a much higher sales ceiling (median sales in the 90–100 tier are several times those below 80); North America (40.4%) and Europe (40.9%) account for over 81% of global sales.
+- Report PDF: public/files/cs17600-video-game-sales-report.pdf (copy with the three teammates' email addresses removed; their names stay as co-authors)
+- Image: chart "Sales Distribution by Critic Score Tier" (src/assets/img/vg-critic-boxplot.png)
 
 ### Planet Protector: 1st Place Themed Award, HackMCST X Hackathon (Morris County, NJ, April 2025)
 - Built an Earth Day site with a live carbon-emissions API and a Scratch mini-game; 1st in the themed track (40 teams).
@@ -51,6 +56,8 @@ Apr 2025 – Mar 2026 · Remote
 
 ### Inspirit AI Scholars (Remote, Jun – Jul 2024)
 - Tested ChatGPT outputs for gender bias and studied neural network training in a mentored project.
+- Project name: "Unbiased LLMs: Safe ChatGPT". Certificate of completion, AI Scholars Program, issued July 7, 2024.
+- Image: certificate (src/assets/img/inspirit-certificate.jpg)
 - Slides: https://docs.google.com/presentation/d/1JwUtzJ9NfvPROUmWET3JoiIPQxgBTGCzblMhdNNz4Do/edit?usp=sharing
 
 ## Education
@@ -71,8 +78,11 @@ Apr 2025 – Mar 2026 · Remote
 - 190+ hours of community service: Hunterdon Art Museum, library Reading Buddies, youth track mentoring.
 - From Clinton, New Jersey. Ran varsity cross country and track in high school (800, mile, two-mile). Still runs; also lifts, bikes, plays soccer.
 
-## Photos (assets/img/)
-- headshot.jpg: professional headshot
+## Photos (src/assets/img/)
+- beach.jpg: on the beach, looking left (hero centre image)
+- me.jpg: casual portrait in a charcoal grey shirt (About)
+- jetski.jpg: on a jet ski (About)
 - xc-race.jpg: cross country race
-- summit.jpg: scenic overlook, casual
 - hackmcstx-award.jpg: hackathon award certificate
+- ai-ml.png: AI/ML illustration, recoloured to the site palette (hero right tile)
+- The old formal headshot was dropped (Dec 2026) and must not be used anywhere.

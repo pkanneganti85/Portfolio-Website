@@ -23,16 +23,16 @@ import { skills } from '../data/content';
 <style>
   .skills { padding-block: clamp(4rem, 8vw, 6rem); }
   .s-grid { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 2rem 4rem; }
-  .s-title { font-size: var(--step-3); letter-spacing: -0.04em; margin-top: 1rem; }
+  .s-title { font-size: calc(var(--step-3) * 1.15); margin-top: 1rem; }
   .s-groups { border-top: 1px solid var(--line-strong); }
   .s-row { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
   .s-row dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
   .s-row ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .s-row li {
     padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 0.95rem;
-    transition: background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2), transform var(--dur-2) var(--ease-spring);
+    transition: background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2), transform var(--dur-2) var(--ease-out);
   }
-  .s-row li:hover { background: var(--amber); border-color: var(--amber); color: var(--ink); transform: translateY(-2px) rotate(-2deg); }
+  .s-row li:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); transform: translateY(-2px); }
   @media (max-width: 860px) { .s-grid { grid-template-columns: 1fr; } }
   @media (max-width: 520px) { .s-row { grid-template-columns: 1fr; gap: 0.6rem; } }
 </style>

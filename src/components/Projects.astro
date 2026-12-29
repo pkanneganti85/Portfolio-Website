@@ -2,38 +2,39 @@
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import award from '../assets/img/hackmcstx-award.jpg';
+import boxplot from '../assets/img/vg-critic-boxplot.png';
+import certificate from '../assets/img/inspirit-certificate.jpg';
 import { projects } from '../data/content';
+const covers = { award, boxplot, certificate } as const;
 ---
 <section class="section projects" id="projects" aria-labelledby="proj-title">
   <div class="wrap">
     <header class="section-head">
       <p class="tag" data-reveal><span class="num">03</span> Projects</p>
-      <h2 id="proj-title" data-reveal style="--d:1">Selected <span class="serif grad-text">projects</span></h2>
+      <h2 id="proj-title" data-reveal style="--d:1">Selected <span class="serif accent">projects</span></h2>
     </header>
 
     <ul class="cards" role="list">
       {projects.map((p, i) => (
-        <li class={`card hue-${p.hue}`} data-reveal="swing" style={`--d:${i}`}>
-          <article class="card-inner" data-tilt>
-            <div class="cover" aria-hidden={p.image ? undefined : 'true'}>
-              {p.image === 'award' ? (
-                <Picture src={award} formats={['avif', 'webp']} widths={[480, 720, 960]} sizes="(max-width: 860px) 92vw, 400px" alt="HackMCST X First Place Themed Award certificate" loading="lazy" decoding="async" />
-              ) : (
-                <div class="art">
-                  <span class="art-num">0{i + 1}</span>
-                  <span class="art-words">{p.tags.slice(0, 3).map((t) => <span>{t}</span>)}</span>
-                </div>
-              )}
+        <li class="card" data-reveal="swing" style={`--d:${i}`}>
+          <article class="card-inner">
+            <div class={`cover cover-${p.image}`}>
+              <Picture src={covers[p.image]} formats={['avif', 'webp']} widths={[480, 720, 960]} sizes="(max-width: 680px) 92vw, (max-width: 1000px) 46vw, 420px" alt={p.imageAlt} loading="lazy" decoding="async" />
               {p.badge && <span class="badge">{p.badge}</span>}
             </div>
             <div class="body">
               <p class="meta"><span>{p.context}</span><span class="dotsep" aria-hidden="true">·</span><span>{p.date}</span></p>
               <h3 class="title">{p.title}</h3>
               <p class="summary">{p.summary}</p>
+              {p.facts && (
+                <ul class="facts" role="list" aria-label="Key findings">
+                  {p.facts.map((f) => <li>{f}</li>)}
+                </ul>
+              )}
               <ul class="chips" role="list" aria-label="Tools and topics">
                 {p.tags.map((t) => <li>{t}</li>)}
               </ul>
-              {p.links.length > 0 ? (
+              {p.links.length > 0 && (
                 <div class="links">
                   {p.links.map((l) => (
                     <a href={l.href} target="_blank" rel="noopener" class="plink">
@@ -41,8 +42,6 @@ import { projects } from '../data/content';
                     </a>
                   ))}
                 </div>
-              ) : (
-                <p class="no-link">Team course project</p>
               )}
             </div>
           </article>
@@ -53,44 +52,26 @@ import { projects } from '../data/content';
 </section>
 
 <style>
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); perspective: 1400px; }
-  .card { --c: var(--amber); }
-  .hue-coral { --c: var(--coral); }
-  .hue-mint { --c: var(--mint); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); perspective: 1400px; align-items: stretch; }
   .card-inner {
-    --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
     position: relative; height: 100%; display: flex; flex-direction: column;
-    border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface);
-    overflow: hidden; transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d;
-    transition: transform 500ms var(--ease-out), border-color var(--dur-2);
+    border: 1px solid var(--line); background: var(--bg-2); overflow: hidden;
+    transition: border-color var(--dur-2), transform 600ms var(--ease-out);
   }
-  .card-inner::after { /* glare that follows the cursor */
-    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--dur-2);
-    background: radial-gradient(400px circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.09), transparent 45%);
-  }
-  .card-inner:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); }
-  .card-inner:hover::after { opacity: 1; }
+  .card-inner:hover { border-color: rgba(198, 161, 91, 0.55); transform: translateY(-4px); }
   .cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); }
-  .cover :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 800ms var(--ease-out); }
-  .card-inner:hover .cover :global(img) { transform: scale(1.04); }
-  .art {
-    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 1.2rem;
-    background:
-      radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--c) 55%, transparent), transparent 60%),
-      radial-gradient(80% 80% at 0% 100%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%),
-      repeating-linear-gradient(90deg, rgba(243, 237, 228, 0.05) 0 1px, transparent 1px 28px),
-      var(--surface-2);
-  }
-  .art-num { font-size: clamp(4rem, 8vw, 6.5rem); font-weight: 700; letter-spacing: -0.06em; line-height: 0.8; color: rgba(243, 237, 228, 0.92); transition: transform 600ms var(--ease-out); }
-  .card-inner:hover .art-num { transform: translateX(6px); }
-  .art-words { display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; font-family: var(--font-serif); font-style: italic; font-size: 1.5rem; color: rgba(243, 237, 228, 0.75); }
+  .cover :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+  .card-inner:hover .cover :global(img) { transform: scale(1.035); }
+  .cover-boxplot, .cover-certificate { background: #f4f2ee; }
+  .cover-boxplot :global(img) { object-fit: contain; padding: 0.6rem; }
+  .cover-certificate :global(img) { object-fit: contain; padding: 0.4rem; }
   .badge {
     position: absolute; left: 0.9rem; bottom: 0.9rem; padding: 0.45rem 0.75rem; border-radius: 999px;
-    background: var(--c); color: var(--ink); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500;
+    background: var(--gold); color: var(--ink); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500;
   }
   .body { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.4rem 1.4rem 1.5rem; flex: 1; }
   .meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); }
-  .title { font-size: var(--step-2); letter-spacing: -0.03em; line-height: 1.1; }
+  .title { font-family: var(--font-serif); font-weight: 500; font-size: calc(var(--step-2) * 1.15); letter-spacing: -0.005em; line-height: 1.05; }
   .summary { color: var(--muted); font-size: 0.98rem; line-height: 1.55; }
   .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.2rem; }
   .chips li { padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 0.78rem; color: var(--muted); }
@@ -101,8 +82,11 @@ import { projects } from '../data/content';
     transition: background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2);
   }
   .plink :global(svg) { width: 1rem; height: 1rem; transition: transform var(--dur-2) var(--ease-out); }
-  .plink:hover { background: var(--c); border-color: var(--c); color: var(--ink); }
+  .plink:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
   .plink:hover :global(svg) { transform: translate(2px, -2px); }
+  .facts { display: grid; gap: 0.45rem; }
+  .facts li { position: relative; padding-left: 1.1rem; font-size: 0.92rem; line-height: 1.5; color: var(--text); }
+  .facts li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 0.5rem; height: 1px; background: var(--gold); }
   .no-link { margin-top: auto; padding-top: 0.6rem; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); }
 
   /* 3D swing-in, inspired by cards that curve in from the edge and settle flat */

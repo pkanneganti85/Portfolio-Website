@@ -1,5 +1,5 @@
-// Site-wide polish: scroll reveals, smooth scrolling, custom cursor, magnetic buttons, card tilt.
-// Everything degrades: no JS = all content visible; reduced motion = no motion; touch = no cursor effects.
+// Site-wide polish: scroll reveals, smooth scrolling, and the hero → About scroll handoff.
+// Everything degrades: no JS = all content visible; reduced motion = no motion.
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -32,70 +32,27 @@ if (!reduced && fine) {
   });
 }
 
-// ---------- Custom cursor ----------
-if (fine && !reduced) {
-  const dot = document.querySelector<HTMLElement>('.cursor-dot');
-  const ring = document.querySelector<HTMLElement>('.cursor-ring');
-  const ringLabel = ring?.querySelector('span');
-  if (dot && ring && ringLabel) {
-    document.documentElement.classList.add('has-cursor');
-    let x = -100, y = -100, rx = -100, ry = -100, raf = 0, shown = false;
-    const tick = () => {
-      rx += (x - rx) * 0.2;
-      ry += (y - ry) * 0.2;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.1 ? requestAnimationFrame(tick) : 0;
-    };
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      x = e.clientX; y = e.clientY;
-      dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      if (!shown) { shown = true; rx = x; ry = y; dot.classList.remove('is-hidden'); ring.classList.remove('is-hidden'); }
-      if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => { shown = false; dot.classList.add('is-hidden'); ring.classList.add('is-hidden'); });
-
-    const interactive = 'a, button, [data-tilt], label, summary';
-    document.addEventListener('pointerover', (e) => {
-      const t = e.target as HTMLElement;
-      const labelled = t.closest<HTMLElement>('[data-cursor-label]');
-      const field = t.closest('input, textarea');
-      ring.classList.toggle('is-label', !!labelled);
-      ringLabel.textContent = labelled?.dataset.cursorLabel ?? '';
-      ring.classList.toggle('is-link', !labelled && !!t.closest(interactive));
-      ring.classList.toggle('is-hidden', !!field);
-      dot.classList.toggle('is-hidden', !!field);
-    });
-  }
-
-  // ---------- Magnetic buttons ----------
-  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      el.style.setProperty('--bx', `${(dx * 0.22).toFixed(1)}px`);
-      el.style.setProperty('--by', `${(dy * 0.3).toFixed(1)}px`);
-    });
-    el.addEventListener('pointerleave', () => { el.style.setProperty('--bx', '0px'); el.style.setProperty('--by', '0px'); });
-  });
-
-  // ---------- 3D tilt + glare ----------
-  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
-    let raf = 0;
-    el.addEventListener('pointermove', (e) => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        el.style.setProperty('--ry', `${((px - 0.5) * 9).toFixed(2)}deg`);
-        el.style.setProperty('--rx', `${((0.5 - py) * 7).toFixed(2)}deg`);
-        el.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
-        el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
-      });
-    });
-    el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
-  });
+// ---------- Hero → About handoff ----------
+// The hero is sticky; as About rises over it, the hero shrinks to 0.8 and tips back -5deg
+// while About grows from 0.8 to 1 and straightens from 5deg. Desktop/tablet widths only.
+const hero = document.querySelector<HTMLElement>('[data-hero]');
+const next = document.querySelector<HTMLElement>('[data-handoff]');
+if (hero && next && !reduced) {
+  const wide = window.matchMedia('(min-width: 761px)');
+  let ticking = false;
+  const apply = () => {
+    ticking = false;
+    if (!wide.matches) { hero.style.transform = ''; next.style.transform = ''; hero.style.opacity = ''; return; }
+    const vh = window.innerHeight;
+    const p = Math.min(1, Math.max(0, window.scrollY / vh));
+    hero.style.transform = `scale(${1 - 0.2 * p}) rotate(${-5 * p}deg)`;
+    hero.style.opacity = String(1 - 0.55 * p);
+    // About starts pushed down a little so its tilted top edge never cuts into the hero at rest
+    next.style.transform = p >= 1 ? '' : `translateY(${(1 - p) * 12}vh) scale(${0.8 + 0.2 * p}) rotate(${5 * (1 - p)}deg)`;
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  wide.addEventListener('change', onScroll);
+  apply();
 }

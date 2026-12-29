@@ -2,27 +2,23 @@
 import Icon from './Icon.astro';
 import { links } from '../data/content';
 const items = [
+  { href: '#projects', label: 'Portfolio' },
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
 ];
+const menuItems = [...items, { href: '#contact', label: 'Contact' }];
 ---
 <header class="nav" data-nav>
   <div class="nav-inner">
-    <a href="#top" class="mono-mark" aria-label="PK, Prabhav Kanneganti: back to top">
-      <span class="pk">PK</span><span class="deg" aria-hidden="true">°</span>
+    <a href="#top" class="mark" aria-label="Prabhav Kanneganti, back to top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0c.9 10.6 8.8 18.9 20 20-11.2 1.1-19.1 9.4-20 20-.9-10.6-8.8-18.9-20-20C11.2 18.9 19.1 10.6 20 0Z" fill="currentColor" /></svg>
     </a>
     <nav aria-label="Primary" class="nav-links">
       <ul role="list">
-        {items.map((i) => (
-          <li><a href={i.href} class="bracket"><span aria-hidden="true">[</span>{i.label}<span aria-hidden="true">]</span></a></li>
-        ))}
+        {items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
       </ul>
     </nav>
-    <a class="btn btn-ghost nav-cta" href={`mailto:${links.email}`} data-magnetic>
-      <Icon name="mail" /> Email me
-    </a>
+    <a class="pill" href="#contact">Contact</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
       <span class="sr-only">Open menu</span>
       <Icon name="menu" class="i-open" />
@@ -31,7 +27,7 @@ const items = [
   </div>
   <div class="mobile-menu" id="mobile-menu" data-menu hidden>
     <ul role="list">
-      {items.map((i, n) => (
+      {menuItems.map((i, n) => (
         <li style={`--i:${n}`}><a href={i.href} data-menu-link><span class="tag"><span class="num">0{n + 1}</span></span>{i.label}</a></li>
       ))}
     </ul>
@@ -48,36 +44,40 @@ const items = [
 <style>
   .nav {
     position: fixed; inset: 0 0 auto 0; z-index: var(--z-nav);
-    transition: background-color var(--dur-2), backdrop-filter var(--dur-2), border-color var(--dur-2), transform 400ms var(--ease-out);
+    transition: background-color var(--dur-2), border-color var(--dur-2), transform 400ms var(--ease-out);
     border-bottom: 1px solid transparent;
   }
   .nav.is-scrolled {
-    background: rgba(10, 9, 8, 0.72);
-    -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+    background: rgba(0, 0, 0, 0.78);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border-color: var(--line);
   }
   .nav.is-hidden { transform: translateY(-100%); }
   /* backdrop-filter would make the header the containing block of the fixed menu: drop it while open */
   .nav.menu-open { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; }
   .nav-inner {
-    width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto;
-    display: flex; align-items: center; gap: 1.5rem; height: 4.5rem;
+    width: min(100% - 2 * var(--gutter), 1440px); margin-inline: auto;
+    display: flex; align-items: center; gap: 2rem; height: 4.75rem;
   }
-  .mono-mark { display: inline-flex; align-items: flex-start; font-weight: 700; font-size: 1.35rem; letter-spacing: -0.04em; min-height: 44px; align-items: center; }
-  .deg { color: var(--amber); font-size: 1.2em; line-height: 0; margin-top: -0.6em; }
-  .nav-links { margin-left: auto; }
+  .mark { display: grid; place-items: center; width: 44px; height: 44px; color: var(--text); transition: color var(--dur-2), transform 600ms var(--ease-out); }
+  .mark svg { width: 34px; height: 34px; }
+  .mark:hover { color: var(--gold); transform: rotate(45deg); }
   .nav-links ul { display: flex; gap: 0.25rem; }
-  .bracket {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.6rem;
-    font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
-    transition: color var(--dur-1);
+  .nav-links a, .pill {
+    font-family: var(--font-serif); font-size: 1.02rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
   }
-  .bracket span { color: var(--dim); transition: transform var(--dur-2) var(--ease-out), color var(--dur-1); display: inline-block; }
-  .bracket:hover, .bracket.is-active { color: var(--text); }
-  .bracket:hover span:first-child { transform: translateX(-3px); color: var(--amber); }
-  .bracket:hover span:last-child { transform: translateX(3px); color: var(--amber); }
-  .bracket.is-active span { color: var(--amber); }
-  .nav-cta { min-height: 42px; padding: 0.6rem 1.1rem; font-size: 0.92rem; }
+  .nav-links a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem; color: var(--muted);
+    background: linear-gradient(var(--gold), var(--gold)) 0.75rem calc(100% - 10px) / 0 1px no-repeat;
+    transition: color var(--dur-1), background-size var(--dur-2) var(--ease-out);
+  }
+  .nav-links a:hover, .nav-links a.is-active { color: var(--text); background-size: calc(100% - 1.5rem) 1px; }
+  .pill {
+    margin-left: auto; display: inline-flex; align-items: center; min-height: 40px; padding: 0 1.1rem;
+    border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text);
+    transition: border-color var(--dur-2), color var(--dur-2), background-color var(--dur-2);
+  }
+  .pill:hover { border-color: var(--gold); color: var(--gold); }
   .menu-btn { display: none; width: 48px; height: 48px; margin-left: auto; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); }
   .menu-btn :global(svg) { width: 22px; height: 22px; grid-area: 1 / 1; transition: opacity var(--dur-1), transform var(--dur-2) var(--ease-out); }
   .menu-btn :global(.i-close) { opacity: 0; transform: rotate(-90deg); }
@@ -85,15 +85,15 @@ const items = [
   .menu-btn[aria-expanded='true'] :global(.i-close) { opacity: 1; transform: none; }
 
   .mobile-menu {
-    position: fixed; inset: 4.5rem 0 0 0; z-index: var(--z-menu);
+    position: fixed; inset: 4.75rem 0 0 0; z-index: var(--z-menu);
     background: var(--bg); padding: 2rem var(--gutter) 2.5rem;
     display: flex; flex-direction: column; justify-content: space-between;
   }
   .mobile-menu[hidden] { display: none; }
   .mobile-menu ul { display: grid; gap: 0.25rem; }
   .mobile-menu li a {
-    display: flex; align-items: baseline; gap: 1rem; padding: 0.4rem 0;
-    font-size: clamp(2.4rem, 12vw, 3.6rem); font-weight: 600; letter-spacing: -0.04em;
+    display: flex; align-items: baseline; gap: 1rem; padding: 0.3rem 0;
+    font-family: var(--font-serif); font-size: clamp(2.8rem, 13vw, 4rem); font-weight: 400; letter-spacing: -0.01em;
     animation: mm-in 500ms var(--ease-out) both; animation-delay: calc(var(--i) * 60ms);
   }
   @keyframes mm-in { from { opacity: 0; transform: translateY(24px); } }
@@ -103,8 +103,8 @@ const items = [
   .mm-social a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); }
   .mm-social :global(svg) { width: 20px; height: 20px; }
 
-  @media (max-width: 860px) {
-    .nav-links, .nav-cta { display: none; }
+  @media (max-width: 760px) {
+    .nav-links, .pill { display: none; }
     .menu-btn { display: grid; }
   }
 </style>
@@ -120,7 +120,6 @@ const items = [
     const y = window.scrollY;
     nav.classList.toggle('is-scrolled', y > 24);
     const open = btn.getAttribute('aria-expanded') === 'true';
-    // Hide on scroll down, show on scroll up (never while focus is inside the nav or menu is open).
     const hide = !open && y > 400 && y > lastY + 4 && !nav.contains(document.activeElement);
     if (hide) nav.classList.add('is-hidden');
     else if (y < lastY - 4 || y < 400) nav.classList.remove('is-hidden');
@@ -148,9 +147,8 @@ const items = [
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
   });
-  window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 
-  // Active section highlight
   const linksEls = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a'));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
@@ -162,7 +160,7 @@ const items = [
       });
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['about', 'experience', 'projects', 'contact'].forEach((id) => {
+  ['about', 'experience', 'projects'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) io.observe(el);
   });

@@ -5,9 +5,9 @@ const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="wrap f-inner">
-    <p class="f-big" aria-hidden="true">Prabhav<span class="serif grad-text"> Kanneganti</span></p>
+    <p class="f-big" aria-hidden="true">Prabhav <span class="serif accent">Kanneganti</span></p>
     <div class="f-row">
-      <p>© {year} Prabhav Kanneganti. Built with Astro and a little WebGL.</p>
+      <p>© {year} Prabhav Kanneganti. Built with Astro.</p>
       <ul role="list" class="f-links">
         <li><a class="link-u" href={`mailto:${links.email}`}>Email</a></li>
         <li><a class="link-u" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
 <style>
   .footer { position: relative; z-index: var(--z-content); border-top: 1px solid var(--line); padding: 3rem 0 2rem; overflow: hidden; }
   .f-inner { display: grid; gap: 2rem; }
-  .f-big { font-size: clamp(2.6rem, 11vw, 10rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; white-space: nowrap; }
+  .f-big { font-family: var(--font-serif); font-size: clamp(2.6rem, 10.5vw, 10rem); font-weight: 400; letter-spacing: -0.02em; line-height: 0.9; white-space: nowrap; color: var(--text); }
   .f-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); font-size: 0.9rem; }
   .f-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; }
   .f-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
