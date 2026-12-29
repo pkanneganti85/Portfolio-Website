@@ -76,7 +76,7 @@ Apr 2025 – Mar 2026 · Remote
 ## Leadership & outside class
 - Computer Science Club Officer, North Hunterdon High School (2022–2026): organized meetings and taught Python and Java to peers.
 - 190+ hours of community service: Hunterdon Art Museum, library Reading Buddies, youth track mentoring.
-- From Clinton, New Jersey. Ran varsity cross country and track in high school (800, mile, two-mile). Still runs; also lifts, bikes, plays soccer.
+- From Clinton, New Jersey. Ran varsity cross country and track in high school (800, mile, two-mile). Still runs; also lifts, plays soccer and basketball.
 
 ## Photos (src/assets/img/)
 - beach.jpg: on the beach, looking left (hero centre image)
@@ -86,3 +86,6 @@ Apr 2025 – Mar 2026 · Remote
 - hackmcstx-award.jpg: hackathon award certificate
 - ai-ml.png: AI/ML illustration, recoloured to the site palette (hero right tile)
 - The old formal headshot was dropped (Dec 2026) and must not be used anywhere.
+
+## Footer quote
+- “Shoot for the stars, so if you fall, you land on a cloud” — Kanye West (chosen by Prabhav, Dec 2026; shown over the gold laser loop at the bottom of the page)

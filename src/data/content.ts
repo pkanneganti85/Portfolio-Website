@@ -168,7 +168,7 @@ export const beyond = [
   {
     kicker: 'Running',
     title: 'Varsity cross country & track',
-    body: 'Ran the 800, mile and two-mile in high school. Still runs, and also lifts, bikes and plays soccer.',
+    body: 'Ran the 800, mile and two-mile in high school. Still runs, and also lifts and plays soccer and basketball.',
   },
   {
     kicker: '2022 – 2026',

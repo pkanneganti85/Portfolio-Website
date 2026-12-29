@@ -4,29 +4,76 @@ import { links } from '../data/content';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
-  <div class="wrap f-inner">
-    <p class="f-big" aria-hidden="true">Prabhav <span class="serif accent">Kanneganti</span></p>
-    <div class="f-row">
-      <p>© {year} Prabhav Kanneganti. Built with Astro.</p>
-      <ul role="list" class="f-links">
-        <li><a class="link-u" href={`mailto:${links.email}`}>Email</a></li>
-        <li><a class="link-u" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a class="link-u" href={links.github} target="_blank" rel="noopener">GitHub</a></li>
-        <li><a class="link-u" href={links.kaggle} target="_blank" rel="noopener">Kaggle</a></li>
-        <li><a href="#top" class="f-top" aria-label="Back to top"><Icon name="arrow-up" /></a></li>
-      </ul>
-    </div>
+  <div class="f-stage">
+    <video class="f-video" data-bgvideo="laser" poster="/video/laser-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <figure class="f-quote">
+      <blockquote>
+        <p><span class="q-mark" aria-hidden="true">“</span>Shoot for the stars, so if you fall, you land on a cloud<span class="q-mark" aria-hidden="true">”</span></p>
+      </blockquote>
+      <figcaption>Kanye West</figcaption>
+    </figure>
+  </div>
+  <div class="wrap f-row">
+    <p class="f-name">Prabhav Kanneganti <span>© {year}</span></p>
+    <ul role="list" class="f-links">
+      <li><a class="link-u" href={`mailto:${links.email}`}>Email</a></li>
+      <li><a class="link-u" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a class="link-u" href={links.github} target="_blank" rel="noopener">GitHub</a></li>
+      <li><a class="link-u" href={links.kaggle} target="_blank" rel="noopener">Kaggle</a></li>
+      <li><a href="#top" class="f-top" aria-label="Back to top"><Icon name="arrow-up" /></a></li>
+    </ul>
   </div>
 </footer>
 
 <style>
-  .footer { position: relative; z-index: var(--z-content); border-top: 1px solid var(--line); padding: 3rem 0 2rem; overflow: hidden; }
-  .f-inner { display: grid; gap: 2rem; }
-  .f-big { font-family: var(--font-serif); font-size: clamp(2.6rem, 10.5vw, 10rem); font-weight: 400; letter-spacing: -0.02em; line-height: 0.9; white-space: nowrap; color: var(--text); }
-  .f-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); font-size: 0.9rem; }
-  .f-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; }
+  .footer { position: relative; z-index: var(--z-content); overflow: hidden; background: #000; }
+  /* the stage keeps the clip's own 16:9 shape on wide screens so the beam is never cropped */
+  .f-stage {
+    position: relative; display: grid; place-items: start center;
+    height: clamp(30rem, 56.25vw, 100svh);
+  }
+  .f-video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 100%;
+  }
+  .f-stage::before { /* fade in from the section above */
+    content: ''; position: absolute; inset: 0 0 auto; height: 28%; z-index: 1;
+    background: linear-gradient(#000, rgba(0, 0, 0, 0));
+  }
+  .f-quote {
+    position: relative; z-index: 2; margin-top: clamp(4rem, 12vw, 11rem);
+    width: min(100% - 2 * var(--gutter), 60rem); text-align: center;
+  }
+  .f-quote p {
+    font-family: var(--font-display); font-weight: 400; font-optical-sizing: auto;
+    font-size: clamp(1.75rem, 1rem + 3.4vw, 4.2rem); line-height: 1.12; letter-spacing: -0.015em;
+    color: #f7f4ee; text-wrap: balance;
+    text-shadow: 0 0 40px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.6);
+  }
+  .f-quote::before { /* soft shadow so the beam passes behind the words, never through them */
+    content: ''; position: absolute; inset: -30% -12% -35%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.7) 55%, rgba(0, 0, 0, 0));
+  }
+  .q-mark { color: var(--gold); }
+  .f-quote figcaption {
+    margin-top: 1.4rem; font-size: 0.74rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--champagne);
+  }
+  .f-quote figcaption::before { content: ''; display: inline-block; width: 2.2rem; height: 1px; margin-right: 0.9rem; vertical-align: middle; background: var(--gold); }
+
+  .f-row {
+    position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 0.5rem 1rem; padding: 1.2rem 0 1.6rem; color: var(--muted); font-size: 0.88rem;
+  }
+  .f-name { font-family: var(--font-display); font-size: 1.05rem; color: var(--text); letter-spacing: 0.01em; }
+  .f-name span { margin-left: 0.6rem; font-family: var(--font-sans); font-size: 0.78rem; color: var(--dim); letter-spacing: 0.06em; }
+  .f-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.2rem; }
   .f-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
   .f-top { width: 44px; justify-content: center; border-radius: 50%; border: 1px solid var(--line-strong); }
   .f-top :global(svg) { width: 18px; height: 18px; }
-  @media (max-width: 560px) { .f-big { white-space: normal; } }
+
+  @media (max-width: 760px) {
+    .f-stage { height: min(78svh, 40rem); }
+    .f-quote { margin-top: 4.5rem; }
+  }
 </style>

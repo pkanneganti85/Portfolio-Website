@@ -11,7 +11,7 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
 <header class="nav" data-nav>
   <div class="nav-inner">
     <a href="#top" class="mark" aria-label="Prabhav Kanneganti, back to top">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0c.9 10.6 8.8 18.9 20 20-11.2 1.1-19.1 9.4-20 20-.9-10.6-8.8-18.9-20-20C11.2 18.9 19.1 10.6 20 0Z" fill="currentColor" /></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M13 8h14a12 12 0 0 1 0 24H13a12 12 0 0 1 0-24Zm0 8a4 4 0 0 0 0 8h14a4 4 0 0 0 0-8Z" /></g><g fill="none" stroke="#000" stroke-width="0.9"><rect x="3.7" y="10.7" width="32.6" height="18.6" rx="9.3" /><rect x="6.35" y="13.35" width="27.3" height="13.3" rx="6.65" /></g><path d="M25 24v8" stroke="#000" stroke-width="0.9" /></svg>
     </a>
     <nav aria-label="Primary" class="nav-links">
       <ul role="list">
@@ -61,7 +61,7 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
   }
   .mark { display: grid; place-items: center; width: 44px; height: 44px; color: var(--text); transition: color var(--dur-2), transform 600ms var(--ease-out); }
   .mark svg { width: 34px; height: 34px; }
-  .mark:hover { color: var(--gold); transform: rotate(45deg); }
+  .mark:hover { color: var(--gold); }
   .nav-links ul { display: flex; gap: 0.25rem; }
   .nav-links a, .pill {
     font-family: var(--font-serif); font-size: 1.02rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;

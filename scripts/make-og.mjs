@@ -2,7 +2,7 @@
 import sharp from 'sharp';
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
 <rect width="1200" height="630" fill="#000"/>
-<path d="M90 70c.9 10 8 17.1 18 18-10 .9-17.1 8-18 18-.9-10-8-17.1-18-18 10-.9 17.1-8 18-18Z" fill="#c6a15b"/>
+<g transform="translate(66 64) scale(1.2)"><path fill="#c6a15b" fill-rule="evenodd" d="M13 8h14a12 12 0 0 1 0 24H13a12 12 0 0 1 0-24Zm0 8a4 4 0 0 0 0 8h14a4 4 0 0 0 0-8Z"/><g fill="none" stroke="#000" stroke-width="0.9"><rect x="3.7" y="10.7" width="32.6" height="18.6" rx="9.3"/><rect x="6.35" y="13.35" width="27.3" height="13.3" rx="6.65"/><path d="M25 24v8"/></g></g>
 <text x="128" y="96" font-family="Menlo, monospace" font-size="22" fill="#aaa59c" letter-spacing="4">ARTIFICIAL INTELLIGENCE · PURDUE</text>
 <text x="66" y="300" font-family="Cormorant Garamond, Didot, Bodoni 72, Georgia, serif" font-size="168" letter-spacing="-2" fill="#edeae4">PRABHAV</text>
 <text x="1134" y="470" text-anchor="end" font-family="Cormorant Garamond, Didot, Bodoni 72, Georgia, serif" font-size="168" letter-spacing="-2" fill="#edeae4">KANNEGANTI</text>

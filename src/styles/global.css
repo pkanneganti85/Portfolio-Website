@@ -14,7 +14,9 @@
   --champagne: #d9cbb0;
   --ink: #0c0b09;        /* text on gold */
 
-  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Jost Variable', 'Jost', 'Futura', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', 'Bodoni 72', ui-serif, Georgia, serif;
+  --font-label: var(--font-sans);
   --font-serif: 'Cormorant Garamond', 'Cormorant', ui-serif, Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
@@ -56,7 +58,8 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--step-0);
-  line-height: 1.6;
+  line-height: 1.65;
+  letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -68,7 +71,7 @@ button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
 ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 h1, h2, h3 { line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
-h2 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.015em; }
+h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; font-optical-sizing: auto; }
 p { text-wrap: pretty; }
 ::selection { background: var(--gold); color: var(--ink); }
 
@@ -91,7 +94,7 @@ p { text-wrap: pretty; }
 
 .tag {
   display: inline-flex; align-items: center; gap: 0.6em;
-  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: var(--font-label); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
   color: var(--muted);
 }
 .tag .num { color: var(--gold); }
@@ -101,7 +104,9 @@ p { text-wrap: pretty; }
 main { overflow-x: clip; }
 .section-head p:not(.tag) { max-width: 56ch; color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
 
-.serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.serif { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
+/* gold accent word in section headings: Bodoni word + tracked light caps in gold */
+h2 .serif.accent { font-family: var(--font-sans); font-weight: 300; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.58em; margin-left: 0.08em; }
 .accent { color: var(--gold); }
 
 /* ---------- Buttons ---------- */

@@ -18,7 +18,7 @@ npm run preview    # serves dist/
 - `content/CONTENT.md`: the source of truth for every fact on the site
 - `src/data/content.ts`: that content as typed data the pages render
 - `src/components/`: one component per section (Hero, About, Experience, Projects, Beyond, Skills, Contact)
-- `src/scripts/film/`: the "A day, in ink" film behind the hero's play tile: `ink.ts` (brush engine), `scenes.ts` (the nine panels), `audio.ts` (Web Audio piano at 77 BPM, brush scratches, key clicks), `player.ts` (dialog, X / mute / replay). Loaded only when the play button is pressed.
+- `src/scripts/film/`: the "A day in college, in ink" film behind the hero's play tile: `ink.ts` (brush engine), `scenes.ts` (the nine panels), `audio.ts` (original Web Audio beat at 104 BPM, brush scratches, key clicks), `player.ts` (dialog, X / mute / replay). Loaded only when the play button is pressed.
 - `src/scripts/interactions.ts`: scroll reveals, smooth scroll, and the sticky hero → About scroll handoff
 - `src/styles/global.css`: design tokens and shared styles
 - `src/assets/img/`: photos (Astro converts them to AVIF/WebP at build time)

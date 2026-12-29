@@ -355,7 +355,7 @@ export const scenes: Scene[] = [
   },
   {
     caption: '6:00 pm',
-    alt: "6:00 pm. A tiny me standing in front of the gym, a huge dark building that spreads across the page, like Purdue's Córdova Recreational Sports Center.",
+    alt: "6:00 pm. A tiny me standing in front of the gym, saying \"Gym\" in a speech bubble, a huge dark building that spreads across the page, like Purdue's Córdova Recreational Sports Center.",
     build(b) {
       b.line([40, 640], [W - 40, 646], 5, { dry: 0.6 });
       b.s([[740, 660], [560, 860]], 4.5);
@@ -377,6 +377,7 @@ export const scenes: Scene[] = [
       b.rect(760, 520, 80, 120, 4, { color: PAPER });
       // me, small, seen from behind
       prabhav(b, 800, 830, 1.15, STAND);
+      b.bubble(990, 742, 'Gym', 40, [826, 722]);
     },
   },
   {

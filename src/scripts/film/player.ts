@@ -1,10 +1,10 @@
-// "A day, in ink": full-screen player for the nine-panel brush animation.
+// "A day in college, in ink": full-screen player for the nine-panel brush animation.
 import markerUrl from '@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2?url';
 import { W, H, PAPER, FONT, drawStroke, drawText, drawTextBg, type Item, type Stroke } from './ink';
 import { scenes, buildScene } from './scenes';
 import { Sound, BEAT } from './audio';
 
-const SCENE = BEAT * 5; // each panel lasts five beats at 77 BPM (~3.9 s), cutting on the beat
+const SCENE = BEAT * 6; // each panel lasts six beats at 104 BPM (~3.46 s), cutting on the beat
 const TOTAL = SCENE * scenes.length;
 
 export function createPlayer(opener: HTMLElement) {
