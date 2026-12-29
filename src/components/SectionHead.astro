@@ -1,0 +1,40 @@
+---
+// Editorial section opener in the hero's language: a giant uppercase word set like PRABHAV / KANNEGANTI,
+// a gold section number, and the real heading laid over the word's lower edge, offset to one side.
+interface Props { num: string; word: string; label: string; id: string; align?: 'left' | 'right' }
+const { num, word, label, id, align = 'left' } = Astro.props;
+---
+<header class={`ed-head ed-${align}`} style={`--len:${word.length}`}>
+  <p class="ed-word" aria-hidden="true" data-reveal="mask"><span class="ed-in">{word}</span></p>
+  <div class="ed-sub">
+    <p class="ed-label" data-reveal="fast"><span class="ed-num">{num}</span><i></i>{label}</p>
+    <h2 id={id} data-reveal="fast" style="--d:1"><slot /></h2>
+  </div>
+</header>
+
+<style>
+  .ed-head { position: relative; margin-bottom: clamp(3rem, 7vw, 6rem); container-type: inline-size; }
+  .ed-word {
+    font-family: var(--font-serif); font-weight: 400; text-transform: uppercase; white-space: nowrap;
+    font-size: min(12rem, calc(96cqw / (var(--len) * 0.64))); line-height: 0.8; letter-spacing: -0.012em;
+    color: #1d1c1a; overflow: hidden; padding-top: 0.04em; margin-left: -0.04em;
+  }
+  .ed-right .ed-word { text-align: right; margin-right: -0.04em; }
+  .ed-in { display: inline-block; }
+  :global(.js-motion) .ed-word .ed-in { transform: translateY(102%); transition: transform 1.1s var(--ease-out); }
+  :global(.js-motion) .ed-word.is-in .ed-in { transform: none; }
+  :global(.js-motion) [data-reveal='mask'] { opacity: 1; transform: none; }
+  .ed-sub { position: relative; z-index: 3; display: grid; gap: 1rem; margin-top: clamp(-4.6rem, -4.4vw, -1.6rem); max-width: 46rem; }
+  .ed-left .ed-sub { margin-left: clamp(0rem, 16vw, 15rem); }
+  .ed-right .ed-sub { margin-left: auto; margin-right: clamp(0rem, 6vw, 6rem); }
+  .ed-label {
+    display: flex; align-items: center; gap: 0.8rem; font-size: 0.92rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .ed-num { font-size: clamp(2.2rem, 3.4vw, 3.2rem); font-weight: 400; letter-spacing: 0; line-height: 1; color: var(--gold); }
+  .ed-label i { width: 2.6rem; height: 1px; background: var(--gold); }
+  h2 { font-size: calc(var(--step-4) * 1.02); line-height: 0.98; }
+  @media (max-width: 760px) {
+    .ed-sub, .ed-left .ed-sub, .ed-right .ed-sub { margin: -1.1rem 0 0; }
+  }
+</style>

@@ -1,13 +1,11 @@
 ---
+import SectionHead from './SectionHead.astro';
 import Icon from './Icon.astro';
 import { experience } from '../data/content';
 ---
 <section class="section experience" id="experience" aria-labelledby="exp-title">
   <div class="wrap">
-    <header class="section-head">
-      <p class="tag" data-reveal="fast"><span class="num">02</span> Experience</p>
-      <h2 id="exp-title" data-reveal="fast" style="--d:1">Where I've <span class="serif accent">worked</span></h2>
-    </header>
+    <SectionHead num="02" word="Experience" label="Experience" id="exp-title">Where I've <span class="serif accent">worked</span></SectionHead>
 
     <div class="timeline" data-timeline>
     <span class="rail" aria-hidden="true"><span class="rail-fill"></span></span>

@@ -1,14 +1,12 @@
 ---
+import SectionHead from './SectionHead.astro';
 import { Picture } from 'astro:assets';
 import xc from '../assets/img/xc-race.jpg';
 import { beyond } from '../data/content';
 ---
 <section class="section beyond" id="beyond" aria-labelledby="beyond-title">
   <div class="wrap">
-    <header class="section-head">
-      <p class="tag" data-reveal><span class="num">04</span> Beyond the resume</p>
-      <h2 id="beyond-title" data-reveal style="--d:1">Outside <span class="serif accent">class</span></h2>
-    </header>
+    <SectionHead num="04" word="Outside" label="Beyond the résumé" id="beyond-title">Outside <span class="serif accent">class</span></SectionHead>
 
     <div class="b-grid">
       <figure class="b-photo" data-reveal>
@@ -34,24 +32,20 @@ import { beyond } from '../data/content';
 </section>
 
 <style>
-  .b-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
-  .b-photo { position: sticky; top: 6rem; margin: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line-strong); aspect-ratio: 4 / 5; }
+  .b-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .b-photo { position: sticky; top: 6rem; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; margin-top: clamp(-7rem, -6vw, -2rem); z-index: 1; }
   .b-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%; }
-  .b-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem 1rem; background: linear-gradient(transparent, rgba(10, 9, 8, 0.9)); }
+  .b-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 3rem 1.1rem 1rem; background: linear-gradient(transparent, rgba(0, 0, 0, 0.85)); }
   .b-photo figcaption .tag { color: var(--text); }
-  .b-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .b-item {
-    padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface);
-    display: grid; gap: 0.5rem; align-content: start;
-    transition: border-color var(--dur-2), transform var(--dur-2) var(--ease-out);
-  }
-  .b-item:hover { border-color: var(--line-strong); transform: translateY(-3px); }
-  .b-kicker { font-family: var(--font-label); font-size: 0.86rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
-  .b-item h3 { font-size: var(--step-1); letter-spacing: -0.02em; line-height: 1.2; }
-  .b-body { color: var(--muted); font-size: 0.96rem; line-height: 1.5; }
+  .b-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3.5vw, 3rem); }
+  .b-item { display: grid; gap: 0.5rem; align-content: start; padding: 1.6rem 0 2.2rem; border-top: 1px solid var(--line); }
+  .b-item:nth-child(even) { margin-top: 3.5rem; } /* staggered columns */
+  .b-kicker { font-size: 0.88rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
+  .b-item h3 { font-size: calc(var(--step-2) * 1.05); font-weight: 400; line-height: 1.08; letter-spacing: -0.005em; }
+  .b-body { color: var(--muted); line-height: 1.5; }
   @media (max-width: 860px) {
     .b-grid { grid-template-columns: 1fr; }
-    .b-photo { position: relative; top: 0; aspect-ratio: 4 / 3.4; }
+    .b-photo { position: relative; top: 0; aspect-ratio: 4 / 3.4; margin-top: 0; }
   }
-  @media (max-width: 560px) { .b-list { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .b-list { grid-template-columns: 1fr; } .b-item:nth-child(even) { margin-top: 0; } }
 </style>
