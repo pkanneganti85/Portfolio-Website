@@ -1,11 +1,11 @@
 ---
 interface Props {
-  name: 'mail' | 'linkedin' | 'github' | 'kaggle' | 'arrow' | 'arrow-down' | 'arrow-up' | 'menu' | 'close' | 'send' | 'pin';
+  name: 'mail' | 'linkedin' | 'github' | 'kaggle' | 'arrow' | 'arrow-down' | 'arrow-up' | 'menu' | 'close' | 'send' | 'pin' | 'doc';
   class?: string;
   label?: string;
 }
 const { name, class: cls = '', label } = Astro.props;
-const stroke = ['mail', 'arrow', 'arrow-down', 'arrow-up', 'menu', 'close', 'send', 'pin'].includes(name);
+const stroke = ['mail', 'arrow', 'arrow-down', 'arrow-up', 'menu', 'close', 'send', 'pin', 'doc'].includes(name);
 const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': 'true' as const };
 ---
 {stroke ? (
@@ -17,6 +17,7 @@ const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hid
     {name === 'menu' && (<><path d="M4 8h16" /><path d="M4 16h16" /></>)}
     {name === 'close' && (<><path d="M6 6l12 12" /><path d="M18 6 6 18" /></>)}
     {name === 'send' && (<><path d="M21 3 10 14" /><path d="m21 3-7 18-4-7-7-4 18-7Z" /></>)}
+    {name === 'doc' && (<><path d="M7 3h7l4 4v14H7Z" /><path d="M14 3v4h4" /><path d="M10 12h5M10 16h5" /></>)}
     {name === 'pin' && (<><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></>)}
   </svg>
 ) : (

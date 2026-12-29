@@ -56,3 +56,67 @@ if (hero && next && !reduced) {
   wide.addEventListener('change', onScroll);
   apply();
 }
+
+// ---------- Experience timeline: the gold line draws down as you scroll ----------
+const timeline = document.querySelector<HTMLElement>('[data-timeline]');
+if (timeline) {
+  const jobs = [...timeline.querySelectorAll<HTMLElement>('.job')];
+  if (reduced) {
+    timeline.style.setProperty('--p', '1');
+    jobs.forEach((j) => j.classList.add('is-lit'));
+  } else {
+    let tick = false;
+    const draw = () => {
+      tick = false;
+      const r = timeline.getBoundingClientRect();
+      const line = window.innerHeight * 0.62 - r.top; // the pen sits a little below mid-screen
+      const p = Math.min(1, Math.max(0, line / r.height));
+      timeline.style.setProperty('--p', p.toFixed(4));
+      for (const j of jobs) j.classList.toggle('is-lit', j.offsetTop + 40 <= line);
+    };
+    timeline.style.setProperty('--p', '0');
+    const req = () => { if (!tick) { tick = true; requestAnimationFrame(draw); } };
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    draw();
+  }
+}
+
+// ---------- Project covers: colour when in view on touch screens (hover does it elsewhere) ----------
+if (!fine && 'IntersectionObserver' in window) {
+  const cio = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)),
+    { rootMargin: '-30% 0px -30% 0px' },
+  );
+  document.querySelectorAll('.projects .card').forEach((c) => cio.observe(c));
+}
+
+// ---------- Hero tiles: slight parallax on scroll and with the pointer (desktop only) ----------
+const tiles = [
+  { el: document.querySelector<HTMLElement>('.tile-play'), scroll: 0.07, move: 9 },
+  { el: document.querySelector<HTMLElement>('.tile-art'), scroll: 0.14, move: -14 },
+].filter((t): t is { el: HTMLElement; scroll: number; move: number } => Boolean(t.el));
+if (hero && tiles.length && !reduced) {
+  const wide = window.matchMedia('(min-width: 761px)');
+  let tx = 0, ty = 0, cx = 0, cy = 0, frame = 0;
+  const render = () => {
+    frame = 0;
+    if (!wide.matches) { tiles.forEach((t) => (t.el.style.translate = '')); return; }
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    const sy = Math.min(window.scrollY, window.innerHeight * 1.2);
+    for (const t of tiles) t.el.style.translate = `${(cx * t.move).toFixed(2)}px ${(cy * t.move - sy * t.scroll).toFixed(2)}px`;
+    if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) frame = requestAnimationFrame(render);
+  };
+  const kick = () => { if (!frame) frame = requestAnimationFrame(render); };
+  if (fine) {
+    hero.addEventListener('pointermove', (e) => {
+      tx = (e.clientX / window.innerWidth - 0.5) * 2;
+      ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      kick();
+    });
+    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
+  }
+  window.addEventListener('scroll', kick, { passive: true });
+  wide.addEventListener('change', kick);
+}

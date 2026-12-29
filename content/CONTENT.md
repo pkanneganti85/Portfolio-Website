@@ -19,8 +19,8 @@ The design of the current site (`index.html`, `styles.css`) does not matter. Ign
 
 ### Undergraduate Researcher, Personalized Healthcare Chatbot Research Team, Purdue University
 Dec 2026 – Present · West Lafayette, IN (Remote)
-- Contribute to an HCI research team building a personalized healthcare chatbot with long-term user memory.
-- Evaluate memory reliability, design persona-fact accuracy test cases, and support backend memory systems.
+- Research/Evaluation track on an HCI team building a healthcare chatbot that remembers users’ health context.
+- Design synthetic test cases with planted errors and severity-rated answer keys to evaluate health-memory review.
 
 ### Software Development Contributor, ACM SIGAPP, Purdue University
 Sep 2026 – Present · West Lafayette, IN
@@ -45,6 +45,7 @@ Apr 2025 – Mar 2026 · Remote
 - Final report title: "Analyzing Drivers of Video Game Sales" (Fall 2026 CS 17600, L11 team 02). Team of 4.
 - Cleaned and merged three Kaggle datasets: Video Game Sales (16,719 rows), Sales of Video Games (6,825 rows), Video Game Sales 2024 (64,016 rows).
 - Findings: games with critic scores of 80+ have a much higher sales ceiling (median sales in the 90–100 tier are several times those below 80); North America (40.4%) and Europe (40.9%) account for over 81% of global sales.
+- My part (from the Dec 2026 resume): designed the project's research questions and hypotheses; built the final presentation and revised the final report.
 - Report PDF: public/files/cs17600-video-game-sales-report.pdf (copy with the three teammates' email addresses removed; their names stay as co-authors)
 - Image: chart "Sales Distribution by Critic Score Tier" (src/assets/img/vg-critic-boxplot.png)
 
@@ -86,6 +87,10 @@ Apr 2025 – Mar 2026 · Remote
 - hackmcstx-award.jpg: hackathon award certificate
 - ai-ml.png: AI/ML illustration, recoloured to the site palette (hero right tile)
 - The old formal headshot was dropped (Dec 2026) and must not be used anywhere.
+
+## Résumé
+- public/files/Prabhav_Kanneganti_Resume.pdf: the Dec 2026 resume with the phone number removed from the PDF text (email, LinkedIn, site and GitHub kept). Linked from the nav and Contact.
+- Note: the resume's GitHub link reads github.com/kanneganti85; the site uses github.com/pkanneganti85.
 
 ## Footer quote
 - “Shoot for the stars, so if you fall, you land on a cloud” — Kanye West (chosen by Prabhav, Dec 2026; shown over the gold laser loop at the bottom of the page)

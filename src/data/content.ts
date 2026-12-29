@@ -13,6 +13,7 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/prabhavkanneganti/',
   github: 'https://github.com/pkanneganti85',
   kaggle: 'https://www.kaggle.com/prabhavkanneganti/code',
+  resume: '/files/Prabhav_Kanneganti_Resume.pdf',
 };
 
 export type Job = {
@@ -37,8 +38,8 @@ export const experience: Job[] = [
     current: true,
     location: 'West Lafayette, IN (Remote)',
     bullets: [
-      'Contribute to an HCI research team building a personalized healthcare chatbot with long-term user memory.',
-      'Evaluate memory reliability, design persona-fact accuracy test cases, and support backend memory systems.',
+      'Research/Evaluation track on an HCI team building a healthcare chatbot that remembers users’ health context.',
+      'Design synthetic test cases with planted errors and severity-rated answer keys to evaluate health-memory review.',
     ],
   },
   {
@@ -124,6 +125,7 @@ export const projects: Project[] = [
     facts: [
       'Games with critic scores of 80+ have a much higher sales ceiling.',
       'North America and Europe account for over 81% of global sales.',
+      'My part: designed the research questions and hypotheses, built the final presentation and revised the final report.',
     ],
     tags: ['Python', 'pandas', 'Data cleaning', 'Visualization'],
     links: [{ label: 'Read the report (PDF)', href: '/files/cs17600-video-game-sales-report.pdf' }],

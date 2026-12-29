@@ -18,7 +18,10 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
         {items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
       </ul>
     </nav>
-    <a class="pill" href="#contact">Contact</a>
+    <div class="nav-cta">
+      <a class="pill pill-gold" href={links.resume} target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+      <a class="pill" href="#contact">Contact</a>
+    </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
       <span class="sr-only">Open menu</span>
       <Icon name="menu" class="i-open" />
@@ -33,6 +36,7 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
     </ul>
     <div class="mm-foot">
       <a href={`mailto:${links.email}`}>{links.email}</a>
+      <a href={links.resume} target="_blank" rel="noopener" class="mm-resume">Résumé (PDF)</a>
       <div class="mm-social">
         <a href={links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" label="LinkedIn" /></a>
         <a href={links.github} target="_blank" rel="noopener"><Icon name="github" label="GitHub" /></a>
@@ -55,6 +59,9 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
   .nav.is-hidden { transform: translateY(-100%); }
   /* backdrop-filter would make the header the containing block of the fixed menu: drop it while open */
   .nav.menu-open { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; }
+  /* joins the hero load-in */
+  :global(.js-motion) .nav-inner { animation: nav-in 900ms var(--ease-out) 760ms backwards; }
+  @keyframes nav-in { from { opacity: 0; transform: translateY(-10px); } }
   .nav-inner {
     width: min(100% - 2 * var(--gutter), 1440px); margin-inline: auto;
     display: flex; align-items: center; gap: 2rem; height: 4.75rem;
@@ -72,8 +79,11 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
     transition: color var(--dur-1), background-size var(--dur-2) var(--ease-out);
   }
   .nav-links a:hover, .nav-links a.is-active { color: var(--text); background-size: calc(100% - 1.5rem) 1px; }
+  .nav-cta { margin-left: auto; display: flex; gap: 0.6rem; }
+  .pill-gold { border-color: rgba(198, 161, 91, 0.6) !important; color: var(--gold) !important; }
+  .pill-gold:hover { background: var(--gold); color: var(--ink) !important; }
   .pill {
-    margin-left: auto; display: inline-flex; align-items: center; min-height: 40px; padding: 0 1.1rem;
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 1.1rem;
     border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text);
     transition: border-color var(--dur-2), color var(--dur-2), background-color var(--dur-2);
   }
@@ -97,14 +107,15 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
     animation: mm-in 500ms var(--ease-out) both; animation-delay: calc(var(--i) * 60ms);
   }
   @keyframes mm-in { from { opacity: 0; transform: translateY(24px); } }
-  .mm-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); font-size: 0.95rem; }
+  .mm-resume { color: var(--gold); }
+  .mm-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); font-size: 0.95rem; }
   .mm-foot > a { min-height: 44px; display: inline-flex; align-items: center; }
   .mm-social { display: flex; gap: 0.5rem; }
   .mm-social a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); }
   .mm-social :global(svg) { width: 20px; height: 20px; }
 
   @media (max-width: 760px) {
-    .nav-links, .pill { display: none; }
+    .nav-links, .nav-cta { display: none; }
     .menu-btn { display: grid; }
   }
 </style>
