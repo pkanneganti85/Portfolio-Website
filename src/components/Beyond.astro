@@ -1,0 +1,53 @@
+---
+import SectionHead from './SectionHead.astro';
+import { Picture } from 'astro:assets';
+import xc from '../assets/img/xc-race.jpg';
+import { beyond } from '../data/content';
+---
+<section class="section beyond" id="beyond" aria-labelledby="beyond-title">
+  <div class="wrap">
+    <SectionHead num="04" word="Outside" label="Beyond the résumé" id="beyond-title">Outside <span class="serif accent">class</span></SectionHead>
+
+    <div class="b-grid">
+      <figure class="b-photo" data-reveal>
+        <Picture src={xc} formats={['avif', 'webp']} widths={[400, 600, 800]} sizes="(max-width: 860px) 92vw, 420px" alt="Prabhav running a cross country race in a green team uniform" loading="lazy" decoding="async" />
+        <figcaption><span class="tag">Cross country, high school</span></figcaption>
+      </figure>
+      <ul class="b-list" role="list">
+        {beyond.map((b, i) => (
+          <li class="b-item" data-reveal style={`--d:${i + 1}`}>
+            <p class="b-kicker">{b.kicker}</p>
+            <h3>{b.title}</h3>
+            <p class="b-body">{b.body}</p>
+          </li>
+        ))}
+        <li class="b-item" data-reveal style={`--d:${beyond.length + 1}`}>
+          <p class="b-kicker">Pre-college · Summer 2025</p>
+          <h3>AI in Modern Society</h3>
+          <p class="b-body">Stevens Institute of Technology.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .b-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .b-photo { position: sticky; top: 6rem; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; margin-top: clamp(-7rem, -6vw, -2rem); z-index: 1; }
+  .b-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%; }
+  .b-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 3rem 1.1rem 1rem; background: linear-gradient(transparent, rgba(0, 0, 0, 0.85)); }
+  .b-photo figcaption .tag { color: var(--text); }
+  .b-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3.5vw, 3rem); }
+  .b-item { display: grid; gap: 0.5rem; align-content: start; padding: 1.6rem 0 2.2rem; border-top: 1px solid var(--line); }
+  .b-item:nth-child(even) { margin-top: 3.5rem; } /* staggered columns */
+  .b-kicker { font-size: 0.88rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
+  .b-item h3 { font-size: calc(var(--step-2) * 1.05); font-weight: 400; line-height: 1.08; letter-spacing: -0.005em; }
+  .b-body { color: var(--muted); line-height: 1.5; }
+  @media (max-width: 1200px) { .b-list { grid-template-columns: 1fr; } .b-item:nth-child(even) { margin-top: 0; } .b-item { padding: 1.3rem 0 1.6rem; } }
+  @media (max-width: 860px) {
+    .b-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .b-grid { grid-template-columns: 1fr; }
+    .b-photo { position: relative; top: 0; aspect-ratio: 4 / 3.4; margin-top: 0; }
+  }
+  @media (max-width: 560px) { .b-list { grid-template-columns: 1fr; } .b-item:nth-child(even) { margin-top: 0; } }
+</style>

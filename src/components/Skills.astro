@@ -1,0 +1,40 @@
+---
+import SectionHead from './SectionHead.astro';
+import { skills } from '../data/content';
+---
+<section class="section skills" id="skills" aria-labelledby="skills-title">
+  <div class="s-bg" aria-hidden="true">
+    <video class="s-video" data-bgvideo="ash" poster="/video/ash-poster.jpg" muted loop playsinline preload="none" tabindex="-1"></video>
+  </div>
+  <div class="wrap">
+    <SectionHead num="05" word="Toolkit" label="Skills" id="skills-title" align="right">What I <span class="serif accent">work with</span></SectionHead>
+    <dl class="s-groups">
+      {skills.map((g, i) => (
+        <div class="s-row" data-reveal="fast" style={`--d:${i}`}>
+          <dt>{g.group}</dt>
+          <dd>
+            <ul role="list">{g.items.map((s) => <li>{s}</li>)}</ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .skills { padding-block: clamp(6rem, 11vw, 9rem); overflow: hidden; isolation: isolate; }
+  .s-bg { position: absolute; inset: 0; z-index: -1; }
+  .s-video { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+  .s-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#000 0%, rgba(0,0,0,.2) 30%, rgba(0,0,0,.2) 70%, #000 100%), linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,0) 55%); }
+  .s-groups { display: grid; max-width: 64rem; margin-left: auto; }
+  .s-row { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--line-strong); align-items: baseline; }
+  .s-row dt { font-size: 0.9rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
+  .s-row ul { display: flex; flex-wrap: wrap; gap: 0.2rem 0; }
+  .s-row li {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem); line-height: 1.2; color: var(--text); text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9);
+    transition: color var(--dur-2);
+  }
+  .s-row li:not(:last-child)::after { content: '/'; margin: 0 0.55em; color: var(--gold); opacity: 0.55; font-weight: 400; }
+  .s-row li:hover { color: var(--gold); }
+  @media (max-width: 640px) { .s-row { grid-template-columns: 1fr; gap: 0.5rem; } }
+</style>

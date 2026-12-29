@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Beyond from '../components/Beyond.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base>
+  <Nav />
+  <main id="main" tabindex="-1">
+    <div class="stack">
+      <Hero />
+      <About />
+    </div>
+    <Experience />
+    <Projects />
+    <Beyond />
+    <Skills />
+    <Contact />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* Hero sticks only until About has fully covered it */
+  .stack { position: relative; }
+</style>
+
+<script>
+  import '../scripts/interactions';
+  import '../scripts/bgvideo';
+</script>

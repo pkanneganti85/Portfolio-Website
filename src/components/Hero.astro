@@ -1,0 +1,222 @@
+---
+import { Picture } from 'astro:assets';
+import beach from '../assets/img/beach.jpg';
+import aiml from '../assets/img/ai-ml.png';
+import Icon from './Icon.astro';
+---
+<section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+  <div class="frame">
+    <h1 id="hero-title" class="name">
+      <span class="w w1"><span class="in">Prabhav</span></span>
+      <span class="w w2"><span class="in">Kanneganti</span></span>
+    </h1>
+
+    <figure class="photo" data-hero-img>
+      <Picture
+        src={beach}
+        formats={['avif', 'webp']}
+        widths={[480, 720, 960, 1280]}
+        sizes="(max-width: 760px) 52vw, 26vw"
+        alt="Prabhav standing on a beach, looking out over the water, with waves and a wide blue sky behind him"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </figure>
+
+    <div class="tile tile-play" data-hero-img>
+      <button type="button" class="play" data-film-open aria-haspopup="dialog" aria-controls="film">
+        <span class="sr-only">Play: a day in college, drawn in ink (31 seconds, with sound)</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.8l-10-6.4C8.9 4.3 8 4.8 8 5.6Z" /></svg>
+      </button>
+      <p class="tile-cap" aria-hidden="true"><span class="cap-a">A day in college,</span> <span class="cap-b">in ink <span class="cap-time">0:31</span></span></p>
+    </div>
+
+    <figure class="tile tile-art" data-hero-img>
+      <Picture src={aiml} formats={['avif', 'webp']} widths={[400, 640, 1000]} sizes="(max-width: 760px) 30vw, 20vw" alt="Illustration of the letters AI and ML with turning gears and a worker pulling a lever" loading="eager" decoding="async" />
+    </figure>
+
+    <p class="cap-m" aria-hidden="true"><span class="cap-m-dot"></span>A day in college, in ink <span>0:31</span></p>
+    <p class="ident">
+      Artificial Intelligence at Purdue.<br />
+      The data side of machine learning:<br />
+      datasets, evaluation, backend.
+    </p>
+
+    <a href="#about" class="cue" aria-label="Scroll to About"><Icon name="arrow-down" /></a>
+  </div>
+</section>
+
+<div class="film" id="film" role="dialog" aria-modal="true" aria-label="A day in college, drawn in ink" hidden data-film>
+  <div class="film-stage"><canvas data-film-canvas aria-hidden="true"></canvas><p class="sr-only" aria-live="polite" data-film-caption></p></div>
+  <div class="film-ctrls">
+    <button type="button" class="fbtn" data-film-mute aria-pressed="false">
+      <svg viewBox="0 0 24 24" class="i-sound" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      <svg viewBox="0 0 24 24" class="i-muted" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" /><path d="m17 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      <span class="sr-only">Mute sound</span>
+    </button>
+    <button type="button" class="fbtn fbtn-x" data-film-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      <span class="sr-only">Close</span>
+    </button>
+  </div>
+  <button type="button" class="replay" data-film-replay hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    Replay
+  </button>
+</div>
+
+<style>
+  .hero {
+    position: sticky; top: 0; z-index: 0; height: 100svh; min-height: 560px;
+    display: grid; place-items: center; padding: 4.75rem var(--gutter) 1.5rem;
+    background: var(--bg); overflow: hidden; transform-origin: 50% 50%;
+  }
+  .frame {
+    position: relative; container-type: inline-size;
+    width: min(100%, 1440px, (100svh - 7rem) * 1.72); aspect-ratio: 16 / 9.3;
+  }
+  .name { font-family: var(--font-serif); font-weight: 400; color: #d8d5cf; text-transform: uppercase; letter-spacing: -0.012em; line-height: 0.8; }
+  .w { position: absolute; display: block; overflow: hidden; padding: 0.04em 0.02em 0.02em; font-size: 10.6cqw; white-space: nowrap; }
+  .w1 { left: 1.5%; top: 11%; z-index: 3; }
+  .w2 { right: 0.5%; bottom: 2%; z-index: 3; }
+  .in { display: block; }
+
+  .photo { position: absolute; left: 37.5%; top: 21%; width: 25%; aspect-ratio: 1 / 1.4; margin: 0; z-index: 2; overflow: hidden; background: var(--surface); }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 26% 70%; transition: transform 1.2s var(--ease-out); }
+  .photo:hover :global(img) { transform: scale(1.04); }
+
+  .tile { position: absolute; margin: 0; z-index: 2; }
+  .tile-play { left: 16%; top: 43%; width: 11%; }
+  .play {
+    position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 0.96;
+    border-radius: 15%; background: linear-gradient(180deg, #f6f6f6, #e6e6e6);
+    border: 1px solid #cfcfcf; box-shadow: inset 0 1px 0 #fff, 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+    transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+  }
+  .play svg { width: 36%; fill: #141414; margin-left: 6%; transition: fill var(--dur-2), transform 500ms var(--ease-out); }
+  .play:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 #fff, 0 24px 50px -16px rgba(0, 0, 0, 0.95), 0 0 0 1px var(--gold); }
+  .play:hover svg { fill: var(--gold-deep); transform: scale(1.06); }
+  .play:active { transform: scale(0.98); }
+  /* one line, running past the tile's right edge like a gallery label */
+  .cap-m { display: none; }
+  .tile-cap {
+    margin-top: 0.8rem; display: flex; align-items: baseline; gap: 0.4em; width: max-content; white-space: nowrap;
+    font-family: var(--font-mono); font-size: clamp(0.74rem, 0.86cqw, 0.92rem); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--muted);
+  }
+  .cap-b { display: inline-flex; align-items: baseline; gap: 0.9em; }
+  .cap-time { color: var(--gold); position: relative; padding-left: 0.9em; }
+  .cap-time::before { content: ''; position: absolute; left: 0; top: 50%; width: 0.5em; height: 1px; background: var(--gold); opacity: 0.7; }
+
+  .tile-art { right: 7%; top: 16%; width: 19%; padding: 1.1cqw; background: #0d0d0d; border: 1px solid var(--line); }
+  .tile-art :global(img) { width: 100%; height: auto; }
+
+  .ident {
+    position: absolute; left: 1.8%; top: 72%; z-index: 2; max-width: 26%;
+    font-family: var(--font-mono); font-size: clamp(0.8rem, 1cqw, 1rem); line-height: 1.45; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--text);
+  }
+  .cue {
+    position: absolute; left: 1.8%; bottom: 0; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center;
+    border: 1px solid var(--line-strong); border-radius: 50%; color: var(--muted); transition: color var(--dur-2), border-color var(--dur-2);
+  }
+  .cue:hover { color: var(--gold); border-color: var(--gold); }
+  .cue :global(svg) { width: 18px; height: 18px; }
+
+  /* Load-in (about 1.6 s, CSS only, skipped for reduced motion): a gold hairline draws across the frame,
+     the photo opens from its centre, the names rise out of their masks, then the tiles and labels settle. */
+  .frame::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; z-index: 4; pointer-events: none;
+    background: var(--gold); opacity: 0; transform-origin: center;
+  }
+  :global(.js-motion) .frame::before { animation: hairline 1.25s var(--ease-out) both; }
+  :global(.js-motion) .in { animation: rise 1.15s var(--ease-out) 180ms backwards; }
+  :global(.js-motion) .w2 .in { animation-delay: 300ms; }
+  :global(.js-motion) .photo { animation: open-c 1.3s var(--ease-out) 80ms backwards; }
+  :global(.js-motion) .photo :global(img) { animation: settle 1.8s var(--ease-out) 80ms backwards; }
+  :global(.js-motion) .tile-play, :global(.js-motion) .tile-art { animation: unveil 1.1s var(--ease-out) backwards; }
+  :global(.js-motion) .tile-play { animation-delay: 620ms; }
+  :global(.js-motion) .tile-art { animation-delay: 720ms; }
+  :global(.js-motion) .ident { animation: fade 1s var(--ease-out) 880ms backwards; }
+  :global(.js-motion) .cue { animation: fade 1s var(--ease-out) 1000ms backwards; }
+  @keyframes hairline {
+    0% { opacity: 1; transform: scaleX(0); }
+    55% { opacity: 1; transform: scaleX(1); }
+    100% { opacity: 0; transform: scaleX(1); }
+  }
+  @keyframes rise { from { transform: translateY(105%); } }
+  @keyframes open-c { from { clip-path: inset(50% 50% 50% 50%); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes settle { from { transform: scale(1.12); } }
+  @keyframes unveil { from { clip-path: inset(100% 0 0 0); transform: translateY(24px); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } }
+
+  /* laptops and tablets: the caption would reach the photo, so it stacks into two deliberate lines */
+  @media (max-width: 1280px) and (min-width: 761px) {
+    .tile-cap { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    .tile-play { top: 38%; }
+  }
+  @media (max-width: 1100px) and (min-width: 761px) { .ident { max-width: 34%; } }
+
+  /* Phones: name / photo with tiles either side / surname */
+  @media (max-width: 760px) {
+    .hero { position: relative; height: auto; min-height: 0; place-items: start stretch; padding-top: 6.5rem; padding-bottom: 3.5rem; }
+    .frame { width: 100%; aspect-ratio: auto; display: grid; grid-template-columns: 24% 1fr 28%; grid-template-areas: 'n1 n1 n1' 'pl ph ar' 'n2 n2 n2' 'cm cm cm' 'id id id'; align-items: center; }
+    .name { display: contents; }
+    .w { position: relative; inset: auto; font-size: 19vw; }
+    .w1 { grid-area: n1; justify-self: start; margin-bottom: -0.18em; }
+    .w2 { grid-area: n2; justify-self: end; font-size: 13.4vw; margin-top: -0.22em; }
+    .photo { position: relative; inset: auto; grid-area: ph; width: 100%; aspect-ratio: 1 / 1.15; }
+    .tile { position: relative; inset: auto; }
+    .tile-play { grid-area: pl; width: 112%; margin-right: -12%; align-self: end; margin-bottom: 14%; z-index: 3; }
+    .tile-art { grid-area: ar; width: 118%; margin-left: -18%; align-self: start; margin-top: 12%; z-index: 3; padding: 2vw; }
+    /* phones: a deliberate two-line label, then the running time */
+    /* phones: the tile is too narrow for a label, so it moves under the names as one line */
+    .tile-cap { display: none; }
+    .cap-m {
+      display: flex; align-items: center; gap: 0.6rem; grid-area: cm; margin-top: 1.4rem;
+      font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--muted);
+    }
+    .cap-m span:last-child { color: var(--gold); }
+    .cap-m-dot { width: 1.6rem; height: 1px; background: var(--gold); }
+    .ident { position: relative; inset: auto; grid-area: id; max-width: none; margin-top: 0.9rem; font-size: 0.74rem; }
+    .cue { display: none; }
+  }
+
+  /* ---------- Film overlay ---------- */
+  .film { position: fixed; inset: 0; z-index: 300; background: #0a0a0a; display: grid; place-items: center; }
+  .film[hidden] { display: none; }
+  .film-stage { width: min(100vw, 100dvh * 16 / 9); aspect-ratio: 16 / 9; position: relative; }
+  .film-stage canvas { width: 100%; height: 100%; display: block; background: #efebe0; }
+  .film-ctrls { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: flex; gap: 10px; z-index: 2; }
+  .fbtn {
+    width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%;
+    background: rgba(18, 18, 18, 0.88); color: #efebe0; border: 1px solid rgba(239, 235, 224, 0.4);
+    transition: background-color var(--dur-2), color var(--dur-2);
+  }
+  .fbtn svg { width: 22px; height: 22px; fill: currentColor; }
+  .fbtn:hover { background: #efebe0; color: #121212; }
+  .fbtn-x { width: 56px; height: 56px; }
+  .fbtn-x svg { width: 26px; height: 26px; }
+  .fbtn .i-muted { display: none; }
+  .fbtn[aria-pressed='true'] .i-muted { display: block; }
+  .fbtn[aria-pressed='true'] .i-sound { display: none; }
+  .replay {
+    position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 2;
+    display: inline-flex; align-items: center; gap: 0.6rem; min-height: 50px; padding: 0 1.4rem; border-radius: 999px;
+    background: #121212; color: #efebe0; border: 1px solid rgba(239, 235, 224, 0.4); font-weight: 600;
+  }
+  .replay[hidden] { display: none; }
+  .replay svg { width: 20px; height: 20px; }
+  .replay:hover { background: #efebe0; color: #121212; }
+</style>
+
+<script>
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-film-open]')!;
+  let player: { open: () => void } | null = null;
+  openBtn.addEventListener('click', async () => {
+    if (!player) {
+      const mod = await import('../scripts/film/player');
+      player = mod.createPlayer(openBtn);
+    }
+    player.open();
+  });
+</script>

@@ -1,0 +1,195 @@
+---
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
+import { links } from '../data/content';
+import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
+---
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="c-glow" aria-hidden="true"></div>
+  <div class="wrap">
+  <SectionHead num="06" word="Contact" label="Contact" id="contact-title">Get in <span class="serif accent">touch</span></SectionHead>
+  <div class="c-grid">
+    <div class="c-copy">
+      <p class="c-lede" data-reveal style="--d:2">
+        I'm looking for Summer 2027 internships and research in ML, data, or backend engineering.
+        Email is the fastest way to reach me.
+      </p>
+
+      <a class="c-email" href={`mailto:${links.email}`} data-reveal style="--d:3" >
+        <span class="c-email-label tag">Email</span>
+        <span class="c-email-addr">{links.email}</span>
+        <Icon name="arrow" class="c-email-arrow" />
+      </a>
+
+      <ul class="c-socials" role="list" data-reveal style="--d:4">
+        <li><a class="btn btn-primary" href={`mailto:${links.email}`}><Icon name="mail" />Email</a></li>
+        <li><a class="btn btn-ghost btn-resume" href={links.resume} target="_blank" rel="noopener"><Icon name="doc" />Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a></li>
+        <li><a class="btn btn-ghost" href={links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn</a></li>
+        <li><a class="btn btn-ghost" href={links.github} target="_blank" rel="noopener"><Icon name="github" />GitHub</a></li>
+        <li><a class="btn btn-ghost" href={links.kaggle} target="_blank" rel="noopener"><Icon name="kaggle" />Kaggle</a></li>
+      </ul>
+    </div>
+
+    <form
+      class="c-form"
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      novalidate
+      data-contact-form
+      data-enabled={formEnabled ? 'true' : 'false'}
+      data-email={links.email}
+      data-reveal
+      style="--d:2"
+      aria-describedby="form-note"
+    >
+      <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+      <input type="hidden" name="subject" value="New message from prabhavkanneganti.com" />
+      <input type="hidden" name="from_name" value="prabhavkanneganti.com" />
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div class="field">
+        <label for="cf-name">Name <span aria-hidden="true">*</span></label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-err" />
+        <p class="err" id="cf-name-err" data-err-for="name"></p>
+      </div>
+      <div class="field">
+        <label for="cf-email">Email <span aria-hidden="true">*</span></label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="cf-email-err" />
+        <p class="err" id="cf-email-err" data-err-for="email"></p>
+      </div>
+      <div class="field">
+        <label for="cf-msg">Message <span aria-hidden="true">*</span></label>
+        <textarea id="cf-msg" name="message" rows="5" required aria-describedby="cf-msg-err"></textarea>
+        <p class="err" id="cf-msg-err" data-err-for="message"></p>
+      </div>
+      <button type="submit" class="btn btn-primary c-submit">
+        <span class="c-submit-label">Send message</span>
+        <Icon name="send" />
+      </button>
+      <p class="form-note" id="form-note">
+        {formEnabled
+          ? 'Fields marked * are required. Your message goes straight to my inbox.'
+          : 'Fields marked * are required. Sending opens your email app with the message filled in.'}
+      </p>
+      <p class="status" role="status" aria-live="polite" data-status></p>
+    </form>
+  </div>
+  </div>
+</section>
+
+<style>
+  .contact { overflow: hidden; }
+  .c-glow { position: absolute; inset: auto -20% -40% -20%; height: 80%; pointer-events: none; background: radial-gradient(50% 50% at 50% 100%, rgba(198, 161, 91, 0.10), transparent 70%); }
+  .c-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: start; margin-left: clamp(0rem, 8vw, 8rem); }
+  .c-copy { display: grid; gap: 1.5rem; }
+  .c-lede { color: var(--muted); font-size: var(--step-1); line-height: 1.5; max-width: 44ch; }
+  .c-email {
+    display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.25rem 1rem;
+    padding: 1.4rem 0; border-block: 1px solid var(--line-strong);
+  }
+  .c-email-label { grid-column: 1 / -1; }
+  .c-email-addr { font-family: var(--font-display); font-size: clamp(1.5rem, 0.9rem + 2.2vw, 2.8rem); font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; line-height: 1.1; transition: color var(--dur-2); }
+  .c-email :global(.c-email-arrow) { width: clamp(1.6rem, 3vw, 2.4rem); height: auto; color: var(--gold); transition: transform var(--dur-2) var(--ease-out); }
+  .c-email:hover .c-email-addr { color: var(--gold); }
+  .c-email:hover :global(.c-email-arrow) { transform: translate(4px, -4px) rotate(0deg); }
+  .c-socials { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  .c-form { display: grid; gap: 1.6rem; padding-top: 0.4rem; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .field { display: grid; gap: 0.4rem; }
+  .field label { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .field label span { color: var(--gold); }
+  .field input, .field textarea {
+    width: 100%; min-height: 48px; padding: 0.6rem 0; border-radius: 0;
+    background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); font-size: 1.25rem;
+    transition: border-color var(--dur-2), box-shadow var(--dur-2);
+  }
+  .field textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
+  .field input:hover, .field textarea:hover { border-color: rgba(243, 237, 228, 0.4); }
+  .field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 1px 0 0 var(--gold); }
+  .field [aria-invalid='true'] { border-color: #ff8a8a; }
+  .err { color: #ff9c9c; font-size: 0.86rem; min-height: 0; }
+  .err:empty { display: none; }
+  .c-submit { justify-self: start; margin-top: 0.3rem; }
+  .c-submit[disabled] { opacity: 0.6; cursor: progress; }
+  .form-note { color: var(--dim); font-size: 0.84rem; }
+  .status { font-size: 0.95rem; }
+  .status:empty { display: none; }
+  .status.ok { color: var(--champagne); }
+  .status.bad { color: #ff9c9c; }
+  .status a { text-decoration: underline; }
+
+  @media (max-width: 1200px) { .c-grid { margin-left: 0; } }
+  @media (max-width: 900px) { .c-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .c-socials li { flex: 1 1 calc(50% - 0.3rem); } .c-socials .btn { width: 100%; } }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const enabled = form.dataset.enabled === 'true';
+    const to = form.dataset.email!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('.c-submit')!;
+    const label = btn.querySelector<HTMLElement>('.c-submit-label')!;
+    const fields = {
+      name: form.querySelector<HTMLInputElement>('#cf-name')!,
+      email: form.querySelector<HTMLInputElement>('#cf-email')!,
+      message: form.querySelector<HTMLTextAreaElement>('#cf-msg')!,
+    };
+    const messages: Record<string, (el: HTMLInputElement | HTMLTextAreaElement) => string> = {
+      name: (el) => (el.value.trim() ? '' : 'Please enter your name.'),
+      email: (el) => (!el.value.trim() ? 'Please enter your email so I can reply.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) ? 'That email looks incomplete, e.g. name@example.com.' : ''),
+      message: (el) => (el.value.trim().length < 5 ? 'Please write a short message.' : ''),
+    };
+    const check = (key: keyof typeof fields) => {
+      const el = fields[key];
+      const msg = messages[key](el);
+      const err = form.querySelector<HTMLElement>(`[data-err-for="${key}"]`)!;
+      err.textContent = msg;
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return !msg;
+    };
+    (Object.keys(fields) as (keyof typeof fields)[]).forEach((k) => {
+      fields[k].addEventListener('blur', () => { if (fields[k].value) check(k); });
+      fields[k].addEventListener('input', () => { if (fields[k].getAttribute('aria-invalid') === 'true') check(k); });
+    });
+
+    const setStatus = (html: string, kind: 'ok' | 'bad' | '') => { status.className = `status ${kind}`; status.innerHTML = html; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const order: (keyof typeof fields)[] = ['name', 'email', 'message'];
+      const bad = order.filter((k) => !check(k));
+      if (bad.length) { fields[bad[0]].focus(); return; }
+
+      const name = fields.name.value.trim();
+      const email = fields.email.value.trim();
+      const message = fields.message.value.trim();
+      const mailto = `mailto:${to}?subject=${encodeURIComponent(`Hello from ${name}`)}&body=${encodeURIComponent(`${message}\n\n${name}\n${email}`)}`;
+
+      if (!enabled) {
+        window.location.href = mailto;
+        setStatus(`Opening your email app. If nothing happens, email me at <a href="mailto:${to}">${to}</a>.`, 'ok');
+        return;
+      }
+
+      btn.disabled = true;
+      label.textContent = 'Sending…';
+      setStatus('', '');
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error(data.message || 'Request failed');
+        form.reset();
+        Object.values(fields).forEach((f) => f.removeAttribute('aria-invalid'));
+        setStatus('Thanks! Your message was sent. I will reply by email.', 'ok');
+      } catch {
+        setStatus(`Sorry, that did not go through. Please try again, or <a href="${mailto}">send it by email instead</a>.`, 'bad');
+      } finally {
+        btn.disabled = false;
+        label.textContent = 'Send message';
+      }
+    });
+  }
+</script>
