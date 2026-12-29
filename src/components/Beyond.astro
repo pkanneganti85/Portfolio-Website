@@ -43,7 +43,9 @@ import { beyond } from '../data/content';
   .b-kicker { font-size: 0.88rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
   .b-item h3 { font-size: calc(var(--step-2) * 1.05); font-weight: 400; line-height: 1.08; letter-spacing: -0.005em; }
   .b-body { color: var(--muted); line-height: 1.5; }
+  @media (max-width: 1200px) { .b-list { grid-template-columns: 1fr; } .b-item:nth-child(even) { margin-top: 0; } .b-item { padding: 1.3rem 0 1.6rem; } }
   @media (max-width: 860px) {
+    .b-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .b-grid { grid-template-columns: 1fr; }
     .b-photo { position: relative; top: 0; aspect-ratio: 4 / 3.4; margin-top: 0; }
   }

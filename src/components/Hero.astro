@@ -29,13 +29,14 @@ import Icon from './Icon.astro';
         <span class="sr-only">Play: a day in college, drawn in ink (31 seconds, with sound)</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.8l-10-6.4C8.9 4.3 8 4.8 8 5.6Z" /></svg>
       </button>
-      <p class="tile-cap" aria-hidden="true">A day in college, in ink <span>0:31</span></p>
+      <p class="tile-cap" aria-hidden="true"><span class="cap-a">A day in college,</span> <span class="cap-b">in ink <span class="cap-time">0:31</span></span></p>
     </div>
 
     <figure class="tile tile-art" data-hero-img>
       <Picture src={aiml} formats={['avif', 'webp']} widths={[400, 640, 1000]} sizes="(max-width: 760px) 30vw, 20vw" alt="Illustration of the letters AI and ML with turning gears and a worker pulling a lever" loading="eager" decoding="async" />
     </figure>
 
+    <p class="cap-m" aria-hidden="true"><span class="cap-m-dot"></span>A day in college, in ink <span>0:31</span></p>
     <p class="ident">
       Artificial Intelligence at Purdue.<br />
       The data side of machine learning:<br />
@@ -97,11 +98,15 @@ import Icon from './Icon.astro';
   .play:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 #fff, 0 24px 50px -16px rgba(0, 0, 0, 0.95), 0 0 0 1px var(--gold); }
   .play:hover svg { fill: var(--gold-deep); transform: scale(1.06); }
   .play:active { transform: scale(0.98); }
+  /* one line, running past the tile's right edge like a gallery label */
+  .cap-m { display: none; }
   .tile-cap {
-    margin-top: 0.7rem; display: flex; justify-content: space-between; gap: 0.5rem;
-    font-family: var(--font-mono); font-size: clamp(0.74rem, 0.9cqw, 0.92rem); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--muted);
+    margin-top: 0.8rem; display: flex; align-items: baseline; gap: 0.4em; width: max-content; white-space: nowrap;
+    font-family: var(--font-mono); font-size: clamp(0.74rem, 0.86cqw, 0.92rem); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--muted);
   }
-  .tile-cap span { color: var(--gold); }
+  .cap-b { display: inline-flex; align-items: baseline; gap: 0.9em; }
+  .cap-time { color: var(--gold); position: relative; padding-left: 0.9em; }
+  .cap-time::before { content: ''; position: absolute; left: 0; top: 50%; width: 0.5em; height: 1px; background: var(--gold); opacity: 0.7; }
 
   .tile-art { right: 7%; top: 16%; width: 19%; padding: 1.1cqw; background: #0d0d0d; border: 1px solid var(--line); }
   .tile-art :global(img) { width: 100%; height: auto; }
@@ -144,11 +149,17 @@ import Icon from './Icon.astro';
   @keyframes unveil { from { clip-path: inset(100% 0 0 0); transform: translateY(24px); } to { clip-path: inset(0 0 0 0); } }
   @keyframes fade { from { opacity: 0; transform: translateY(10px); } }
 
+  /* laptops and tablets: the caption would reach the photo, so it stacks into two deliberate lines */
+  @media (max-width: 1280px) and (min-width: 761px) {
+    .tile-cap { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    .tile-play { top: 38%; }
+  }
+  @media (max-width: 1100px) and (min-width: 761px) { .ident { max-width: 34%; } }
+
   /* Phones: name / photo with tiles either side / surname */
   @media (max-width: 760px) {
-    .tile-cap { font-size: 0.72rem; letter-spacing: 0.04em; padding-right: 0.4rem; }
     .hero { position: relative; height: auto; min-height: 0; place-items: start stretch; padding-top: 6.5rem; padding-bottom: 3.5rem; }
-    .frame { width: 100%; aspect-ratio: auto; display: grid; grid-template-columns: 24% 1fr 28%; grid-template-areas: 'n1 n1 n1' 'pl ph ar' 'n2 n2 n2' 'id id id'; align-items: center; }
+    .frame { width: 100%; aspect-ratio: auto; display: grid; grid-template-columns: 24% 1fr 28%; grid-template-areas: 'n1 n1 n1' 'pl ph ar' 'n2 n2 n2' 'cm cm cm' 'id id id'; align-items: center; }
     .name { display: contents; }
     .w { position: relative; inset: auto; font-size: 19vw; }
     .w1 { grid-area: n1; justify-self: start; margin-bottom: -0.18em; }
@@ -157,8 +168,16 @@ import Icon from './Icon.astro';
     .tile { position: relative; inset: auto; }
     .tile-play { grid-area: pl; width: 112%; margin-right: -12%; align-self: end; margin-bottom: 14%; z-index: 3; }
     .tile-art { grid-area: ar; width: 118%; margin-left: -18%; align-self: start; margin-top: 12%; z-index: 3; padding: 2vw; }
-    .tile-cap { font-size: 0.58rem; flex-direction: column; gap: 0.1rem; }
-    .ident { position: relative; inset: auto; grid-area: id; max-width: none; margin-top: 1.6rem; font-size: 0.74rem; }
+    /* phones: a deliberate two-line label, then the running time */
+    /* phones: the tile is too narrow for a label, so it moves under the names as one line */
+    .tile-cap { display: none; }
+    .cap-m {
+      display: flex; align-items: center; gap: 0.6rem; grid-area: cm; margin-top: 1.4rem;
+      font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--muted);
+    }
+    .cap-m span:last-child { color: var(--gold); }
+    .cap-m-dot { width: 1.6rem; height: 1px; background: var(--gold); }
+    .ident { position: relative; inset: auto; grid-area: id; max-width: none; margin-top: 0.9rem; font-size: 0.74rem; }
     .cue { display: none; }
   }
 

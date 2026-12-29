@@ -90,7 +90,7 @@ Apr 2025 – Mar 2026 · Remote
 
 ## Résumé
 - public/files/Prabhav_Kanneganti_Resume.pdf: the Dec 2026 resume with the phone number removed from the PDF text (email, LinkedIn, site and GitHub kept). Linked from the nav and Contact.
-- Note: the resume's GitHub link reads github.com/kanneganti85; the site uses github.com/pkanneganti85.
+- The PDF's GitHub link was corrected to github.com/pkanneganti85 (text and link), matching the site.
 
 ## Footer quote
 - “Shoot for the stars, so if you fall, you land on a cloud” — Kanye West (chosen by Prabhav, Dec 2026; shown over the gold laser loop at the bottom of the page)

@@ -162,3 +162,6 @@ h2 .serif.accent { font-weight: 500; text-transform: uppercase; letter-spacing: 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
+
+/* parallax: images that drift inside their frames get a little overscan (set from interactions.ts) */
+.js-motion .par-in { scale: 1.12; will-change: translate; }

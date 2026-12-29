@@ -19,7 +19,7 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
       </ul>
     </nav>
     <div class="nav-cta">
-      <a class="pill pill-gold" href={links.resume} target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+      <a class="pill" href={links.resume} target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
       <a class="pill" href="#contact">Contact</a>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
@@ -80,8 +80,6 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
   }
   .nav-links a:hover, .nav-links a.is-active { color: var(--text); background-size: calc(100% - 1.5rem) 1px; }
   .nav-cta { margin-left: auto; display: flex; gap: 0.6rem; }
-  .pill-gold { border-color: rgba(198, 161, 91, 0.6) !important; color: var(--gold) !important; }
-  .pill-gold:hover { background: var(--gold); color: var(--ink) !important; }
   .pill {
     display: inline-flex; align-items: center; min-height: 40px; padding: 0 1.1rem;
     border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text);
@@ -107,7 +105,6 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
     animation: mm-in 500ms var(--ease-out) both; animation-delay: calc(var(--i) * 60ms);
   }
   @keyframes mm-in { from { opacity: 0; transform: translateY(24px); } }
-  .mm-resume { color: var(--gold); }
   .mm-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); font-size: 0.95rem; }
   .mm-foot > a { min-height: 44px; display: inline-flex; align-items: center; }
   .mm-social { display: flex; gap: 0.5rem; }
