@@ -1,11 +1,14 @@
 ---
+import SectionHead from './SectionHead.astro';
 import { Picture } from 'astro:assets';
 import me from '../assets/img/me.jpg';
 import jetski from '../assets/img/jetski.jpg';
 import { education } from '../data/content';
 ---
 <section class="section about" id="about" aria-labelledby="about-title" data-handoff>
-  <div class="wrap about-grid">
+  <div class="wrap">
+    <SectionHead num="01" word="About" label="About" id="about-title">Hi, I'm <span class="serif accent">Prabhav</span></SectionHead>
+    <div class="about-grid">
     <div class="photos" data-reveal>
       <figure class="ph ph-main">
         <Picture src={me} formats={['avif', 'webp']} widths={[360, 540, 760]} sizes="(max-width: 860px) 70vw, 380px" alt="Prabhav in a charcoal t-shirt, smiling, in a sunlit room" loading="lazy" decoding="async" />
@@ -17,10 +20,9 @@ import { education } from '../data/content';
     </div>
 
     <div class="about-copy">
-      <p class="tag a-label" data-reveal><span class="num">01</span><i aria-hidden="true"></i>About</p>
-      <h2 id="about-title" class="about-title" data-reveal style="--d:1">
-        Hi, I'm Prabhav. I build the <em class="serif accent">data and backend</em> pieces behind machine learning.
-      </h2>
+      <p class="about-title" data-reveal style="--d:1">
+        I build the <em class="serif accent">data and backend</em> pieces behind machine learning.
+      </p>
       <div class="prose" data-reveal style="--d:2">
         <p>
           I'm from Clinton, New Jersey, and I'm working toward a B.S. in Artificial Intelligence at Purdue
@@ -41,6 +43,7 @@ import { education } from '../data/content';
         <div><dt>Coursework</dt><dd>{education.coursework.join(', ')}</dd></div>
       </dl>
     </div>
+  </div>
   </div>
 </section>
 
@@ -65,13 +68,9 @@ import { education } from '../data/content';
 
   .about-copy { display: grid; gap: 1.5rem; }
   .about-title {
-    font-size: calc(var(--step-3) * 1.3); line-height: 1; position: relative; z-index: 3;
-    margin-left: clamp(-10rem, -9vw, -3rem); text-shadow: 0 2px 36px rgba(0, 0, 0, 0.85);
+    font-family: var(--font-serif); font-size: calc(var(--step-3) * 1.05); line-height: 1.05; font-weight: 400;
   }
-  .a-label { gap: 0.8rem; }
-  .a-label .num { font-size: clamp(2.2rem, 3.4vw, 3.2rem); font-weight: 400; letter-spacing: 0; line-height: 1; }
-  .a-label i { width: 2.6rem; height: 1px; background: var(--gold); }
-  .about-title em { font-style: normal; }
+  .about-title em { font-style: normal; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.6em; color: var(--gold); }
   .prose { display: grid; gap: 1rem; color: var(--muted); max-width: 60ch; font-size: var(--step-0); }
   .prose p:first-child { color: var(--text); }
   .quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; margin-top: 0.8rem; }
@@ -80,7 +79,6 @@ import { education } from '../data/content';
   .quick dd { font-size: 0.98rem; line-height: 1.4; }
 
   @media (max-width: 860px) {
-    .about-title { margin-left: 0; }
     .about-grid { grid-template-columns: 1fr; }
     .photos { max-width: 420px; margin-inline: auto; }
   }

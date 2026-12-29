@@ -167,7 +167,8 @@ if (!reduced && 'IntersectionObserver' in window) {
       const r = box.getBoundingClientRect();
       const top = l.inner ? r.top : r.top - l.y; // measure without our own offset
       const d = top + r.height / 2 - vh / 2;
-      let y = -d * l.speed * k;
+      // the two About photos only move on wide screens: on phones the side photo would slide over the place label
+      let y = narrow.matches && l.el.classList.contains('ph') ? 0 : -d * l.speed * k;
       if (l.inner) { const lim = r.height * 0.055; y = Math.max(-lim, Math.min(lim, y)); }
       if (Math.abs(y - l.y) < 0.1) continue;
       l.y = y;
