@@ -1,86 +1,81 @@
 ---
-import SectionHead from './SectionHead.astro';
+import SectionLabel from './SectionLabel.astro';
 import { Picture } from 'astro:assets';
 import me from '../assets/img/me.jpg';
 import jetski from '../assets/img/jetski.jpg';
 import { education } from '../data/content';
+const opener = 'I work on the data and backend side of machine learning.';
 ---
 <section class="section about" id="about" aria-labelledby="about-title" data-handoff>
   <div class="wrap">
-    <SectionHead num="01" word="About" label="About" id="about-title">Hi, I'm <span class="serif accent">Prabhav</span></SectionHead>
+    <SectionLabel num="01" label="About" />
+    <h2 class="opener" id="about-title" data-lines>{opener}</h2>
     <div class="about-grid">
-    <div class="photos" data-reveal>
-      <figure class="ph ph-main">
-        <Picture src={me} formats={['avif', 'webp']} widths={[360, 540, 760]} sizes="(max-width: 860px) 70vw, 380px" alt="Prabhav in a charcoal t-shirt, smiling, in a sunlit room" loading="lazy" decoding="async" />
-      </figure>
-      <figure class="ph ph-side">
-        <Picture src={jetski} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 860px) 52vw, 300px" alt="Prabhav riding a jet ski on bright blue water" loading="lazy" decoding="async" />
-      </figure>
-      <p class="place" aria-hidden="true"><span>Clinton, NJ</span><i></i><span>West Lafayette, IN</span></p>
-    </div>
-
-    <div class="about-copy">
-      <p class="about-title" data-reveal style="--d:1">
-        I build the <em class="serif accent">data and backend</em> pieces behind machine learning.
-      </p>
-      <div class="prose" data-reveal style="--d:2">
-        <p>
-          I'm from Clinton, New Jersey, and I'm working toward a B.S. in Artificial Intelligence at Purdue
-          (expected May 2029). The work I gravitate to is the data side of machine learning: the datasets,
-          the evaluation, and the backend that ties it together.
-        </p>
-        <p>
-          Right now that means testing a healthcare chatbot's long-term memory for accuracy and building a
-          tested backend endpoint for a Purdue housing platform. Before that I used process mining to help
-          find duplicate invoices and shipped a React + Firebase ticketing tool for a nonprofit.
-        </p>
-        <p>Outside of class I run, lift, play soccer and basketball.</p>
+      <div class="about-copy">
+        <div class="prose" data-reveal>
+          <p>
+            I'm from Clinton, New Jersey, and I'm working toward a B.S. in Artificial Intelligence at Purdue
+            (expected May 2029). The work I gravitate to is the data side of machine learning: the datasets,
+            the evaluation, and the backend that ties it together.
+          </p>
+          <p>
+            Right now that means testing a healthcare chatbot's long-term memory for accuracy and building a
+            tested backend endpoint for a Purdue housing platform. Before that I used process mining to help
+            find duplicate invoices and shipped a React + Firebase ticketing tool for a nonprofit.
+          </p>
+          <p>Outside of class I run, lift, play soccer and basketball.</p>
+        </div>
+        <dl class="quick" data-reveal style="--d:1">
+          <div><dt>Studying</dt><dd>{education.degree}, {education.school}</dd></div>
+          <div><dt>Graduating</dt><dd>{education.when}</dd></div>
+          <div><dt>Focus</dt><dd>Datasets, evaluation, backend</dd></div>
+          <div><dt>Coursework</dt><dd>{education.coursework.join(', ')}</dd></div>
+        </dl>
       </div>
-      <dl class="quick" data-reveal style="--d:3">
-        <div><dt>Studying</dt><dd>{education.degree}, {education.school}</dd></div>
-        <div><dt>Graduating</dt><dd>{education.when}</dd></div>
-        <div><dt>Focus</dt><dd>Datasets, evaluation, backend</dd></div>
-        <div><dt>Coursework</dt><dd>{education.coursework.join(', ')}</dd></div>
-      </dl>
+      <div class="photos">
+        <figure class="ph ph-main">
+          <Picture src={me} formats={['avif', 'webp']} widths={[360, 540, 760]} sizes="(max-width: 860px) 60vw, 340px" alt="Prabhav in a charcoal t-shirt, looking into the camera" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="ph ph-side">
+          <Picture src={jetski} formats={['avif', 'webp']} widths={[320, 480, 720]} sizes="(max-width: 860px) 44vw, 260px" alt="Prabhav riding a jet ski on bright blue water" loading="lazy" decoding="async" />
+        </figure>
+        <p class="place" aria-hidden="true"><span>Clinton, NJ</span><i></i><span>West Lafayette, IN</span></p>
+      </div>
     </div>
-  </div>
   </div>
 </section>
 
 <style>
-  .about {
-    position: relative; z-index: 1; background: var(--bg); min-height: 100svh;
-    display: flex; align-items: center; transform-origin: 50% 0%;
-  }
-  .about-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
-  .photos { position: relative; aspect-ratio: 4 / 4.7; max-width: 500px; width: 100%; }
-  .ph { position: absolute; margin: 0; overflow: hidden; background: var(--surface); }
-  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
-  .ph:hover :global(img) { transform: scale(1.04); }
-  .ph-main { left: 0; top: 0; width: 66%; aspect-ratio: 3 / 4.2; z-index: 1; }
-  .ph-main :global(img) { object-position: 50% 30%; }
-  .ph-side { right: 0; bottom: 8%; width: 52%; aspect-ratio: 4 / 3; z-index: 2; outline: 10px solid var(--bg); }
-  .place {
-    position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 0.6rem;
-    font-family: var(--font-label); font-size: 0.86rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--muted);
-  }
-  .place i { width: 2.2rem; height: 1px; background: var(--gold); }
+  .about { position: relative; z-index: 1; background: var(--bg); min-height: 100svh; transform-origin: 50% 0%; }
+  /* the opener: one sentence, very large, the full width of the page */
+  .opener { position: relative; z-index: 1; margin-top: 1.5rem; font-size: clamp(40px, 7.1vw, 88px); font-weight: 400; line-height: 1; letter-spacing: -0.02em; text-wrap: wrap; }
+  :global(.js-motion) .opener :global(.ln) { opacity: 0; translate: 0 0.35em; transition: opacity 700ms var(--ease-out), translate 700ms var(--ease-out); transition-delay: calc(var(--l) * 80ms); }
+  :global(.js-motion) .opener.is-in :global(.ln) { opacity: 1; translate: 0 0; }
 
-  .about-copy { display: grid; gap: 1.5rem; }
-  .about-title {
-    font-family: var(--font-serif); font-size: calc(var(--step-3) * 1.05); line-height: 1.05; font-weight: 400;
-  }
-  .about-title em { font-style: normal; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.6em; color: var(--gold); }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 4rem 6rem; align-items: start; }
+  .about-copy { display: grid; gap: 2.5rem; padding-top: 4rem; }
+  /* the portrait sits over the sentence's bottom-right corner */
+  .photos { position: relative; z-index: 2; margin-top: -3.2rem; }
+  .ph { margin: 0; overflow: hidden; background: var(--surface); }
+  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ph-main { aspect-ratio: 4 / 5; }
+  .ph-main :global(img) { object-position: 50% 42%; }
+  .ph-side { position: relative; width: 76%; margin: -4rem 0 0 -5.5rem; aspect-ratio: 4 / 3; outline: 8px solid var(--bg); }
+  .place { margin-top: 1.5rem; display: flex; white-space: nowrap; align-items: center; justify-content: flex-end; gap: 0.5rem; font-family: var(--font-label); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+  .place i { width: 1.5rem; height: 1px; background: var(--gold); }
+
   .prose { display: grid; gap: 1rem; color: var(--muted); max-width: 60ch; font-size: var(--step-0); }
   .prose p:first-child { color: var(--text); }
-  .quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; margin-top: 0.8rem; }
-  .quick div { padding-top: 0.8rem; border-top: 1px solid var(--line); }
-  .quick dt { font-family: var(--font-label); font-size: 0.86rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--gold); margin-bottom: 0.25rem; }
+  .quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
+  .quick div { padding-top: 1rem; border-top: 1px solid var(--line); }
+  .quick dt { font-family: var(--font-label); font-size: 0.86rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--gold); margin-bottom: 0.25rem; }
   .quick dd { font-size: 0.98rem; line-height: 1.4; }
 
+  @media (max-width: 1100px) { .about-grid { gap: 4rem; grid-template-columns: minmax(0, 1fr) 280px; } }
   @media (max-width: 860px) {
-    .about-grid { grid-template-columns: 1fr; }
-    .photos { max-width: 420px; margin-inline: auto; }
+    .about-grid { grid-template-columns: 1fr; gap: 0; }
+    .photos { order: -1; width: min(60vw, 320px); margin: 1rem 0 0 auto; }
+    .about-copy { padding-top: 2.5rem; }
   }
   @media (max-width: 480px) { .quick { grid-template-columns: 1fr; } }
 </style>

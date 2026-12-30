@@ -1,28 +1,21 @@
 ---
-import SectionHead from './SectionHead.astro';
+import SectionLabel from './SectionLabel.astro';
 import Icon from './Icon.astro';
 import { links } from '../data/content';
 import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
 ---
 <section class="section contact" id="contact" aria-labelledby="contact-title">
-  <div class="c-glow" aria-hidden="true"></div>
   <div class="wrap">
-  <SectionHead num="06" word="Contact" label="Contact" id="contact-title">Get in <span class="serif accent">touch</span></SectionHead>
+  <SectionLabel num="06" label="Contact" id="contact-title" />
+  <a class="c-email" href={`mailto:${links.email}`} data-reveal="fast" style={`--len:${links.email.length}`}><span class="sr-only">Email </span><span class="c-addr">{links.email}</span></a>
   <div class="c-grid">
     <div class="c-copy">
-      <p class="c-lede" data-reveal style="--d:2">
+      <p class="c-lede" data-reveal>
         I'm looking for Summer 2027 internships and research in ML, data, or backend engineering.
         Email is the fastest way to reach me.
       </p>
 
-      <a class="c-email" href={`mailto:${links.email}`} data-reveal style="--d:3" >
-        <span class="c-email-label tag">Email</span>
-        <span class="c-email-addr">{links.email}</span>
-        <Icon name="arrow" class="c-email-arrow" />
-      </a>
-
-      <ul class="c-socials" role="list" data-reveal style="--d:4">
-        <li><a class="btn btn-primary" href={`mailto:${links.email}`}><Icon name="mail" />Email</a></li>
+      <ul class="c-socials" role="list" data-reveal style="--d:1">
         <li><a class="btn btn-ghost btn-resume" href={links.resume} target="_blank" rel="noopener"><Icon name="doc" />Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a></li>
         <li><a class="btn btn-ghost" href={links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn</a></li>
         <li><a class="btn btn-ghost" href={links.github} target="_blank" rel="noopener"><Icon name="github" />GitHub</a></li>
@@ -79,19 +72,22 @@ import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
 
 <style>
   .contact { overflow: hidden; }
-  .c-glow { position: absolute; inset: auto -20% -40% -20%; height: 80%; pointer-events: none; background: radial-gradient(50% 50% at 50% 100%, rgba(198, 161, 91, 0.10), transparent 70%); }
-  .c-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: start; margin-left: clamp(0rem, 8vw, 8rem); }
+  /* the address is the headline: sized so its characters fill the page width */
+  .contact .wrap { container-type: inline-size; }
+  .c-email { display: block; width: fit-content; margin-top: 1.5rem; }
+  .c-addr {
+    position: relative; display: inline-block; font-family: var(--font-serif); font-weight: 400; white-space: nowrap;
+    font-size: calc(100cqw / (var(--len) * 0.44)); line-height: 1.15; letter-spacing: -0.03em;
+  }
+  .c-addr::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0.08em; height: max(2px, 0.018em); background: var(--gold);
+    transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-out);
+  }
+  .c-email:hover .c-addr::after, .c-email:focus-visible .c-addr::after { transform: none; }
+  @media (hover: none) { .c-addr::after { transform: none; } }
+  .c-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem 6rem; align-items: start; margin-top: 4rem; }
   .c-copy { display: grid; gap: 1.5rem; }
   .c-lede { color: var(--muted); font-size: var(--step-1); line-height: 1.5; max-width: 44ch; }
-  .c-email {
-    display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.25rem 1rem;
-    padding: 1.4rem 0; border-block: 1px solid var(--line-strong);
-  }
-  .c-email-label { grid-column: 1 / -1; }
-  .c-email-addr { font-family: var(--font-display); font-size: clamp(1.5rem, 0.9rem + 2.2vw, 2.8rem); font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; line-height: 1.1; transition: color var(--dur-2); }
-  .c-email :global(.c-email-arrow) { width: clamp(1.6rem, 3vw, 2.4rem); height: auto; color: var(--gold); transition: transform var(--dur-2) var(--ease-out); }
-  .c-email:hover .c-email-addr { color: var(--gold); }
-  .c-email:hover :global(.c-email-arrow) { transform: translate(4px, -4px) rotate(0deg); }
   .c-socials { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
   .c-form { display: grid; gap: 1.6rem; padding-top: 0.4rem; }
@@ -119,8 +115,7 @@ import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
   .status.bad { color: #ff9c9c; }
   .status a { text-decoration: underline; }
 
-  @media (max-width: 1200px) { .c-grid { margin-left: 0; } }
-  @media (max-width: 900px) { .c-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .c-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
   @media (max-width: 420px) { .c-socials li { flex: 1 1 calc(50% - 0.3rem); } .c-socials .btn { width: 100%; } }
 </style>
 

@@ -1,5 +1,5 @@
 ---
-import SectionHead from './SectionHead.astro';
+import SectionLabel from './SectionLabel.astro';
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import award from '../assets/img/hackmcstx-award.jpg';
@@ -10,7 +10,11 @@ const covers = { award, boxplot, certificate } as const;
 ---
 <section class="section projects" id="projects" aria-labelledby="proj-title">
   <div class="wrap">
-    <SectionHead num="03" word="Projects" label="Selected work" id="proj-title" align="right">Selected <span class="serif accent">projects</span></SectionHead>
+    <header class="p-head">
+      <SectionLabel num="03" label="Projects" />
+      <p class="ghost" aria-hidden="true" data-word="Work"></p>
+      <h2 id="proj-title">Selected work</h2>
+    </header>
 
     <ol class="works" role="list">
       {projects.map((p, i) => (
@@ -51,6 +55,11 @@ const covers = { award, boxplot, certificate } as const;
 </section>
 
 <style>
+  .p-head { position: relative; margin-bottom: 4rem; }
+  .p-head h2 { margin-top: 1.5rem; font-size: var(--step-4); }
+  /* decorative: drawn from an attribute so it is not read or contrast-checked as text */
+  .ghost { position: absolute; right: 0; top: -0.1em; z-index: -1; font-family: var(--font-serif); font-size: clamp(8rem, 27vw, 24rem); line-height: 0.8; text-transform: uppercase; color: #1d1c1a; }
+  .ghost::before { content: attr(data-word); }
   /* editorial list: one project per spread, image and text alternating sides, the title crossing the image edge like the hero names */
   .works { display: grid; gap: clamp(5rem, 11vw, 9rem); }
   .card-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 0 clamp(2rem, 5vw, 5rem); align-items: center; }

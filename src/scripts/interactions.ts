@@ -23,6 +23,27 @@ if (reduced || !('IntersectionObserver' in window)) {
   revealEls.forEach((el) => io.observe(el));
 }
 
+// ---------- About opener: find the lines the browser broke the sentence into, then fade them up 80ms apart ----------
+const openLine = document.querySelector<HTMLElement>('[data-lines]');
+if (openLine && !reduced && 'IntersectionObserver' in window) {
+  const words = openLine.textContent!.trim().split(/\s+/);
+  const split = () => {
+    openLine.innerHTML = words.map((w) => `<span class="ln" style="display:inline-block">${w}</span>`).join(' ');
+    let top = -1, line = -1;
+    openLine.querySelectorAll<HTMLElement>('.ln').forEach((el) => {
+      if (Math.abs(el.offsetTop - top) > 4) { top = el.offsetTop; line++; }
+      el.style.setProperty('--l', String(line));
+    });
+  };
+  split();
+  const oio = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    openLine.classList.add('is-in');
+    oio.disconnect();
+  }, { threshold: 0.35 });
+  oio.observe(openLine);
+}
+
 // ---------- Smooth scroll (desktop pointer only; native scroll on touch and reduced motion) ----------
 if (!reduced && fine) {
   import('lenis').then(({ default: Lenis }) => {
@@ -61,6 +82,27 @@ if (hero && next && !reduced) {
 const timeline = document.querySelector<HTMLElement>('[data-timeline]');
 if (timeline) {
   const jobs = [...timeline.querySelectorAll<HTMLElement>('.job')];
+  // The big years: start on the full range, then tick to the role the line has just reached
+  const box = document.querySelector<HTMLElement>('[data-years]');
+  const slot = (k: string) => box?.querySelector<HTMLElement>(`[data-y="${k}"]`);
+  const range = ['', slot('y0')?.textContent ?? '', '', slot('y1')?.textContent ?? ''];
+  let shown = '';
+  const setYear = (el: HTMLElement | null | undefined, v: string) => {
+    if (!el || el.dataset.v === v) return;
+    const prev = el.dataset.v ?? el.textContent ?? '';
+    el.dataset.v = v;
+    el.innerHTML = [...v].map((c, n) => `<span class="dg${c === prev[n] ? '' : ' tick'}" style="--n:${n}">${c}</span>`).join('');
+  };
+  const showYears = (job: HTMLElement | undefined) => {
+    const [m0, y0, m1, y1] = job ? [...job.dataset.from!.split(' '), ...(` ${job.dataset.to!.trim()}`.split(' ').slice(-2))] : range;
+    const key = [m0, y0, m1, y1].join();
+    if (key === shown) return;
+    shown = key;
+    slot('m0')!.textContent = m0;
+    slot('m1')!.textContent = m1;
+    setYear(slot('y0'), y0);
+    setYear(slot('y1'), y1);
+  };
   if (reduced) {
     timeline.style.setProperty('--p', '1');
     jobs.forEach((j) => j.classList.add('is-lit'));
@@ -72,7 +114,13 @@ if (timeline) {
       const line = window.innerHeight * 0.62 - r.top; // the pen sits a little below mid-screen
       const p = Math.min(1, Math.max(0, line / r.height));
       timeline.style.setProperty('--p', p.toFixed(4));
-      for (const j of jobs) j.classList.toggle('is-lit', j.offsetTop + 40 <= line);
+      let at: HTMLElement | undefined;
+      for (const j of jobs) {
+        const lit = j.offsetTop + 40 <= line;
+        j.classList.toggle('is-lit', lit);
+        if (lit) at = j;
+      }
+      if (box) showYears(at);
     };
     timeline.style.setProperty('--p', '0');
     const req = () => { if (!tick) { tick = true; requestAnimationFrame(draw); } };
@@ -121,7 +169,7 @@ if (hero && tiles.length && !reduced) {
   wide.addEventListener('change', kick);
 }
 
-// ---------- Site-wide parallax: layered depth in every section below the hero ----------
+// ---------- Parallax below the hero ----------
 // Each layer moves at its own rate relative to the viewport centre, using the CSS `translate` property
 // (so it never fights the reveal and hover transforms). Photos drift inside their frames: the image is
 // scaled up slightly and shifted within its overscan. One rAF per scroll, only for layers near the screen.
@@ -129,10 +177,7 @@ if (hero && tiles.length && !reduced) {
 if (!reduced && 'IntersectionObserver' in window) {
   type Layer = { el: HTMLElement; speed: number; inner: HTMLElement | null; y: number };
   const spec: [string, number, boolean][] = [
-    ['.ed-word', 0.16, false],            // ghost section words lag behind
-    ['.ed-num', -0.07, false],            // gold numbers run slightly ahead
-    ['.about .ph-main', 0.05, false],
-    ['.about .ph-side', -0.1, false],
+    ['.projects .ghost', 0.16, false],    // the one ghost word lags behind
     ['.about .ph img', 0.09, true],
     ['.projects .w-num', -0.09, false],
     ['.projects .cover img', 0.1, true],
@@ -167,8 +212,7 @@ if (!reduced && 'IntersectionObserver' in window) {
       const r = box.getBoundingClientRect();
       const top = l.inner ? r.top : r.top - l.y; // measure without our own offset
       const d = top + r.height / 2 - vh / 2;
-      // the two About photos only move on wide screens: on phones the side photo would slide over the place label
-      let y = narrow.matches && l.el.classList.contains('ph') ? 0 : -d * l.speed * k;
+      let y = -d * l.speed * k;
       if (l.inner) { const lim = r.height * 0.055; y = Math.max(-lim, Math.min(lim, y)); }
       if (Math.abs(y - l.y) < 0.1) continue;
       l.y = y;

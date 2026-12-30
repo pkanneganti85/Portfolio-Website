@@ -1,17 +1,32 @@
 ---
-import SectionHead from './SectionHead.astro';
+import SectionLabel from './SectionLabel.astro';
 import Icon from './Icon.astro';
 import { experience } from '../data/content';
+// "Jul 2025" -> ["Jul", "2025"]; "Present" -> ["", "Now"]
+const split = (d: string) => (d === 'Present' ? ['', 'Now'] : d.split(' '));
+const years = experience.flatMap((j) => [j.start, j.end]).map((d) => split(d)[1]).filter((y) => /^\d+$/.test(y)).sort();
+const first = years[0], last = years[years.length - 1];
 ---
 <section class="section experience" id="experience" aria-labelledby="exp-title">
   <div class="wrap">
-    <SectionHead num="02" word="Experience" label="Experience" id="exp-title">Where I've <span class="serif accent">worked</span></SectionHead>
+    <div class="exp-grid">
+    <header class="exp-head">
+      <SectionLabel num="02" label="Experience" />
+      <h2 id="exp-title">Where I've <span class="serif accent">worked</span></h2>
+    </header>
+
+    {/* the years tick to each role as the gold line passes it; the real dates are in the list */}
+    <div class="years" aria-hidden="true"><p class="years-in" data-years>
+      <span class="yr"><small data-y="m0"></small><b data-y="y0">{first}</b></span>
+      <i>—</i>
+      <span class="yr"><small data-y="m1"></small><b data-y="y1">{last}</b></span>
+    </p></div>
 
     <div class="timeline" data-timeline>
     <span class="rail" aria-hidden="true"><span class="rail-fill"></span></span>
     <ol class="jobs" role="list">
       {experience.map((job, i) => (
-        <li class="job" data-reveal="fast" style={`--d:${i}`}>
+        <li class="job" data-reveal="fast" style={`--d:${i}`} data-from={split(job.start).join(' ')} data-to={split(job.end).join(' ')}>
           <div class="when">
             <span class="dates">{job.start} – {job.end}</span>
             {job.current && <span class="now">Current</span>}
@@ -21,6 +36,7 @@ import { experience } from '../data/content';
             <p class="org">
               {job.org}{job.orgNote && <span class="org-note">, {job.orgNote}</span>}
             </p>
+            <p class="where"><Icon name="pin" />{job.location}</p>
             <ul class="bullets">
               {job.bullets.map((b) => <li>{b}</li>)}
             </ul>
@@ -30,16 +46,29 @@ import { experience } from '../data/content';
               </a>
             )}
           </div>
-          <p class="where"><Icon name="pin" />{job.location}</p>
         </li>
       ))}
     </ol>
+    </div>
     </div>
   </div>
 </section>
 
 <style>
   .experience { background: var(--bg); }
+  .exp-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'head years' 'jobs years'; gap: 4rem 6rem; }
+  .exp-head { grid-area: head; display: grid; gap: 1.5rem; }
+  .exp-head h2 { font-size: var(--step-3); line-height: 1; }
+  .timeline { grid-area: jobs; }
+  .years { grid-area: years; }
+  .years-in { position: sticky; top: 7rem; display: flex; align-items: flex-end; gap: 0.18em; font-family: var(--font-serif); font-size: clamp(3.6rem, 6.6vw, 6rem); line-height: 0.9; letter-spacing: -0.02em; color: var(--gold); font-variant-numeric: lining-nums tabular-nums; }
+  .years-in i { font-style: normal; font-size: 0.6em; line-height: 1.35; }
+  .yr { display: grid; }
+  .yr b { font-weight: 400; display: flex; min-width: 1.86em; overflow: hidden; }
+  .yr small { font-family: var(--font-label); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; min-height: 1.4em; color: var(--muted); }
+  .yr b :global(.dg) { display: inline-block; }
+  .yr b :global(.dg.tick) { animation: tick 420ms var(--ease-out) both; animation-delay: calc(var(--n) * 40ms); }
+  @keyframes tick { from { translate: 0 90%; opacity: 0; } }
   /* timeline: a faint rail with a gold line that draws down as you scroll (full when JS is off or motion is reduced) */
   .timeline { --pad: 2.4rem; position: relative; padding-left: var(--pad); }
   .rail { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); }
@@ -53,7 +82,7 @@ import { experience } from '../data/content';
   .jobs { border-top: 1px solid var(--line-strong); }
   .job {
     position: relative;
-    display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 13rem; gap: 1rem 2.5rem;
+    display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem 2.5rem;
     padding: 2rem 0; border-bottom: 1px solid var(--line);
   }
   .job::before {
@@ -75,19 +104,20 @@ import { experience } from '../data/content';
   .bullets li::marker { color: var(--dim); }
   .job-link { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem; min-height: 32px; font-size: 0.92rem; color: var(--text); }
   .job-link :global(svg) { width: 1rem; height: 1rem; }
-  .where { display: flex; gap: 0.4rem; align-items: flex-start; justify-self: end; text-align: right; color: var(--muted); font-size: 0.92rem; padding-top: 0.3rem; line-height: 1.4; }
-  .where :global(svg) { width: 1rem; height: 1rem; flex: none; margin-top: 0.15rem; color: var(--dim); }
+  .where { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.5rem; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+  .where :global(svg) { width: 1rem; height: 1rem; flex: none; color: var(--dim); }
 
-  @media (max-width: 1000px) {
-    .job { grid-template-columns: 10rem minmax(0, 1fr); }
-    .where { grid-column: 2; justify-self: start; text-align: left; padding-top: 0; }
+  /* tablets and phones: the years ride along as a slim strip above the list */
+  @media (max-width: 1100px) {
+    .exp-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'years' 'jobs'; gap: 1.5rem; }
+    .years { display: contents; }
+    .years-in { grid-area: years; top: 0; z-index: 2; justify-content: flex-end; padding-block: 0.5rem; background: var(--bg); font-size: clamp(2.6rem, 9vw, 3.6rem); }
+    .yr small { font-size: 0.75rem; }
   }
   @media (max-width: 640px) {
     .timeline { --pad: 1.4rem; }
     .job::after { top: 1.95rem; }
     .job { grid-template-columns: 1fr; gap: 0.6rem; padding: 1.6rem 0; }
     .when { grid-auto-flow: column; align-items: center; gap: 0.9rem; padding: 0; }
-    .where { grid-column: 1; grid-row: 2; }
-    .what { grid-row: 3; }
   }
 </style>
