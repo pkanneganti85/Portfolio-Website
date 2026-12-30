@@ -85,7 +85,7 @@ Apr 2025 – Mar 2026 · Remote
 - jetski.jpg: on a jet ski (About)
 - xc-race.jpg: cross country race
 - hackmcstx-award.jpg: hackathon award certificate
-- ai-ml.png: AI/ML illustration, recoloured to the site palette (hero right tile)
+- The hero's right tile is a miniature of the critic-score chart (the AI/ML illustration was dropped, Dec 2026).
 - The old formal headshot was dropped (Dec 2026) and must not be used anywhere.
 
 ## Résumé
