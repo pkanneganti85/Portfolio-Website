@@ -88,15 +88,15 @@ import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
   .c-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem 6rem; align-items: start; margin-top: 4rem; }
   .c-copy { display: grid; gap: 1.5rem; }
   .c-lede { max-width: 44ch; }
-  .c-socials { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .c-socials { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-  .c-form { display: grid; gap: 1.6rem; padding-top: 0.4rem; }
+  .c-form { display: grid; gap: 1.5rem; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .field { display: grid; gap: 0.4rem; }
+  .field { display: grid; gap: 0.5rem; }
   .field label { font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
   .field label span { color: var(--gold); }
   .field input, .field textarea {
-    width: 100%; min-height: 48px; padding: 0.6rem 0; border-radius: 0;
+    width: 100%; min-height: 48px; padding: 0.5rem 0; border-radius: 0;
     background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); font-size: 1.125rem; color: var(--text);
     transition: border-color var(--dur-2), box-shadow var(--dur-2);
   }
@@ -106,7 +106,7 @@ import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
   .field [aria-invalid='true'] { border-color: #ff8a8a; }
   .err { color: #ff9c9c; font-size: 0.875rem; min-height: 0; }
   .err:empty { display: none; }
-  .c-submit { justify-self: start; margin-top: 0.3rem; }
+  .c-submit { justify-self: start; margin-top: 0.5rem; }
   .c-submit[disabled] { opacity: 0.6; cursor: progress; }
   .form-note { color: var(--dim); font-size: 0.875rem; }
   .status { font-size: 0.95rem; }
@@ -116,7 +116,7 @@ import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
   .status a { text-decoration: underline; }
 
   @media (max-width: 900px) { .c-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
-  @media (max-width: 420px) { .c-socials li { flex: 1 1 calc(50% - 0.3rem); } .c-socials .btn { width: 100%; } }
+  @media (max-width: 420px) { .c-socials li { flex: 1 1 calc(50% - 0.25rem); } .c-socials .btn { width: 100%; } }
 </style>
 
 <script>

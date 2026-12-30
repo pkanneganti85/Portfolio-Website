@@ -81,12 +81,12 @@ Apr 2025 – Mar 2026 · Remote
 
 ## Photos (src/assets/img/)
 - beach.jpg: on the beach, looking left (hero centre image)
-- me.jpg: casual portrait in a charcoal grey shirt (About)
+- me.jpg: studio headshot, black suit, grey backdrop, cropped 4:5 (About; replaced the casual selfie, Dec 29 2026)
 - jetski.jpg: on a jet ski (About)
 - xc-race.jpg: cross country race
 - hackmcstx-award.jpg: hackathon award certificate
 - The hero's right tile is a miniature of the critic-score chart (the AI/ML illustration was dropped, Dec 2026).
-- The old formal headshot was dropped (Dec 2026) and must not be used anywhere.
+- The formal headshot dropped earlier in Dec 2026 stays out of the hero and the link preview; About uses the new one above.
 
 ## Résumé
 - public/files/Prabhav_Kanneganti_Resume.pdf: the Dec 2026 resume with the phone number removed from the PDF text (email, LinkedIn, site and GitHub kept). Linked from the nav and Contact.

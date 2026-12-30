@@ -130,13 +130,13 @@ if (timeline) {
   }
 }
 
-// ---------- Project covers: colour when in view on touch screens (hover does it elsewhere) ----------
+// ---------- Photos and project covers: colour when in view on touch screens (hover does it elsewhere) ----------
 if (!fine && 'IntersectionObserver' in window) {
   const cio = new IntersectionObserver(
     (entries) => entries.forEach((e) => e.target.classList.toggle('in-view', e.isIntersecting)),
     { rootMargin: '-30% 0px -30% 0px' },
   );
-  document.querySelectorAll('.projects .card').forEach((c) => cio.observe(c));
+  document.querySelectorAll('.projects .card, .photo-tone').forEach((c) => cio.observe(c));
 }
 
 // ---------- Hero tiles: slight parallax on scroll and with the pointer (desktop only) ----------
@@ -178,7 +178,7 @@ if (!reduced && 'IntersectionObserver' in window) {
   type Layer = { el: HTMLElement; speed: number; inner: HTMLElement | null; y: number };
   const spec: [string, number, boolean][] = [
     ['.projects .ghost', 0.16, false],    // the one ghost word lags behind
-    ['.about .ph img', 0.09, true],
+    ['.about .ph-side img', 0.09, true],
     ['.projects .cover img', 0.1, true],
     ['.beyond .b-photo img', 0.1, true],
     ['.skills .s-video', 0.18, true],
