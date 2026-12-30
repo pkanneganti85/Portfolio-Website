@@ -74,7 +74,7 @@ import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
   .contact { overflow: hidden; }
   /* the address is the headline: sized so its characters fill the page width */
   .contact .wrap { container-type: inline-size; }
-  .c-email { display: block; width: fit-content; margin-top: 1.5rem; }
+  .c-email { display: block; color: var(--text); width: fit-content; margin-top: 1.5rem; }
   .c-addr {
     position: relative; display: inline-block; font-family: var(--font-serif); font-weight: 400; white-space: nowrap;
     font-size: calc(100cqw / (var(--len) * 0.44)); line-height: 1.15; letter-spacing: -0.03em;
@@ -87,28 +87,28 @@ import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
   @media (hover: none) { .c-addr::after { transform: none; } }
   .c-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem 6rem; align-items: start; margin-top: 4rem; }
   .c-copy { display: grid; gap: 1.5rem; }
-  .c-lede { color: var(--muted); font-size: var(--step-1); line-height: 1.5; max-width: 44ch; }
+  .c-lede { max-width: 44ch; }
   .c-socials { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
   .c-form { display: grid; gap: 1.6rem; padding-top: 0.4rem; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .field { display: grid; gap: 0.4rem; }
-  .field label { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .field label { font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
   .field label span { color: var(--gold); }
   .field input, .field textarea {
     width: 100%; min-height: 48px; padding: 0.6rem 0; border-radius: 0;
-    background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); font-size: 1.25rem;
+    background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); font-size: 1.125rem; color: var(--text);
     transition: border-color var(--dur-2), box-shadow var(--dur-2);
   }
   .field textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
   .field input:hover, .field textarea:hover { border-color: rgba(243, 237, 228, 0.4); }
   .field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 1px 0 0 var(--gold); }
   .field [aria-invalid='true'] { border-color: #ff8a8a; }
-  .err { color: #ff9c9c; font-size: 0.86rem; min-height: 0; }
+  .err { color: #ff9c9c; font-size: 0.875rem; min-height: 0; }
   .err:empty { display: none; }
   .c-submit { justify-self: start; margin-top: 0.3rem; }
   .c-submit[disabled] { opacity: 0.6; cursor: progress; }
-  .form-note { color: var(--dim); font-size: 0.84rem; }
+  .form-note { color: var(--dim); font-size: 0.875rem; }
   .status { font-size: 0.95rem; }
   .status:empty { display: none; }
   .status.ok { color: var(--champagne); }

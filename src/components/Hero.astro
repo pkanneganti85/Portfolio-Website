@@ -112,7 +112,7 @@ const mini = data.tiers.map((t, i) => {
   .cap-m { display: none; }
   .tile-cap {
     margin-top: 0.8rem; display: flex; align-items: baseline; gap: 0.4em; width: max-content; white-space: nowrap;
-    font-family: var(--font-mono); font-size: clamp(0.74rem, 0.86cqw, 0.92rem); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--muted);
+    font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--muted);
   }
   .cap-b { display: inline-flex; align-items: baseline; gap: 0.9em; }
   .cap-time { color: var(--gold); position: relative; padding-left: 0.9em; }
@@ -123,7 +123,7 @@ const mini = data.tiers.map((t, i) => {
   .tile-art .m { stroke-width: 2.2; }
   .tile-art:hover { transform: translateY(-4px); }
   .tile-art:hover svg { stroke: #d9b871; }
-  .art-cap { display: block; margin-top: 0.8rem; font-family: var(--font-label); font-size: clamp(0.74rem, 0.86cqw, 0.92rem); line-height: 1.4; letter-spacing: 0.06em; white-space: nowrap; text-transform: uppercase; font-weight: 600; color: var(--muted); transition: color var(--dur-2); }
+  .art-cap { display: block; margin-top: 0.8rem; font-family: var(--font-label); font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.02em; white-space: nowrap; text-transform: uppercase; font-weight: 500; color: var(--muted); transition: color var(--dur-2); }
   .tile-art:hover .art-cap { color: var(--text); }
   /* draws in once, after the load-in */
   :global(.js-motion) .tile-art path { stroke-dasharray: 1; animation: draw 900ms var(--ease-out) calc(1700ms + var(--n) * 90ms) backwards; }
@@ -131,7 +131,7 @@ const mini = data.tiers.map((t, i) => {
 
   .ident {
     position: absolute; left: 1.8%; top: 72%; z-index: 2; max-width: 26%;
-    font-family: var(--font-mono); font-size: clamp(0.8rem, 1cqw, 1rem); line-height: 1.45; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--text);
+    font-family: var(--font-label); font-size: clamp(0.75rem, 0.92cqw, 0.85rem); line-height: 1.6; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; color: var(--text);
   }
   .cue {
     position: absolute; left: 1.8%; bottom: 0; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center;
@@ -194,12 +194,12 @@ const mini = data.tiers.map((t, i) => {
     .tile-cap { display: none; }
     .cap-m {
       display: flex; align-items: center; gap: 0.6rem; grid-area: cm; margin-top: 1.4rem;
-      font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--muted);
+      font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; color: var(--muted);
     }
     .cap-m > span:last-child:not(.cap-m-dot) { color: var(--gold); }
     .cap-m2 { grid-area: c2; margin-top: 0; min-height: 44px; }
     .cap-m-dot { width: 1.6rem; height: 1px; background: var(--gold); }
-    .ident { position: relative; inset: auto; grid-area: id; max-width: none; margin-top: 0.9rem; font-size: 0.74rem; }
+    .ident { position: relative; inset: auto; grid-area: id; max-width: none; margin-top: 0.9rem; font-size: 0.75rem; }
     .cue { display: none; }
   }
 
@@ -224,7 +224,7 @@ const mini = data.tiers.map((t, i) => {
   .replay {
     position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 2;
     display: inline-flex; align-items: center; gap: 0.6rem; min-height: 50px; padding: 0 1.4rem; border-radius: 999px;
-    background: #121212; color: #efebe0; border: 1px solid rgba(239, 235, 224, 0.4); font-weight: 600;
+    background: #121212; color: #efebe0; border: 1px solid rgba(239, 235, 224, 0.4); font-weight: 500;
   }
   .replay[hidden] { display: none; }
   .replay svg { width: 20px; height: 20px; }
