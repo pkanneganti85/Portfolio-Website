@@ -12,11 +12,15 @@ We are building a new, visually ambitious version on the `redesign` branch.
 
 ## Design direction
 - Dropped directions: storm / Greek, ember / particle orb, and (Dec 29 2026) the repeated ghost word + "white + GOLD CAPS" heading in every section, and Cormorant for body text.
-- Current direction: black, off-white #EDEAE4 and greys with one solid antique gold #C6A15B (never a gradient), plus one paper section. Goth-Styling-like hero (PRABHAV / KANNEGANTI over the full-colour beach photo), sticky hero → About handoff, gold laser + Kanye quote footer. No site-wide cursor effects, no marquee.
-- Every section opens differently and has one signature moment; the only shared part is the small "01 · About" label (`SectionLabel.astro`). About: one very large sentence. Experience: gold years that tick with the timeline (the only "white + GOLD CAPS" heading). Projects: paper and ink. Outside class: six track lanes. Toolkit: skills inside the ash-flow. Contact: the email address as giant type.
-- Projects is the paper-and-ink world of the film: paper #EFEBE0, ink #121212, muted #5C574E, body #3A362F, gold #8A6D2F (large type and graphics only: it is 4.1:1 on paper, too low for small text). Brush marks come from `src/lib/ink.ts`, shared with the film.
+- Current direction (round 2, Dec 30 2026): a black site whose sections are separate colour worlds, taken from Prabhav's own photos. Hero, 02 Experience, 05 and 06 stay black with off-white #EDEAE4 and solid antique gold #C6A15B (never a gradient). 01 is sand #D8CBB3 with olive and stone panels. 03 is paper and ink. 04 is running-track clay #98412C with chalk text. No blue or pink section colours. No site-wide cursor effects, no marquee.
+- What ties the worlds together: the "01 · About" label (`SectionLabel.astro`), two typefaces, one spacing scale, the ink-brush edge between sections (`dryEdge` in `src/lib/ink.ts`), and the track motif (nav logo, 04 badge, ribbon, the bend under 04).
+- Hero: professional headshot (`me.jpg`). On wide screens the name flies from the hero and lands as the About wordmark (`src/scripts/parallax.ts`: two copies on one path, so it changes colour at the seam).
+- 01: pinned; scroll slides and widens two photo panels (`panels.ts`). 04: pinned three-slide deck driven by scroll, plus arrows and swipe (`deck.ts`), with a lazy-loaded Three.js ribbon (`ribbon.ts`). Phones and reduced motion get unpinned versions.
+- Parallax is GSAP ScrollTrigger everywhere: `data-layer` in the hero, `data-depth` on blocks, `data-depth-img` on photos inside a figure. It moves the CSS `translate` property only.
+- All photos are in full colour (no greyscale treatment).
+- 03 colours: paper #EFEBE0, ink #121212, muted #5C574E, body #3A362F, gold #8A6D2F (large type and graphics only: it is 4.1:1 on paper, too low for small text).
 - Type: Cormorant Garamond for 28px and up plus the nav; Instrument Sans (`public/fonts/`) for body, dates, tags and labels. Body #CFCAC0 on black.
-- Spacing: section padding `--section-pad`; gaps from 8/16/24/40/64/96px. Photos outside the hero use `.photo-tone` (greyscale → colour).
+- Spacing: section padding `--section-pad`; gaps from 8/16/24/40/64/96px.
 - The critic-score chart is drawn from `src/data/critic-tiers.json` (`scripts/critic-tiers.py`) and must keep matching Fig. 2 of the report.
 - See `references/NOTES.md` and the tokens in `src/styles/global.css`.
 - Avoid generic AI-site defaults: purple gradients, Inter-on-white hero + three feature cards, emoji icons, buzzword slogans.

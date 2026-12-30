@@ -20,7 +20,9 @@ npm run preview    # serves dist/
 - `src/components/`: one component per section (Hero, About, Experience, Projects, Beyond, Skills, Contact)
 - `src/scripts/film/`: the "A day in college, in ink" film behind the hero's play tile: `scenes.ts` (the nine panels), `audio.ts` (original Web Audio beat at 104 BPM, brush scratches, key clicks), `player.ts` (dialog, X / mute / replay). Loaded only when the play button is pressed.
 - `src/lib/ink.ts`: the brush engine, shared by the film and the paper-and-ink Projects section
-- `src/scripts/interactions.ts`: scroll reveals, smooth scroll, and the sticky hero → About scroll handoff
+- `src/scripts/interactions.ts`: scroll reveals, smooth scroll and the Experience timeline
+- `src/scripts/parallax.ts`: site-wide parallax (GSAP ScrollTrigger) and the name that travels from the hero into About
+- `src/scripts/panels.ts`, `deck.ts`, `ribbon.ts`: the About panels, the Outside class slides and their Three.js ribbon
 - `src/components/TierChart.astro`: the critic-score chart, from `src/data/critic-tiers.json` (regenerate with `scripts/critic-tiers.py`)
 - `src/styles/global.css`: design tokens and shared styles
 - `src/assets/img/`: photos (Astro converts them to AVIF/WebP at build time)
@@ -43,6 +45,6 @@ Old page URLs land on the 404 page, which sends visitors to the homepage.
 
 ## Accessibility and motion
 
-- `prefers-reduced-motion`: no smooth scroll, reveals or scroll handoff; the ink film shows each panel fully drawn instead of painting it stroke by stroke.
-- Touch devices use native scrolling; phones get a stacked hero and no scroll handoff.
+- `prefers-reduced-motion`: no smooth scroll, reveals, parallax or pinned sections; the ink film shows each panel fully drawn instead of painting it stroke by stroke.
+- Touch devices use native scrolling; phones get a stacked hero, half-strength parallax and no pinned sections.
 - Without JavaScript all content is visible.
