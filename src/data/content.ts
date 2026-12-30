@@ -159,10 +159,11 @@ export const education = {
   precollege: 'AI in Modern Society, Stevens Institute of Technology (Summer 2025)',
 };
 
+// The same 15 skills as the resume, grouped by what they are for
 export const skills = [
-  { group: 'Languages', items: ['Python', 'Java', 'JavaScript', 'HTML', 'CSS'] },
-  { group: 'Frameworks & tech', items: ['React', 'Firebase', 'pandas'] },
-  { group: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Jupyter', 'LaTeX', 'Celonis', 'Figma'] },
+  { group: 'Data & ML', items: ['Python', 'pandas', 'Jupyter', 'Celonis'] },
+  { group: 'Building', items: ['JavaScript', 'React', 'Firebase', 'Java', 'HTML', 'CSS'] },
+  { group: 'Everyday tools', items: ['Git', 'GitHub', 'VS Code', 'Figma', 'LaTeX'] },
 ];
 
 // 04 Outside class: three slides. Each pairs a running photo with one other thing done outside class.
