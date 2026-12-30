@@ -2,15 +2,17 @@
 import SectionLabel from './SectionLabel.astro';
 import Icon from './Icon.astro';
 import { experience } from '../data/content';
+import { dryEdge } from '../lib/ink';
 // "Jul 2025" -> ["Jul", "2025"]; "Present" -> ["", "Now"]
 const split = (d: string) => (d === 'Present' ? ['', 'Now'] : d.split(' '));
 const years = experience.flatMap((j) => [j.start, j.end]).map((d) => split(d)[1]).filter((y) => /^\d+$/.test(y)).sort();
 const first = years[0], last = years[years.length - 1];
 ---
 <section class="section experience" id="experience" aria-labelledby="exp-title">
+  <svg class="edge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d={dryEdge(77)} /></svg>
   <div class="wrap">
     <div class="exp-grid">
-    <header class="exp-head">
+    <header class="exp-head" data-depth="0.14">
       <SectionLabel num="02" label="Experience" />
       <h2 id="exp-title">Where I've <span class="serif accent">worked</span></h2>
     </header>
@@ -56,6 +58,7 @@ const first = years[0], last = years[years.length - 1];
 
 <style>
   .experience { background: var(--bg); }
+  .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: max(100%, 1000px); max-width: none; height: 56px; fill: var(--bg); pointer-events: none; }
   .exp-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'head years' 'jobs years'; gap: 4rem 6rem; }
   .exp-head { grid-area: head; display: grid; gap: 1.5rem; }
   .exp-head h2 { font-size: var(--step-3); line-height: 1; }

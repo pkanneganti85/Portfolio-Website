@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import beach from '../assets/img/beach.jpg';
+import me from '../assets/img/me.jpg'; // to swap the portrait, replace this one file (4:5, head and shoulders)
 import Icon from './Icon.astro';
 import { framePath, wobPath } from '../lib/ink';
 import { data, logY } from '../lib/tiers';
@@ -14,24 +14,24 @@ const mini = data.tiers.map((t, i) => {
 <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
   <div class="frame">
     <h1 id="hero-title" class="name">
-      <span class="w w1"><span class="in">Prabhav</span></span>
-      <span class="w w2"><span class="in">Kanneganti</span></span>
+      <span class="w w1" data-layer="0.4"><span class="in">Prabhav</span></span>
+      <span class="w w2" data-layer="0.2"><span class="in">Kanneganti</span></span>
     </h1>
 
-    <figure class="photo" data-hero-img>
+    <figure class="photo" data-layer="0.55">
       <Picture
-        src={beach}
+        src={me}
         formats={['avif', 'webp']}
-        widths={[480, 720, 960, 1280]}
+        widths={[320, 480, 642]}
         sizes="(max-width: 760px) 52vw, 26vw"
-        alt="Prabhav standing on a beach, looking out over the water, with waves and a wide blue sky behind him"
+        alt="Prabhav Kanneganti in a black suit and white shirt against a grey studio backdrop"
         loading="eager"
         fetchpriority="high"
         decoding="async"
       />
     </figure>
 
-    <div class="tile tile-play" data-hero-img>
+    <div class="tile tile-play" data-layer="0.28">
       <button type="button" class="play" data-film-open aria-haspopup="dialog" aria-controls="film">
         <span class="sr-only">Play: a day in college, drawn in ink (31 seconds, with sound)</span>
         <canvas data-still aria-hidden="true"></canvas>
@@ -41,20 +41,20 @@ const mini = data.tiers.map((t, i) => {
       <p class="tile-cap" aria-hidden="true"><span class="cap-a">A day in college,</span> <span class="cap-b">in ink <span class="cap-time">0:31</span></span></p>
     </div>
 
-    <a class="tile tile-art" href="#projects" aria-label="Critic scores vs. sales — see work" data-hero-img>
+    <a class="tile tile-art" href="#projects" aria-label="Critic scores vs. sales — see work" data-layer="0.7">
       <svg viewBox="0 0 200 124" aria-hidden="true">{mini.map((c, i) => <g style={`--n:${i}`}><path d={c.box} pathLength="1" /><path class="m" d={c.med} pathLength="1" /></g>)}</svg>
       <span class="art-cap">Critic scores vs. sales — see work</span>
     </a>
 
-    <p class="cap-m" aria-hidden="true"><span class="cap-m-dot"></span>A day in college, in ink <span>0:31</span></p>
-    <a class="cap-m cap-m2" href="#projects"><span class="cap-m-dot"></span>Critic scores vs. sales — see work</a>
-    <p class="ident">
+    <p class="cap-m" aria-hidden="true" data-layer="0.2"><span class="cap-m-dot"></span>A day in college, in ink <span>0:31</span></p>
+    <a class="cap-m cap-m2" href="#projects" data-layer="0.2"><span class="cap-m-dot"></span>Critic scores vs. sales — see work</a>
+    <p class="ident" data-layer="0.28">
       Artificial Intelligence at Purdue.<br />
       The data side of machine learning:<br />
       datasets, evaluation, backend.
     </p>
 
-    <a href="#about" class="cue" aria-label="Scroll to About"><Icon name="arrow-down" /></a>
+    <a href="#about" class="cue" aria-label="Scroll to About" data-layer="0.28"><Icon name="arrow-down" /></a>
   </div>
 </section>
 
@@ -79,13 +79,13 @@ const mini = data.tiers.map((t, i) => {
 
 <style>
   .hero {
-    position: sticky; top: 0; z-index: 0; height: 100svh; min-height: 560px;
-    display: grid; place-items: center; padding: 4.75rem var(--gutter) 1.5rem;
-    background: var(--bg); overflow: hidden; transform-origin: 50% 50%;
+    position: relative; z-index: 0; height: 100svh; min-height: 560px;
+    display: grid; place-items: center; padding: 4.75rem var(--gutter) 4rem;
+    background: var(--bg);
   }
   .frame {
     position: relative; container-type: inline-size;
-    width: min(100%, 1440px, (100svh - 7rem) * 1.72); aspect-ratio: 16 / 9.3;
+    width: min(100%, 1440px, (100svh - 9.25rem) * 1.72); aspect-ratio: 16 / 9.3;
   }
   .name { font-family: var(--font-serif); font-weight: 400; color: #d8d5cf; text-transform: uppercase; letter-spacing: -0.012em; line-height: 0.8; }
   .w { position: absolute; display: block; overflow: hidden; padding: 0.04em 0.02em 0.02em; font-size: 10.6cqw; white-space: nowrap; }
@@ -94,7 +94,7 @@ const mini = data.tiers.map((t, i) => {
   .in { display: block; }
 
   .photo { position: absolute; left: 37.5%; top: 21%; width: 25%; aspect-ratio: 1 / 1.4; margin: 0; z-index: 2; overflow: hidden; background: var(--surface); }
-  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 26% 70%; transition: transform 1.2s var(--ease-out); }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform 1.2s var(--ease-out); }
   .photo:hover :global(img) { transform: scale(1.04); }
 
   .tile { position: absolute; margin: 0; z-index: 2; }
@@ -177,6 +177,9 @@ const mini = data.tiers.map((t, i) => {
     .art-cap { white-space: normal; }
     .ring { width: 36px; height: 36px; }
   }
+
+  /* upright tablets: the hero is only as tall as its picture needs */
+  @media (max-width: 1000px) and (min-width: 761px) and (orientation: portrait) { .hero { height: 82vw; } }
 
   /* Phones: name / photo with tiles either side / surname */
   @media (max-width: 760px) {

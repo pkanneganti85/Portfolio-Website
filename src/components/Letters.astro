@@ -1,0 +1,12 @@
+---
+// Text split into letters for the scroll animations; screen readers get the plain words.
+interface Props { text: string }
+const { text } = Astro.props;
+let n = 0;
+---
+<span class="sr-only">{text}</span><span class="lt" aria-hidden="true">{text.split(' ').map((w, i) => <Fragment>{i > 0 && ' '}<span class="wd">{[...w].map((c) => <span class="ch" style={`--c:${n++}`}>{c}</span>)}</span></Fragment>)}</span>
+
+<style>
+  .wd { display: inline-block; white-space: nowrap; overflow: hidden; overflow: clip; overflow-clip-margin: 0.04em; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+  .ch { display: inline-block; }
+</style>

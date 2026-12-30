@@ -78,6 +78,7 @@ Apr 2025 – Mar 2026 · Remote
 - Computer Science Club Officer, North Hunterdon High School (2022–2026): organized meetings and taught Python and Java to peers.
 - 190+ hours of community service: Hunterdon Art Museum, library Reading Buddies, youth track mentoring.
 - From Clinton, New Jersey. Ran varsity cross country and track in high school (800, mile, two-mile). Still runs; also lifts, plays soccer and basketball.
+- Half marathon: 13.1 miles in 1:38:30, average pace 7:31 per mile (from the watch photo Prabhav sent, Dec 29 2026; race name and date not known).
 
 ## Photos (src/assets/img/)
 - beach.jpg: on the beach, looking left (hero centre image)

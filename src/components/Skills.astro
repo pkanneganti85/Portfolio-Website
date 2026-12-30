@@ -4,13 +4,14 @@ import { skills } from '../data/content';
 ---
 <section class="section skills" id="skills" aria-labelledby="skills-title">
   <div class="s-bg" aria-hidden="true">
-    <video class="s-video" data-bgvideo="ash" poster="/video/ash-poster.jpg" muted loop playsinline preload="none" tabindex="-1"></video>
+    <video class="s-video" data-depth="0.3" data-bgvideo="ash" poster="/video/ash-poster.jpg" muted loop playsinline preload="none" tabindex="-1"></video>
   </div>
   <div class="wrap">
-    <SectionLabel num="05" label="Toolkit" id="skills-title" />
+    <div data-depth="0.16"><SectionLabel num="05" label="Toolkit" />
+    <h2 id="skills-title">What I work with</h2></div>
     <dl class="s-groups">
       {skills.map((g, i) => (
-        <div class="s-row" data-reveal="fast" style={`--d:${i}`}>
+        <div class="s-row" data-reveal="fast" style={`--d:${i}`} data-depth={0.06 * (i - 1)}>
           <dt>{g.group}</dt>
           <dd>
             <ul role="list">{g.items.map((s) => <li>{s}</li>)}</ul>
@@ -22,11 +23,12 @@ import { skills } from '../data/content';
 </section>
 
 <style>
-  .skills { overflow: hidden; isolation: isolate; }
+  .skills { overflow: hidden; isolation: isolate; padding-top: calc(var(--section-pad) + 8vw); z-index: 0; }
   .s-bg { position: absolute; inset: 0; z-index: -1; }
-  .s-video { width: 100%; height: 100%; object-fit: cover; opacity: 0.42; }
+  .s-video { position: absolute; top: -18%; width: 100%; height: 136%; object-fit: cover; opacity: 0.42; }
   .s-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#000 0%, rgba(0,0,0,.2) 30%, rgba(0,0,0,.2) 70%, #000 100%); }
   .skills { text-align: center; }
+  .skills h2 { margin-top: 1.5rem; font-size: clamp(3rem, 8vw, 7.2rem); font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
   .s-groups { display: grid; gap: 2.5rem; margin-top: 4rem; }
   .s-row { display: grid; gap: 0.5rem; }
   .s-row dt { font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--text); }

@@ -50,7 +50,7 @@
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%;  }
 html:not(.lenis) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:not(.lenis) { scroll-behavior: auto; } }
 html.lenis, html.lenis body { height: auto; }
@@ -161,9 +161,6 @@ h2 .serif.accent { font-weight: 500; text-transform: uppercase; letter-spacing: 
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
-/* one treatment for every photo outside the hero: greyscale, colour on hover (or in view on touch screens) */
-.photo-tone img { filter: grayscale(1) contrast(1.08) brightness(0.95); transition: filter 0.5s ease; }
-.photo-tone:hover img, .photo-tone.in-view img { filter: none; }
-
-/* parallax: images that drift inside their frames get a little overscan (set from interactions.ts) */
-.js-motion .par-in { scale: 1.12; will-change: translate; }
+/* parallax: --py is driven by scripts/parallax.ts; images that drift inside a frame get a little overscan */
+[data-layer], [data-depth], [data-depth-img] { translate: 0 var(--py, 0px); }
+.js-motion [data-depth-img] { scale: 1.14; }

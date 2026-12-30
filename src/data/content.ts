@@ -165,25 +165,28 @@ export const skills = [
   { group: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Jupyter', 'LaTeX', 'Celonis', 'Figma'] },
 ];
 
+// 04 Outside class: three slides. Each pairs a running photo with one other thing done outside class.
+// The half-marathon numbers are read from the photo of the watch.
 export const beyond = [
   {
-    kicker: 'Running',
-    title: 'Varsity cross country & track',
-    body: 'Ran the 800, mile and two-mile in high school. Still runs, and also lifts and plays soccer and basketball.',
-  },
-  {
-    kicker: '2022 – 2026',
-    title: 'Computer Science Club Officer',
+    photo: 'xc', title: 'Cross country',
+    alt: 'Prabhav running a cross country race in a green team uniform',
+    stats: [['Running', 'Varsity'], ['When', 'High school']],
+    kicker: '2022 – 2026', head: 'Computer Science Club Officer',
     body: 'North Hunterdon High School. Organized meetings and taught Python and Java to peers.',
   },
   {
-    kicker: 'Honor · 2025',
-    title: 'George Eastman Young Leaders Award',
-    body: 'University of Rochester.',
+    photo: 'track', title: 'Track & field',
+    alt: 'Prabhav walking across a red running track in a green team uniform and orange spikes',
+    stats: [['Running', 'Varsity'], ['Events', '800, mile, two-mile']],
+    kicker: 'Honor · 2025', head: 'George Eastman Young Leaders Award',
+    body: 'University of Rochester. Also pre-college, Summer 2025: AI in Modern Society at Stevens Institute of Technology.',
   },
   {
-    kicker: '190+ hours',
-    title: 'Community service',
+    photo: 'half', title: 'Half marathon',
+    alt: 'A running watch showing 13.10 miles in 1:38:30 at an average pace of 7:31 per mile',
+    stats: [['Distance', '13.1 mi'], ['Time', '1:38:30'], ['Average pace', '7:31 / mi']],
+    kicker: '190+ hours', head: 'Community service',
     body: 'Hunterdon Art Museum, library Reading Buddies, and youth track mentoring.',
   },
-];
+] as const;
