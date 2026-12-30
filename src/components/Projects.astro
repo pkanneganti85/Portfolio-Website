@@ -47,7 +47,7 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
             </div>
             <div class="body" data-reveal style="--d:1">
               <p class="meta"><span>{p.context}</span><span class="dotsep" aria-hidden="true">·</span><span>{p.date}</span></p>
-              <h3 class="title"><a class="ink-u" href={p.links[0].href} target="_blank" rel="noopener">{p.title}<span class="sr-only"> ({p.links[0].label}, opens in a new tab)</span><svg viewBox="0 0 200 9" preserveAspectRatio="none" aria-hidden="true"><path d={underline} /></svg></a></h3>
+              <h3 class="title"><a class="ink-u" data-peek-for href={p.links[0].href} target="_blank" rel="noopener">{p.title}<span class="sr-only"> ({p.links[0].label}, opens in a new tab)</span><svg viewBox="0 0 200 9" preserveAspectRatio="none" aria-hidden="true"><path d={underline} /></svg></a></h3>
               <p class="summary">{p.summary}</p>
               {p.facts && (
                 <ul class="facts" role="list" aria-label="Key findings">
@@ -69,6 +69,9 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
         </li>
       ))}
     </ol>
+  </div>
+  <div class="peek" data-peek aria-hidden="true" hidden>
+    <div class="peek-in"><div class="peek-pic" data-peek-pic></div><svg class="ink-frame" viewBox="0 0 400 300" preserveAspectRatio="none"><path d={framePath(140, 400, 300)} /></svg></div>
   </div>
 </section>
 
@@ -138,6 +141,18 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
   .plink > :global(svg) { width: 1rem; height: 1rem; transition: transform var(--dur-2) var(--ease-out); }
   .plink:hover > :global(svg) { transform: translate(2px, -2px); }
 
+  /* title hover preview: one element, reused; mouse only (see the script) */
+  .peek { position: fixed; left: 0; top: 0; z-index: 5; width: 264px; pointer-events: none; will-change: transform; }
+  .peek[hidden] { display: none; }
+  .peek-in { position: relative; aspect-ratio: 4 / 3; background: var(--paper); opacity: 0; transform: scale(0.9); transition: opacity 200ms, transform 200ms var(--ease-out); }
+  .peek.is-on .peek-in { opacity: 1; transform: none; }
+  .peek-pic { position: absolute; inset: 3px; display: grid; place-items: center; overflow: hidden; }
+  .peek-pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .peek-pic :global(svg) { width: 92%; height: 92%; fill: none; stroke: var(--ink-c); stroke-width: 2; stroke-linecap: round; }
+  .peek-pic :global(.hi) { stroke: var(--pgold); }
+  .peek-pic :global(.fill) { fill: rgba(18, 18, 18, 0.07); }
+  .peek-pic :global(.hi .fill) { fill: rgba(138, 109, 47, 0.24); }
+
   @media (max-width: 860px) {
     .p-head { margin-bottom: 4rem; }
     .p-title { padding: 0.7rem 4rem 1rem 1.4rem; }
@@ -149,3 +164,84 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
     .w-num, .work-flip .w-num { text-align: left; margin: 0; font-size: 3.4rem; }
   }
 </style>
+
+<script>
+  // Hovering a project title shows that project's picture near the cursor. Mouse only; phones never build it.
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const peek = document.querySelector<HTMLElement>('[data-peek]');
+  if (peek && fine.matches) {
+    const pic = peek.querySelector<HTMLElement>('[data-peek-pic]')!;
+    const section = document.getElementById('projects')!;
+    const W = 264, H = 198, OFF = 24;
+    const pics = new Map<HTMLElement, Element>();
+    let raf = 0, on = false, x = 0, y = 0, tx = 0, ty = 0;
+
+    // build and decode every picture once the section is close, so the first hover is instant
+    const load = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      load.disconnect();
+      section.querySelectorAll<HTMLElement>('[data-peek-for]').forEach((a) => {
+        const card = a.closest('.card-inner')!;
+        const img = card.querySelector<HTMLImageElement>('.cover img');
+        if (img) {
+          const copy = new Image();
+          const take = () => { copy.src = img.currentSrc || img.src; copy.decode().catch(() => {}); };
+          copy.alt = '';
+          img.loading = 'eager';
+          if (img.complete && img.currentSrc) take(); else img.addEventListener('load', take, { once: true });
+          pics.set(a, copy);
+        } else { // the chart: copy its marks, without the axes, labels or focus stops
+          const svg = card.querySelector('.tc-plot svg')!.cloneNode(true) as SVGElement;
+          svg.querySelectorAll('.axes, .note, .hit').forEach((n) => n.remove());
+          svg.querySelectorAll('.tier').forEach((n) => { n.removeAttribute('tabindex'); n.removeAttribute('role'); n.removeAttribute('aria-label'); });
+          svg.querySelectorAll<SVGElement>('.bx, .wh, .med').forEach((n) => { n.style.transform = 'none'; n.style.opacity = '1'; n.style.transition = 'none'; }); // always the finished chart
+          svg.setAttribute('viewBox', '30 44 440 276');
+          pics.set(a, svg);
+        }
+      });
+    }, { rootMargin: '60% 0px' });
+    load.observe(section);
+
+    const aim = (cx: number, cy: number) => {
+      tx = cx + OFF + W > window.innerWidth - 8 ? cx - OFF - W : cx + OFF;
+      ty = Math.min(cy + OFF, window.innerHeight - H - 8);
+    };
+    const place = (tilt: number) => { peek.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`; };
+    const step = () => {
+      const vx = (tx - x) * 0.12;
+      x += vx;
+      y += (ty - y) * 0.12;
+      place(Math.max(-3, Math.min(3, vx * 0.35)));
+      raf = on || Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
+    };
+    const hide = () => {
+      on = false;
+      peek.classList.remove('is-on');
+      window.setTimeout(() => { if (!on) { peek.hidden = true; cancelAnimationFrame(raf); raf = 0; } }, 220);
+    };
+    section.querySelectorAll<HTMLElement>('[data-peek-for]').forEach((a) => {
+      a.addEventListener('pointerenter', (e) => {
+        const p = pics.get(a);
+        if (!p || e.pointerType !== 'mouse') return;
+        pic.replaceChildren(p);
+        const fresh = peek.hidden;
+        on = true;
+        peek.hidden = false;
+        if (calm.matches) { // no following: it simply sits beside the title
+          const r = a.getBoundingClientRect();
+          aim(r.right, r.top - OFF);
+          x = tx; y = ty; place(0);
+        } else {
+          aim(e.clientX, e.clientY);
+          if (fresh) { x = tx; y = ty; }
+          if (!raf) raf = requestAnimationFrame(step);
+        }
+        void peek.offsetWidth; // start the fade from the hidden state
+        peek.classList.add('is-on');
+      });
+      a.addEventListener('pointermove', (e) => { if (on && !calm.matches) aim(e.clientX, e.clientY); });
+      a.addEventListener('pointerleave', hide);
+    });
+  }
+</script>
