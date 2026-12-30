@@ -19,6 +19,7 @@ gsap.matchMedia().add('(min-width: 1000px) and (min-height: 640px) and (prefers-
   let p = 0, q = 1; // p: through the pinned part, q: how far the section has risen into view
   const draw = () => {
     const X = p * END, late = 1.15 * (1 - q * q * (3 - 2 * q)), vw = window.innerWidth;
+    const inset = Math.max(Math.min(48, vw * 0.04), (vw - 1240) / 2); // the page margin (--gutter / --wrap)
     intro.style.transform = `translate3d(${(-X * vw).toFixed(1)}px, 0, 0)`;
     const edge = panels.map((_, i) => squeeze(A + W * i - X + late));
     panels.forEach((el, i) => {
@@ -30,7 +31,7 @@ gsap.matchMedia().add('(min-width: 1000px) and (min-height: 640px) and (prefers-
       pics[i]?.style.setProperty('--s', `${(-Math.max(0, 0.66 - w) * vw * focal[i]).toFixed(1)}px`);
       el.classList.toggle('is-open', g > 0.55 && q > 0.9);
       el.classList.toggle('is-wide', g > 0.86);
-      el.style.setProperty('--cx', `${Math.min(0.26 * vw, Math.max(0, -edge[i] * vw)).toFixed(1)}px`); // the caption stays in view while its panel leaves
+      el.style.setProperty('--cx', `${(i ? 0 : Math.max(0, inset - 48 - edge[i] * vw)).toFixed(1)}px`); // the caption stops at the page margin while its panel leaves
     });
   };
   // while the section rises, the panels slide in from the right, clearing the way for the name (see parallax.ts)

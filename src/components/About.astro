@@ -32,7 +32,7 @@ import { dryEdge } from '../lib/ink';
       </div>
     </div>
 
-    <article class="panel p-olive" data-panel>
+    <article class="panel p-espresso" data-panel>
       <figure class="p-pic"><Picture src={beach} formats={['avif', 'webp']} widths={[640, 960, 1440, 2000]} sizes="(max-width: 999px) 100vw, 64vw" alt="Prabhav standing on a beach, looking out over the water, with waves and a wide blue sky behind him" loading="lazy" decoding="async" data-focal="0.3" data-depth-img /></figure>
       <div class="p-cap">
         <h3><Letters text="AI at Purdue" /></h3>
@@ -53,7 +53,7 @@ import { dryEdge } from '../lib/ink';
 
 <style>
   .about {
-    --sand: #d8cbb3; --olive: #4f5339; --stone: #9c9583; --ink-a: #1b1a14;
+    --sand: #d9cdb8; --espresso: #2a211b; --stone: #b9a888; --ink-a: #1b1a14;
     --label: #4d4738; --label-num: var(--ink-a);
     position: relative; z-index: 1; background: var(--sand); color: #2f2c22;
   }
@@ -72,17 +72,17 @@ import { dryEdge } from '../lib/ink';
 
   .panel { position: relative; overflow: hidden; color: #f3ecdc; }
   .panel h3 { color: inherit; font-weight: 500; font-size: clamp(2.5rem, 5vw, 5rem); line-height: 1; letter-spacing: -0.02em; }
-  .p-olive { background: var(--olive); }
+  .p-espresso { background: var(--espresso); }
   .p-stone { background: var(--stone); color: var(--ink-a); }
   .p-pic { margin: 0; overflow: hidden; aspect-ratio: 4 / 3; }
   .p-pic :global(picture) { display: block; height: 100%; }
   .p-pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .p-olive .p-pic :global(img) { object-position: 22% 88%; }
+  .p-espresso .p-pic :global(img) { object-position: 22% 88%; }
   .p-stone .p-pic :global(img) { object-position: 34% 62%; }
   .p-cap { display: grid; gap: 0.75rem; padding: 1.5rem var(--gutter) 2.25rem; }
   .p-cap p { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; font-size: var(--step-label); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
 
-  .p-cap .p-more { font-size: 0.95rem; font-weight: 400; letter-spacing: 0; line-height: 1.5; text-transform: none; }
+  .p-cap .p-more { font-size: 0.95rem; font-weight: 400; letter-spacing: 0; line-height: 1.5; text-transform: none; max-width: 26rem; }
 
   .panel:last-of-type .p-cap { padding-bottom: 6rem; }
   @media (max-width: 1280px) { .p-cap p { flex-direction: column; } }
