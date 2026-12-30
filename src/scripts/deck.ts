@@ -72,11 +72,11 @@ gsap.matchMedia().add('(min-width: 900px) and (min-height: 600px) and (prefers-r
   return () => { pinned = null; bar.style.removeProperty('--b'); };
 });
 
-// the ribbon: Three.js is only fetched when the section is about a screen away
-const canvas = $<HTMLCanvasElement & HTMLElement>('[data-ribbon]') as unknown as HTMLCanvasElement;
+// the ginkgo branch: its code and leaf pictures are only fetched when the section is about a screen away
+const canvas = root.querySelector<HTMLCanvasElement>('[data-ginkgo]')!;
 const near = new IntersectionObserver((es) => {
   if (!es.some((e) => e.isIntersecting)) return;
   near.disconnect();
-  import('./ribbon').then((m) => m.startRibbon(canvas, root)).catch(() => { canvas.hidden = true; }); // no WebGL: the section works without it
+  import('./ginkgo').then((m) => m.startGinkgo(canvas, root)).catch(() => { canvas.hidden = true; }); // the section works without it
 }, { rootMargin: '100% 0px' });
 near.observe(root);
