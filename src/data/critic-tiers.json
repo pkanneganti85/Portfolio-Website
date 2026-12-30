@@ -1,0 +1,69 @@
+{
+  "source": "Kaggle, Video Game Sales 2024 (VGChartz)",
+  "url": "https://www.kaggle.com/datasets/asaniczka/video-game-sales-2024",
+  "games": 282,
+  "tiers": [
+    {
+      "label": "Under 60",
+      "min": 0.02,
+      "q1": 0.29,
+      "median": 0.48,
+      "q3": 0.74,
+      "max": 2.18,
+      "count": 35
+    },
+    {
+      "label": "60–69",
+      "min": 0.07,
+      "q1": 0.31,
+      "median": 0.54,
+      "q3": 0.87,
+      "max": 10.41,
+      "count": 41
+    },
+    {
+      "label": "70–79",
+      "min": 0.05,
+      "q1": 0.29,
+      "median": 0.56,
+      "q3": 0.95,
+      "max": 13.8,
+      "count": 87
+    },
+    {
+      "label": "80–89",
+      "min": 0.11,
+      "q1": 0.58,
+      "median": 1.18,
+      "q3": 3.57,
+      "max": 15.09,
+      "count": 95
+    },
+    {
+      "label": "90–100",
+      "min": 0.25,
+      "q1": 1.16,
+      "median": 1.9,
+      "q3": 5.43,
+      "max": 19.39,
+      "count": 24
+    }
+  ],
+  "below80": {
+    "min": 0.02,
+    "q1": 0.29,
+    "median": 0.54,
+    "q3": 0.87,
+    "max": 13.8,
+    "count": 163
+  },
+  "above80": {
+    "min": 0.11,
+    "q1": 0.69,
+    "median": 1.63,
+    "q3": 3.94,
+    "max": 19.39,
+    "count": 119,
+    "topTitle": "Grand Theft Auto V (PS4)"
+  }
+}

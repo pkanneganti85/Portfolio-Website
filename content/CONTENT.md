@@ -47,7 +47,7 @@ Apr 2025 – Mar 2026 · Remote
 - Findings: games with critic scores of 80+ have a much higher sales ceiling (median sales in the 90–100 tier are several times those below 80); North America (40.4%) and Europe (40.9%) account for over 81% of global sales.
 - My part (from the Dec 2026 resume): designed the project's research questions and hypotheses; built the final presentation and revised the final report.
 - Report PDF: public/files/cs17600-video-game-sales-report.pdf (copy with the three teammates' email addresses removed; their names stay as co-authors)
-- Image: chart "Sales Distribution by Critic Score Tier" (src/assets/img/vg-critic-boxplot.png)
+- Chart: "Sales Distribution by Critic Score Tier" (Fig. 2), redrawn live from src/data/critic-tiers.json. Recomputed with scripts/critic-tiers.py from Video Game Sales 2024, complete rows only (282 games), same tier cuts as the report. Median sales: 1.63M for games scoring above 80, 0.54M for the rest; top seller 19.39M (Grand Theft Auto V, PS4).
 
 ### Planet Protector: 1st Place Themed Award, HackMCST X Hackathon (Morris County, NJ, April 2025)
 - Built an Earth Day site with a live carbon-emissions API and a Scratch mini-game; 1st in the themed track (40 teams).

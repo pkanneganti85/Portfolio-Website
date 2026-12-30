@@ -93,8 +93,8 @@ export type Project = {
   badge?: string;
   tags: string[];
   links: { label: string; href: string }[];
-  image: 'award' | 'boxplot' | 'certificate';
-  imageAlt: string;
+  image: 'award' | 'chart' | 'certificate';
+  imageAlt?: string;
   facts?: string[];
 };
 
@@ -129,8 +129,7 @@ export const projects: Project[] = [
     ],
     tags: ['Python', 'pandas', 'Data cleaning', 'Visualization'],
     links: [{ label: 'Read the report (PDF)', href: '/files/cs17600-video-game-sales-report.pdf' }],
-    image: 'boxplot',
-    imageAlt: 'Box plot from the report: sales distribution by critic score tier, with much higher sales for games scoring 80 and above',
+    image: 'chart', // drawn live by TierChart.astro
   },
   {
     id: 'inspirit-ai',
