@@ -11,7 +11,14 @@ We are building a new, visually ambitious version on the `redesign` branch.
 - Never publish the phone number.
 
 ## Design direction
-- The storm / Greek direction (dropped Dec 2026) and the ember / particle-orb direction (dropped Dec 28 2026) are both gone. Current direction: black, off-white #EDEAE4 and greys with one solid antique gold #C6A15B (never a gradient), Cormorant Garamond (the nav font) everywhere: hero, headings, body and labels, gold tracked caps for accent words (no gold italics). Goth-Styling-like hero (PRABHAV / KANNEGANTI overlapping the beach photo, play tile that opens the two-colour ink film, AI/ML art tile), sticky hero → About scroll handoff, editorial section heads (ghost word + gold number), site-wide parallax (translate-only, half on phones, off for reduced motion). Gold laser video + Kanye quote in the footer, silver ash-flow loop behind Toolkit, hero load-in, gold Experience timeline, greyscale→colour project covers, résumé PDF (phone removed) in nav + Contact. No custom cursor, no marquee. See `references/NOTES.md` and the tokens in `src/styles/global.css`.
+- Dropped directions: storm / Greek, ember / particle orb, and (Dec 29 2026) the repeated ghost word + "white + GOLD CAPS" heading in every section, and Cormorant for body text.
+- Current direction: black, off-white #EDEAE4 and greys with one solid antique gold #C6A15B (never a gradient), plus one paper section. Goth-Styling-like hero (PRABHAV / KANNEGANTI over the full-colour beach photo), sticky hero → About handoff, gold laser + Kanye quote footer. No site-wide cursor effects, no marquee.
+- Every section opens differently and has one signature moment; the only shared part is the small "01 · About" label (`SectionLabel.astro`). About: one very large sentence. Experience: gold years that tick with the timeline (the only "white + GOLD CAPS" heading). Projects: paper and ink. Outside class: six track lanes. Toolkit: skills inside the ash-flow. Contact: the email address as giant type.
+- Projects is the paper-and-ink world of the film: paper #EFEBE0, ink #121212, muted #5C574E, body #3A362F, gold #8A6D2F (large type and graphics only: it is 4.1:1 on paper, too low for small text). Brush marks come from `src/lib/ink.ts`, shared with the film.
+- Type: Cormorant Garamond for 28px and up plus the nav; Instrument Sans (`public/fonts/`) for body, dates, tags and labels. Body #CFCAC0 on black.
+- Spacing: section padding `--section-pad`; gaps from 8/16/24/40/64/96px. Photos outside the hero use `.photo-tone` (greyscale → colour).
+- The critic-score chart is drawn from `src/data/critic-tiers.json` (`scripts/critic-tiers.py`) and must keep matching Fig. 2 of the report.
+- See `references/NOTES.md` and the tokens in `src/styles/global.css`.
 - Avoid generic AI-site defaults: purple gradients, Inter-on-white hero + three feature cards, emoji icons, buzzword slogans.
 
 ## Non-negotiables for a recruiter-facing site
