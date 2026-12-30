@@ -179,7 +179,6 @@ if (!reduced && 'IntersectionObserver' in window) {
   const spec: [string, number, boolean][] = [
     ['.projects .ghost', 0.16, false],    // the one ghost word lags behind
     ['.about .ph img', 0.09, true],
-    ['.projects .w-num', -0.09, false],
     ['.projects .cover img', 0.1, true],
     ['.beyond .b-photo img', 0.1, true],
     ['.skills .s-video', 0.18, true],
