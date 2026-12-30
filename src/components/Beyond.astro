@@ -1,6 +1,6 @@
 ---
-// 04: a deck of three slides on running-track clay. Scroll turns the slides on wide screens; arrows and swipe work everywhere.
-// Behaviour is in scripts/deck.ts, the 3D ribbon in scripts/ribbon.ts (loaded only when the section is near).
+// 04: a deck of three slides on bottle green, under a ginkgo branch. Scroll turns the slides on wide screens; arrows and swipe work everywhere.
+// Behaviour is in scripts/deck.ts, the ginkgo branch in scripts/ginkgo.ts (loaded only when the section is near).
 import SectionLabel from './SectionLabel.astro';
 import Letters from './Letters.astro';
 import { Picture } from 'astro:assets';
@@ -10,16 +10,45 @@ import half from '../assets/img/half-marathon.jpg';
 import { beyond } from '../data/content';
 const photos = { xc, track, half };
 const n = beyond.length;
+
+// The badge runner. He stands on the outer lane (feet toward the centre, like the text around him) and is always at the
+// same clock angle as the turning text, so one turn of the words is one lap.
+const HALF = 8.05, R = 13.8; // half a straight, and the radius of a bend, in badge units
+const lap = [...Array(37).keys()].map((i) => i * 10).concat([30.256, 149.744, 210.256, 329.744]).sort((a, b) => a - b).map((deg) => {
+  const a = (deg * Math.PI) / 180, dx = Math.sin(a), dy = -Math.cos(a), side = Math.sign(dx) || 1;
+  let t = R / Math.abs(dy || 1e-9), turn = deg > 90 && deg < 270 ? 180 : deg >= 270 ? 360 : 0;
+  if (Math.abs(t * dx) > HALF) {
+    const c = side * HALF * dx;
+    t = c + Math.sqrt(c * c - HALF * HALF + R * R);
+    turn = (Math.atan2(t * dx - side * HALF, -t * dy) * 180) / Math.PI;
+    if (turn < 0) turn += 360;
+  }
+  return `${((deg / 360) * 100).toFixed(3)}%{transform:translate(${(60 + t * dx).toFixed(2)}px,${(60 + t * dy).toFixed(2)}px) rotate(${turn.toFixed(1)}deg)}`;
+});
+// three moments of a stride: thigh, shin, thigh, shin, upper arm, forearm, upper arm, forearm (degrees, 0 = down, + = forward)
+const limb = (x: number, y: number, [a, la]: number[], [b, lb]: number[]) => {
+  const r = Math.PI / 180, kx = x + Math.sin(a * r) * la, ky = y + Math.cos(a * r) * la, fx = kx + Math.sin(b * r) * lb, fy = ky + Math.cos(b * r) * lb;
+  return { d: `M${x} ${y}L${kx.toFixed(2)} ${ky.toFixed(2)}L${fx.toFixed(2)} ${fy.toFixed(2)}`, fx, fy };
+};
+const strides = [[68, -12, -28, -52, -58, 30, 34, 118], [34, 10, -6, -88, -34, 52, 14, 100], [6, -10, 26, -92, -8, 80, -12, 78]].map((s) => {
+  const legs = [limb(0, -7.6, [s[0], 3.9], [s[1], 4]), limb(0, -7.6, [s[2], 3.9], [s[3], 4])];
+  const arms = [limb(1.1, -12.2, [s[4], 2.7], [s[5], 2.6]), limb(1.1, -12.2, [s[6], 2.7], [s[7], 2.6])];
+  const foot = Math.max(...legs.map((l) => l.fy));
+  return { legs: legs.map((l) => `${l.d}l1.3 -0.1`).join(''), arms: arms.map((l) => l.d).join(''), drop: -foot.toFixed(2) };
+});
 ---
 <section class="beyond" id="beyond" aria-labelledby="beyond-title" data-deck>
   <div class="stage" data-deck-stage>
-    <canvas class="ribbon" data-ribbon aria-hidden="true"></canvas>
+    <canvas class="ginkgo" data-ginkgo aria-hidden="true"></canvas>
     <div class="wrap top">
       <SectionLabel num="04" label="Outside class" id="beyond-title" />
       <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
         <defs><path id="seal-path" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1 -94 0" /></defs>
         <g class="spin"><text textLength="290"><textPath href="#seal-path">Beyond the résumé · Outside class · </textPath></text></g>
         <g transform="translate(37 37) scale(1.15)" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="8" width="38" height="24" rx="12" /><rect x="4.6" y="11.6" width="30.8" height="16.8" rx="8.4" /><rect x="8.2" y="15.2" width="23.6" height="9.6" rx="4.8" /></g>
+        <g class="runner" transform="translate(60 46.2)">
+          {strides.map((s) => <g class="pose"><g transform={`translate(0 ${s.drop})`}><path class="arm" d={s.arms} /><path class="leg" d={s.legs} /><path class="torso" d="M0.1 -7.8L1 -11.8" /><circle cx="2" cy="-15" r="1.6" /></g></g>)}
+        </g>
       </svg>
     </div>
 
@@ -27,7 +56,7 @@ const n = beyond.length;
       {beyond.map((b, i) => (
         <article class:list={['sl', { 'is-on': i === 0 }]} data-slide>
           <dl class="stats">{b.stats.map(([k, v]) => <div class="ln"><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-          <figure class:list={['pic', { mat: b.photo === 'half' }]}><Picture src={photos[b.photo]} formats={['avif', 'webp']} widths={b.photo === 'track' ? [395] : [400, 600, 900]} sizes="(max-width: 760px) 62vw, 420px" alt={b.alt} loading="lazy" decoding="async" /></figure>
+          <figure class="pic"><Picture src={photos[b.photo]} formats={['avif', 'webp']} widths={b.photo === 'track' ? [395] : [400, 600, 900]} sizes="(max-width: 760px) 62vw, 420px" alt={b.alt} loading="lazy" decoding="async" /></figure>
           <h3 class="big"><Letters text={b.title} /></h3>
           <div class="also">
             <p class="kick ln">{b.kicker}</p>
@@ -46,7 +75,8 @@ const n = beyond.length;
     </div>
     <p class="cue" aria-hidden="true">Scroll</p>
   </div>
-  {/* the clay ends on the bend of a track */}
+  {/* the section ends on the bend of a track */}
+  <style is:inline set:html={`@keyframes lap{${lap.join('')}}`}></style>
   <svg class="bend" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
     <path class="ground" d="M0 -1H1440V18Q720 160 0 18Z" />
     {[0, 1, 2].map((l) => <path class="chalk" d={`M0 ${4 - l * 14}Q720 ${146 - l * 14} 1440 ${4 - l * 14}`} />)}
@@ -55,9 +85,9 @@ const n = beyond.length;
 
 <style>
   .beyond {
-    --clay: #98412c; --chalk: #f6ecdc;
-    --label: var(--chalk); --label-num: var(--chalk);
-    position: relative; z-index: 1; background: var(--clay); color: var(--chalk);
+    --ground: #13241b; --chalk: #efe8da; --leaf: #c9a94e;
+    --label: var(--chalk); --label-num: var(--leaf);
+    position: relative; z-index: 1; background: var(--ground); color: var(--chalk);
   }
   .beyond :global(:focus-visible) { outline-color: var(--chalk); }
   .beyond h3, .beyond h4 { color: inherit; }
@@ -68,9 +98,18 @@ const n = beyond.length;
   .spin { transform-origin: 60px 60px; animation: spin 26s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* the 3D ribbon: upper right, running past the edges of the section and in front of the photo's corner */
-  .ribbon { position: absolute; z-index: 3; right: -16vw; top: -19svh; width: 88vw; height: 82svh; max-width: none; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
-  .ribbon.is-live { opacity: 1; }
+  /* one lap of the track for every turn of the words */
+  .runner { fill: var(--leaf); stroke: var(--leaf); stroke-linecap: round; stroke-linejoin: round; animation: lap 26s linear infinite; }
+  .runner circle { stroke: none; }
+  .runner path { fill: none; }
+  .leg { stroke-width: 1.7; } .arm { stroke-width: 1.15; } .torso { stroke-width: 2.7; }
+  .pose { opacity: 0; animation: stride 0.6s step-end infinite; }
+  .pose:nth-child(1) { opacity: 1; } .pose:nth-child(2) { animation-delay: -0.4s; } .pose:nth-child(3) { animation-delay: -0.2s; }
+  @keyframes stride { 0% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
+
+  /* the ginkgo branch: enters from the upper-right corner and hangs in front of the photo's edge, behind the words */
+  .ginkgo { position: absolute; z-index: 3; right: 0; top: 0; width: 58vw; height: 58svh; max-width: none; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
+  .ginkgo.is-live { opacity: 1; }
 
   .deck { display: grid; touch-action: pan-y; }
   .sl {
@@ -78,14 +117,12 @@ const n = beyond.length;
     width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; align-items: center;
   }
   :global(.js) .sl:not(.is-on):not(.is-out) { opacity: 0; pointer-events: none; }
-  /* the ribbon passes over the photo but behind the words */
+  /* the branch hangs over the photo but behind the words */
   .stats, .also, .big { position: relative; z-index: 4; }
   .is-on .pic { z-index: 2; }
   .pic { position: relative; z-index: 1; margin: 0; height: min(50svh, 33rem); aspect-ratio: 3 / 4; overflow: hidden; }
   .pic :global(picture) { display: block; height: 100%; }
   .pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  /* the watch photo is soft, so it sits smaller, like a print in a mount */
-  .mat { align-self: center; justify-self: center; height: min(44svh, 29rem); outline: 1px solid rgba(246, 236, 220, 0.5); outline-offset: 0.7rem; }
   .stats { display: grid; gap: 1.1rem; justify-self: end; min-width: 11rem; align-self: end; padding-bottom: 1rem; }
   .stats dt, .kick { font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; }
   .stats dd { margin: 0.2rem 0 0; font-family: var(--font-serif); font-size: 1.9rem; line-height: 1.05; }
@@ -98,16 +135,16 @@ const n = beyond.length;
 
   .count { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 0.75rem; font-size: 0.9rem; font-weight: 500; font-variant-numeric: tabular-nums; }
   .count button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: background-color var(--dur-2); }
-  .count button:hover { background: rgba(246, 236, 220, 0.16); }
+  .count button:hover { background: rgba(239, 232, 218, 0.16); }
   .count button[disabled] { opacity: 0.4; cursor: default; background: none; }
   .count svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .bar { position: relative; width: 9rem; height: 1px; background: rgba(246, 236, 220, 0.35); }
-  .bar b { position: absolute; inset: 0; background: var(--chalk); transform-origin: left; transform: scaleX(var(--b, 1)); }
+  .bar { position: relative; width: 9rem; height: 1px; background: rgba(239, 232, 218, 0.35); }
+  .bar b { position: absolute; inset: 0; background: var(--leaf); transform-origin: left; transform: scaleX(var(--b, 1)); }
   .cue { display: none; }
 
   .bend { position: absolute; left: 0; top: calc(100% - 1px); z-index: 1; width: 100%; height: clamp(48px, 8.4vw, 120px); max-width: none; overflow: visible; pointer-events: none; }
-  .ground { fill: var(--clay); }
-  .chalk { fill: none; stroke: var(--chalk); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0.55; }
+  .ground { fill: var(--ground); }
+  .chalk { fill: none; stroke: var(--leaf); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0.55; }
 
   @media (min-width: 900px) and (min-height: 600px) {
     /* pinned: a little over half a screen of scrolling per slide */
@@ -123,16 +160,15 @@ const n = beyond.length;
   @media (max-width: 1100px) and (min-width: 761px) { .sl { gap: 1.5rem; } .stats { min-width: 0; } .stats dd, .also h4 { font-size: 1.6rem; } }
   @media (max-width: 760px) {
     .stage { padding-top: 5.5rem; gap: 1.25rem; min-height: 0; padding-bottom: 1.5rem; }
-    .seal { left: auto; right: -0.4rem; top: -1.2rem; width: 6rem; height: 6rem; z-index: 4; }
-    .ribbon { right: -45vw; top: -5rem; width: 150vw; height: 30rem; }
-    .deck { margin-top: 3.5rem; }
+    .seal { left: -0.6rem; top: 2rem; width: 6rem; height: 6rem; z-index: 4; }
+    .ginkgo { width: 60vw; height: 15.5rem; }
+    .deck { margin-top: 7rem; }
     .sl { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; justify-items: center; align-items: start; gap: 1.1rem; }
     .pic { order: 1; height: auto; width: 62vw; }
-    .mat { width: 54vw; margin-block: 0.9rem; }
     .big { order: 2; grid-area: auto; font-size: 11vw; }
     .stats { order: 3; justify-self: stretch; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; padding: 0; text-align: center; }
     .stats dd { font-size: 1.75rem; }
-    .also { order: 4; grid-area: auto; justify-items: center; text-align: center; padding: 1.1rem 0 0; border-top: 1px solid rgba(246, 236, 220, 0.35); max-width: 26rem; width: 100%; }
+    .also { order: 4; grid-area: auto; justify-items: center; text-align: center; padding: 1.1rem 0 0; border-top: 1px solid rgba(239, 232, 218, 0.35); max-width: 26rem; width: 100%; }
     .also h4 { font-size: 1.75rem; }
   }
 </style>
