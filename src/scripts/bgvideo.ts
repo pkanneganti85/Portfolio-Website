@@ -7,30 +7,28 @@ const still =
 
 const vids = document.querySelectorAll<HTMLVideoElement>('video[data-bgvideo]');
 if (!still && vids.length && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        const v = e.target as HTMLVideoElement;
-        if (e.isIntersecting) {
-          if (!v.dataset.loaded) {
-            v.dataset.loaded = '1';
-            const name = v.dataset.bgvideo!;
-            for (const [ext, type] of [['webm', 'video/webm'], ['mp4', 'video/mp4']]) {
-              const s = document.createElement('source');
-              s.src = `/video/${name}.${ext}`;
-              s.type = type;
-              v.append(s);
-            }
-            v.load();
-            v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
-          }
-          v.play().catch(() => {});
-        } else if (v.dataset.loaded) {
-          v.pause();
-        }
+  // fetched well before it is on screen, so starting it never lands in the middle of the scroll towards it
+  const load = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const v = e.target as HTMLVideoElement;
+      load.unobserve(v);
+      for (const [ext, type] of [['webm', 'video/webm'], ['mp4', 'video/mp4']]) {
+        const s = document.createElement('source');
+        s.src = `/video/${v.dataset.bgvideo}.${ext}`;
+        s.type = type;
+        v.append(s);
       }
-    },
-    { rootMargin: '300px 0px' },
-  );
-  vids.forEach((v) => io.observe(v));
+      v.preload = 'auto';
+      v.load();
+      play.observe(v);
+    }
+  }, { rootMargin: '150% 0px' });
+  const play = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    }
+  }, { rootMargin: '300px 0px' });
+  vids.forEach((v) => load.observe(v));
 }

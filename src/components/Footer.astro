@@ -42,6 +42,7 @@ const year = new Date().getFullYear();
   }
   .f-quote {
     position: relative; z-index: 2; margin-top: clamp(4rem, 12vw, 11rem);
+    will-change: transform, translate; /* it drifts while scrolling: on its own layer its soft shadows are painted once, not on every frame */
     width: min(100% - 2 * var(--gutter), 60rem); text-align: center;
   }
   .f-quote p {

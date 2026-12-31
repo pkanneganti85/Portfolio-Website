@@ -47,6 +47,17 @@ next.addEventListener('click', () => go(at + 1));
 names.forEach((b, i) => b.addEventListener('click', () => go(i)));
 prev.disabled = true;
 
+// left and right arrow keys, while the section holds the middle of the screen
+window.addEventListener('keydown', (e) => {
+  const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (!step || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+  if ((e.target as HTMLElement).closest?.('input, textarea, select, [contenteditable], [role="dialog"]')) return;
+  const r = root.getBoundingClientRect(), mid = window.innerHeight / 2;
+  if (r.top > mid || r.bottom < mid) return;
+  e.preventDefault();
+  go(at + step);
+});
+
 // swipe
 const area = $('[data-deck-slides]');
 let sx = 0, sy = 0;

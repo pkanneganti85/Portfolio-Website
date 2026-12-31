@@ -123,6 +123,8 @@ const stroke = swash(47, 1000, 170);
   .cover :global(picture) { position: relative; width: 84%; background: var(--ivory); overflow: hidden; isolation: isolate; }
   .cover :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; transition: filter 500ms var(--ease-out); }
   .cover:hover :global(img) { filter: none; mix-blend-mode: normal; }
+  /* touch screens have no hover: a picture takes its colours once it has been scrolled into view */
+  @media (hover: none) { :global(html:not(.js)) .cover :global(img), .cover.is-lit :global(img) { filter: none; mix-blend-mode: normal; } }
   .ink-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink-c); stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
   .ink-frame path { vector-effect: non-scaling-stroke; }
 
@@ -147,6 +149,14 @@ const stroke = swash(47, 1000, 170);
 </style>
 
 <script>
+  // Touch screens: each picture turns from ink to its own colours when it is scrolled into view.
+  if (window.matchMedia('(hover: none)').matches) {
+    const lit = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-lit'); lit.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -12% 0px', threshold: 0.6 });
+    document.querySelectorAll('#projects .cover').forEach((c) => lit.observe(c));
+  }
+
   // Hovering a project title shows that project's picture near the cursor. Mouse only; phones never build it.
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -53,10 +53,10 @@ import { dryEdge } from '../lib/ink';
   .intro { padding-block: var(--section-pad) 4rem; clip-path: inset(-22px -50vw 0); } /* the dark copy of the name shows from where the brush edge turns solid (22px up), never on the hero */
   .intro :global(.sec-label), .p1, .p2 { grid-column: 1 / -1; }
   .p1 { margin-bottom: 1rem; }
-  .mark { display: none; }
+  .mark { display: none; font-family: var(--font-serif); font-weight: 400; line-height: 0.8; letter-spacing: -0.012em; text-transform: uppercase; white-space: nowrap; color: var(--ink); }
   .intro h2 { grid-column: 1 / -1; margin-block: 1.5rem 2.5rem; }
 
-  .panels { display: grid; }
+  .panels { display: grid; grid-template-columns: 46% 1fr; } /* side by side on every screen, so the apricot always runs on into 02 */
   .p-beach { background: var(--apricot); } /* no edge below it: it becomes the background of 02 */
   .p-pic { margin: 0; overflow: hidden; height: clamp(17rem, 58vw, 26rem); }
   .p-pic :global(picture) { display: block; height: 100%; }
@@ -64,8 +64,11 @@ import { dryEdge } from '../lib/ink';
   .p-beach .p-pic :global(img) { object-position: 22% 88%; }
   .p-stone .p-pic :global(img) { object-position: 34% 62%; }
   .p-cap { display: grid; gap: 0.75rem; align-content: start; padding: 1.5rem var(--gutter) 4rem; }
+  .p-beach .p-cap { padding-right: 0.75rem; }
+  .p-stone .p-cap { padding-left: 0.9rem; }
   .p-cap p { max-width: 34rem; line-height: 1.5; }
 
+  @media (max-width: 760px) { .mark { grid-column: 1 / -1; display: flex; gap: 0.3em; margin-top: 1.5rem; font-size: min(var(--step-title), 7.8vw); } }
   @media (min-width: 700px) {
     .p1 { grid-column: 1 / span 6; }
     .p2 { grid-column: 7 / span 6; }
@@ -73,7 +76,7 @@ import { dryEdge } from '../lib/ink';
     .p-cap { padding-bottom: 5rem; }
   }
   @media (min-width: 1000px) and (min-height: 640px) {
-    .mark { grid-column: 1 / -1; display: flex; gap: 0.3em; margin-top: 1.5rem; font-family: var(--font-serif); font-size: var(--step-title); font-weight: 400; line-height: 0.8; letter-spacing: -0.012em; text-transform: uppercase; white-space: nowrap; color: var(--ink); }
+    .mark { grid-column: 1 / -1; display: flex; gap: 0.3em; margin-top: 1.5rem; font-size: var(--step-title); }
   }
   @media (min-width: 1000px) {
     .intro h2 { grid-column: 1 / span 10; }
