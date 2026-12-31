@@ -15,9 +15,9 @@ const first = years[0], last = years[years.length - 1];
   <svg class="handoff" data-handoff="rail" aria-hidden="true"><path stroke="#c6a15b" stroke-width="1.75" /></svg>
   <div class="wrap">
     <div class="exp-grid">
-    <header class="exp-head" data-depth="0.14">
+    <header class="exp-head" data-depth="0.06">
       <SectionLabel num="02" label="Experience" />
-      <h2 id="exp-title">Where I've <span class="serif accent">worked</span></h2>
+      <h2 id="exp-title">Where I've worked</h2>
     </header>
 
     {/* the years tick to each role as the gold line passes it; the real dates are in the list */}
@@ -75,12 +75,12 @@ const first = years[0], last = years[years.length - 1];
   .timeline.has-now .job:not(.is-now, :hover, :focus-within) :is(.when, .role, .bullets, .job-link) { opacity: 0.72; }
   .timeline.has-now .job:not(.is-now, :hover, :focus-within) .org { opacity: 0.86; } /* its grey text has less to give */
   .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: max(100%, 1000px); max-width: none; height: 56px; fill: var(--bg); pointer-events: none; }
-  .exp-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'head years' 'jobs years'; gap: 4rem 6rem; }
+  .exp-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'head years' 'jobs years'; gap: 4rem; }
   .exp-head { grid-area: head; display: grid; gap: 1.5rem; }
-  .exp-head h2 { font-size: var(--step-3); line-height: 1; }
+  .exp-head h2 { font-size: var(--step-h2); line-height: 1; }
   .timeline { grid-area: jobs; }
   .years { grid-area: years; }
-  .years-in { position: sticky; top: 7rem; display: flex; align-items: flex-end; gap: 0.18em; font-family: var(--font-serif); font-size: clamp(3.6rem, 6.6vw, 6rem); line-height: 0.9; letter-spacing: -0.02em; color: var(--gold); font-variant-numeric: lining-nums tabular-nums; }
+  .years-in { position: sticky; top: 7rem; display: flex; align-items: flex-end; gap: 0.18em; font-family: var(--font-serif); font-size: clamp(3.6rem, 5vw, 4.5rem); line-height: 0.9; letter-spacing: -0.02em; color: var(--gold); font-variant-numeric: lining-nums tabular-nums; }
   .years-in i { font-style: normal; font-size: 0.6em; line-height: 1.35; }
   .yr { display: grid; }
   .yr b { font-weight: 400; display: flex; min-width: 1.86em; overflow: hidden; }
@@ -132,7 +132,6 @@ const first = years[0], last = years[years.length - 1];
     .exp-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'years' 'jobs'; gap: 1.5rem; }
     .years { display: contents; }
     .years-in { grid-area: years; top: 0; z-index: 2; justify-content: flex-end; padding-block: 0.5rem; background: var(--bg); font-size: clamp(2.6rem, 9vw, 3.6rem); }
-    .yr small { font-size: 0.75rem; }
   }
   @media (max-width: 640px) {
     .timeline { --pad: 1.4rem; }

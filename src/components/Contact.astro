@@ -7,7 +7,7 @@ import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
   <SectionLabel num="06" label="Contact" id="contact-title" />
-  <a class="c-email" href={`mailto:${links.email}`} data-depth="0.12" data-reveal="fast" style={`--len:${links.email.length}`}><span class="sr-only">Email </span><span class="c-addr">{links.email}</span></a>
+  <a class="c-email" href={`mailto:${links.email}`} data-depth="0.05" data-reveal="fast" style={`--len:${links.email.length}`}><span class="sr-only">Email </span><span class="c-addr">{links.email}</span></a>
   <div class="c-grid">
     <div class="c-copy" data-depth="0.14">
       <p class="c-lede" data-reveal>
@@ -16,10 +16,10 @@ import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
       </p>
 
       <ul class="c-socials" role="list" data-reveal style="--d:1">
-        <li><a class="btn btn-ghost btn-resume" href={links.resume} target="_blank" rel="noopener"><Icon name="doc" />Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a></li>
-        <li><a class="btn btn-ghost" href={links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn</a></li>
-        <li><a class="btn btn-ghost" href={links.github} target="_blank" rel="noopener"><Icon name="github" />GitHub</a></li>
-        <li><a class="btn btn-ghost" href={links.kaggle} target="_blank" rel="noopener"><Icon name="kaggle" />Kaggle</a></li>
+        <li><a href={links.resume} target="_blank" rel="noopener"><Icon name="doc" />Résumé<span class="sr-only"> (PDF, opens in a new tab)</span><Icon name="arrow" class="go" /></a></li>
+        <li><a href={links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn<Icon name="arrow" class="go" /></a></li>
+        <li><a href={links.github} target="_blank" rel="noopener"><Icon name="github" />GitHub<Icon name="arrow" class="go" /></a></li>
+        <li><a href={links.kaggle} target="_blank" rel="noopener"><Icon name="kaggle" />Kaggle<Icon name="arrow" class="go" /></a></li>
       </ul>
     </div>
 
@@ -86,9 +86,15 @@ import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
   .c-email:hover .c-addr::after, .c-email:focus-visible .c-addr::after { transform: none; }
   @media (hover: none) { .c-addr::after { transform: none; } }
   .c-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem 6rem; align-items: start; margin-top: 4rem; }
-  .c-copy { display: grid; gap: 1.5rem; }
-  .c-lede { max-width: 44ch; }
-  .c-socials { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .c-copy { display: grid; gap: 2.5rem; }
+  .c-lede { font-family: var(--font-serif); font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: var(--text); }
+  /* one row per link, as tall as the form beside it */
+  .c-socials { border-top: 1px solid var(--line-strong); }
+  .c-socials a { display: flex; align-items: center; gap: 1rem; min-height: 60px; border-bottom: 1px solid var(--line-strong); color: var(--text); transition: color var(--dur-2), border-color var(--dur-2); }
+  .c-socials a:hover { color: var(--gold); border-color: var(--gold); }
+  .c-socials :global(svg) { width: 1.25rem; height: 1.25rem; flex: none; }
+  .c-socials :global(.go) { margin-left: auto; color: var(--muted); transition: transform var(--dur-2) var(--ease-out); }
+  .c-socials a:hover :global(.go) { transform: translate(2px, -2px); color: inherit; }
 
   .c-form { display: grid; gap: 1.5rem; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -116,7 +122,6 @@ import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
   .status a { text-decoration: underline; }
 
   @media (max-width: 900px) { .c-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
-  @media (max-width: 420px) { .c-socials li { flex: 1 1 calc(50% - 0.25rem); } .c-socials .btn { width: 100%; } }
 </style>
 
 <script>

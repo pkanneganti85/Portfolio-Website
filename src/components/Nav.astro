@@ -2,9 +2,9 @@
 import Icon from './Icon.astro';
 import { links } from '../data/content';
 const items = [
-  { href: '#projects', label: 'Portfolio' },
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
+  { href: '#projects', label: 'Projects' },
 ];
 const menuItems = [...items, { href: '#contact', label: 'Contact' }];
 ---
@@ -194,7 +194,7 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
       });
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['about', 'experience', 'projects'].forEach((id) => {
+  ['top', 'about', 'experience', 'projects', 'beyond', 'skills', 'contact'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) io.observe(el);
   });

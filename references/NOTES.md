@@ -20,4 +20,4 @@ Rounds 2 and 3 (Dec 30 2026): every section is its own colour world, joined by o
 - **04 Outside class** follows the "Residence" recording: centre photo that wipes to the next, title changing letter by letter, rotating badge, numbered progress line. In the recording that line is an autoplay timer; here scrolling drives it.
 - The bougainvillea in that recording became a ginkgo branch at Prabhav's request (round 3), in the same corner and at the same scale.
 - **Parallax** is the Osmo "parallax layers" technique (GSAP ScrollTrigger), rebuilt without React.
-- The footer keeps the Kanye quote over the gold laser loop; Toolkit sits inside the silver ash-flow loop.
+- The footer keeps the Kanye quote over the gold laser loop; Toolkit is flat graphite (the ash loop was removed Dec 2026).

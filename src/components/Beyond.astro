@@ -152,7 +152,7 @@ const strides = [[68, -12, -28, -52, -58, 30, 34, 118], [34, 10, -6, -88, -34, 5
     :global(.js-motion) .stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
     :global(.js-motion) .cue {
       display: block; position: absolute; left: max(var(--gutter), (100vw - var(--wrap)) / 2); bottom: 2.6rem; padding-bottom: 3.4rem;
-      writing-mode: vertical-rl; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1;
+      writing-mode: vertical-rl; font-size: var(--step-label); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1;
     }
     :global(.js-motion) .cue::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 1px; height: 2.8rem; background: currentColor; transform-origin: top; animation: drip 2.4s var(--ease-out) infinite; }
     @keyframes drip { 0% { transform: scaleY(0); } 60%, 100% { transform: scaleY(1); } }
