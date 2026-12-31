@@ -32,7 +32,7 @@ import { dryEdge } from '../lib/ink';
       </div>
     </div>
 
-    <article class="panel p-cognac" data-panel>
+    <article class="panel p-beach" data-panel>
       <figure class="p-pic"><Picture src={beach} formats={['avif', 'webp']} widths={[640, 960, 1440, 2000]} sizes="(max-width: 999px) 100vw, 64vw" alt="Prabhav standing on a beach, looking out over the water, with waves and a wide blue sky behind him" loading="lazy" decoding="async" data-focal="0.3" data-depth-img /></figure>
       <div class="p-cap">
         <h3><Letters text="AI at Purdue" /></h3>
@@ -53,7 +53,7 @@ import { dryEdge } from '../lib/ink';
 
 <style>
   .about {
-    --sand: #d9cdb8; --cognac: #693b21; --stone: #cbb693; --ink-a: #1b1a14;
+    --sand: #f1e9dd; --ink-a: #241a16;
     --label: #4d4738; --label-num: var(--ink-a);
     position: relative; z-index: 1; background: var(--sand); color: #2f2c22;
   }
@@ -72,12 +72,12 @@ import { dryEdge } from '../lib/ink';
 
   .panel { position: relative; overflow: hidden; color: #f3ecdc; }
   .panel h3 { color: inherit; font-weight: 500; font-size: clamp(2.5rem, 5vw, 5rem); line-height: 1; letter-spacing: -0.02em; }
-  .p-cognac { background: var(--cognac); }
-  .p-stone { background: var(--stone); color: var(--ink-a); }
+  .p-beach { background: var(--apricot); color: #241a16; } /* no edge below it: it becomes the background of 02 */
+  .p-stone { background: var(--sand); color: var(--ink-a); }
   .p-pic { margin: 0; overflow: hidden; aspect-ratio: 4 / 3; }
   .p-pic :global(picture) { display: block; height: 100%; }
   .p-pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .p-cognac .p-pic :global(img) { object-position: 22% 88%; }
+  .p-beach .p-pic :global(img) { object-position: 22% 88%; }
   .p-stone .p-pic :global(img) { object-position: 34% 62%; }
   .p-cap { display: grid; gap: 0.75rem; padding: 1.5rem var(--gutter) 2.25rem; }
   .p-cap p { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: var(--step-label); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }

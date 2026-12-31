@@ -1,24 +1,24 @@
 // The two drawn joins between sections. Both lines keep to the same left margin and are drawn by scrolling.
-// 01 to 02: the horizon in the beach photo runs out of the picture, turns down the margin and becomes the timeline's gold line.
+// 01 to 02: the horizon in the beach photo runs out of the picture, turns down the margin and becomes the rule on top of the list of roles.
 // 03 to 04: the last ink stroke sweeps left, turns gold as it enters the green and fades out beside the track badge.
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pinned = window.matchMedia('(min-width: 1000px) and (min-height: 640px)'); // when About has its moving panels
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
-const PEN = 0.62; // where on the screen the timeline's line is drawn (same as interactions.ts)
+const PEN = 0.62; // how far down the screen the pen has come by the time it reaches the list
 const HORIZON = [0.5926, 0.0118]; // in beach.jpg: height of the horizon at the left edge, and how far it drops by the right edge
 
 const q = <T extends Element>(s: string) => document.querySelector<T>(s);
 const ink = (path: SVGPathElement, total: number, drawn: number) => { path.style.strokeDasharray = `${Math.max(0, drawn).toFixed(1)} ${(total + 10).toFixed(1)}`; path.style.visibility = drawn > 0.5 ? 'visible' : 'hidden'; };
 const margin = (wrapLeft: number) => wrapLeft - Math.min(30, wrapLeft / 2);
 
-const about = q<HTMLElement>('.about'), work = q<HTMLElement>('.experience'), rail = q<HTMLElement>('.rail');
-const beach = q<HTMLImageElement>('.p-cognac img'), seam = q<HTMLElement>('.p-stone'), gold = q<SVGPathElement>('[data-handoff="rail"] path');
+const about = q<HTMLElement>('.about'), work = q<HTMLElement>('.experience'), rule = q<HTMLElement>('.rule');
+const beach = q<HTMLImageElement>('.p-beach img'), seam = q<HTMLElement>('.p-stone'), gold = q<SVGPathElement>('[data-handoff="rail"] path');
 const horizon = () => {
-  if (!about || !work || !rail || !beach || !seam || !gold) return;
-  const vh = window.innerHeight, top = work.getBoundingClientRect().top, r = rail.getBoundingClientRect();
+  if (!about || !work || !rule || !beach || !seam || !gold) return;
+  const vh = window.innerHeight, top = work.getBoundingClientRect().top, r = rule.getBoundingClientRect();
   if (!calm && (top > vh * 3 || r.top < -vh)) return; // nowhere near
-  const x = r.left + 0.5, end = r.top - top, lx = margin(r.left);
-  const jog = `L${lx} ${end - 70}C${lx} ${end - 30} ${x} ${end - 42} ${x} ${end + 1}`;
+  const end = r.top - top + 0.5, lx = margin(r.left), bend = Math.min(28, (r.left - lx) * 1.4);
+  const jog = `L${lx} ${end - bend}Q${lx} ${end} ${lx + bend} ${end}L${r.right} ${end}`;
   if (calm || !pinned.matches) { // phones and still pages: a plain line from the top of the section
     gold.setAttribute('d', `M${lx} -14${jog}`);
     const total = gold.getTotalLength();

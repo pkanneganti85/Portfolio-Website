@@ -21,7 +21,7 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
     <defs><linearGradient id="ink-to-gold" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#121212" /><stop offset="0.25" stop-color="#c9a94e" /><stop offset="0.5" stop-color="#c9a94e" /><stop offset="1" stop-color="#c9a94e" stop-opacity="0" /></linearGradient></defs>
     <path stroke="url(#ink-to-gold)" stroke-width="2.4" /><path stroke="#121212" stroke-width="1.5" /><path stroke="#121212" stroke-width="1.2" />
   </svg>
-  <p class="ghost" aria-hidden="true" data-word="Work" data-depth="0.9"></p>
+  <div class="ghost-box"><p class="ghost" aria-hidden="true" data-word="Work" data-depth="0.9"></p></div>
   <div class="wrap">
     <header class="p-head">
       <SectionLabel num="03" label="Projects" />
@@ -93,6 +93,7 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
   .edge-top { bottom: calc(100% - 1px); }
   .edge-bot { top: calc(100% - 1px); rotate: 180deg; }
   /* faint print on the paper; drawn from an attribute so it is not read or contrast-checked as text */
+  .ghost-box { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; } /* keeps the word off the section above */
   .ghost { position: absolute; right: var(--gutter); top: 0.12em; z-index: -1; font-family: var(--font-serif); font-size: clamp(9rem, 30vw, 27rem); line-height: 0.8; text-transform: uppercase; letter-spacing: -0.02em; color: rgba(18, 18, 18, 0.035); pointer-events: none; }
   .ghost::before { content: attr(data-word); }
 
