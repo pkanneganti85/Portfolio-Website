@@ -1,35 +1,26 @@
 ---
-// TEMPORARY: lets Prabhav try colours for 02 in the local preview. Only built when PUBLIC_BG_TRIAL is set
-// (PUBLIC_BG_TRIAL=1 npm run build), so it never reaches the live site. Delete it once the colours are picked.
+// TEMPORARY: lets Prabhav try the right panel of 01 in the local preview. Only built when PUBLIC_BG_TRIAL is set
+// (PUBLIC_BG_TRIAL=1 npm run build), so it never reaches the live site. Delete it once a colour is picked.
 ---
-<div class="trial" role="group" aria-label="Try colours for 02">
-  <span>02 colour</span>
-  <button type="button" data-tone="#e7b9ab">Peach</button>
-  <button type="button" data-tone="#e4bfa2">Apricot</button>
-  <span class="gap">Left panel in 01</span>
-  <button type="button" data-lead="match">Matches 02</button>
-  <button type="button" data-lead="cognac">Cognac</button>
+<div class="trial" role="group" aria-label="Try colours for the right panel of 01">
+  <span>Right panel in 01</span>
+  <button type="button" data-right="#f1e9dd">Ivory</button>
+  <button type="button" data-right="#d3a98a">Deeper apricot</button>
 </div>
 
 <style is:global>
-  .about.about.about[data-lead='cognac'] .p-beach { background: #693b21; color: #f3ecdc; }
   .trial { position: fixed; z-index: 95; left: 50%; bottom: 14px; translate: -50% 0; width: max-content; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; max-width: calc(100vw - 20px); padding: 8px 12px; border-radius: 16px; background: #fff; color: #111; font: 500 13px/1.2 var(--font-sans); box-shadow: 0 6px 30px rgba(0, 0, 0, 0.35); }
-  .trial .gap { margin-left: 12px; }
   .trial button { min-height: 34px; padding: 0 12px; border: 1px solid #ccc; border-radius: 99px; }
   .trial button[aria-pressed='true'] { border-color: #111; background: #111; color: #fff; }
 </style>
 
 <script>
   const about = document.querySelector<HTMLElement>('.about')!;
-  const all = [...document.querySelectorAll<HTMLButtonElement>('.trial button')];
+  const all = [...document.querySelectorAll<HTMLButtonElement>('[data-right]')];
   const press = (b: HTMLButtonElement) => {
-    const kind = b.dataset.tone ? 'tone' : 'lead';
-    if (b.dataset.tone) document.documentElement.style.setProperty('--peach', b.dataset.tone);
-    else about.dataset.lead = b.dataset.lead;
-    all.filter((o) => kind in o.dataset).forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    about.style.setProperty('--stone', b.dataset.right!);
+    all.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
   };
   all.forEach((b) => b.addEventListener('click', () => press(b)));
-  const q = new URLSearchParams(location.search);
-  press(all[q.get('bg') === 'apricot' ? 1 : 0]);
-  press(all[q.get('lead') === 'cognac' ? 3 : 2]);
+  press(all[new URLSearchParams(location.search).get('right') === 'deep' ? 1 : 0]);
 </script>
