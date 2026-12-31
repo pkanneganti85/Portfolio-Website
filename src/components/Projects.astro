@@ -38,14 +38,6 @@ const stroke = swash(47, 1000, 170);
         <li class="work card">
           {i > 0 && <svg class="divider" viewBox="0 0 120 12" aria-hidden="true"><path d={wobPath(60 + i * 7, [[3, 6], [60, 5], [117, 7]], 2, 6)} /></svg>}
           <article class="card-inner grid">
-            <div class="media">
-              {p.image === 'chart' ? <TierChart report={p.links[0].href} frame={framePath(80, 400, 250)} /> : (
-              <figure class={`cover cover-${p.image}`} data-reveal>
-                <Picture src={covers[p.image]} formats={['avif', 'webp']} widths={[480, 720, 960, 1200]} sizes="(max-width: 999px) 84vw, 700px" alt={p.imageAlt ?? ''} loading="lazy" decoding="async" />
-                <svg class="ink-frame" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"><path d={framePath(80 + i * 11, 400, 250)} /></svg>
-              </figure>
-              )}
-            </div>
             <div class="body" data-reveal>
               <span class="w-num" aria-hidden="true">0{i + 1}</span>
               <p class="meta label"><span>{p.context}</span><span>{p.date}</span></p>
@@ -67,6 +59,14 @@ const stroke = swash(47, 1000, 170);
                     </a>
                   ))}
                 </div>
+              )}
+            </div>
+            <div class="media">
+              {p.image === 'chart' ? <TierChart report={p.links[0].href} frame={framePath(80, 400, 250)} /> : (
+              <figure class={`cover cover-${p.image}`} data-reveal>
+                <Picture src={covers[p.image]} formats={['avif', 'webp']} widths={[480, 720, 960, 1200]} sizes="(max-width: 999px) 84vw, 700px" alt={p.imageAlt ?? ''} loading="lazy" decoding="async" />
+                <svg class="ink-frame" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"><path d={framePath(80 + i * 11, 400, 250)} /></svg>
+              </figure>
               )}
             </div>
           </article>
@@ -109,7 +109,7 @@ const stroke = swash(47, 1000, 170);
   .divider { width: 120px; height: 12px; margin: 6rem auto; overflow: visible; fill: none; stroke: var(--ink-c); stroke-width: 2.4; stroke-linecap: round; }
 
   /* text on column 1, picture from column 5, the same for all three */
-  .card-inner { position: relative; align-items: center; }
+  .card-inner { position: relative; align-items: start; }
   .body { grid-column: 1 / span 4; display: grid; gap: 1rem; }
   .media { grid-column: 5 / -1; }
   .w-num { font-family: var(--font-serif); font-size: var(--step-h2); line-height: 0.8; color: var(--pgold); }
@@ -124,9 +124,9 @@ const stroke = swash(47, 1000, 170);
 
   /* one mount for every picture: apricot, inked round the edge. Screenshots are printed on it in ink and show their own colours on hover. */
   .cover { position: relative; display: grid; place-items: center; margin: 0; aspect-ratio: 16 / 10; background: var(--apricot); }
-  .cover :global(picture) { position: relative; width: 84%; background: var(--ivory); overflow: hidden; }
-  .cover :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; filter: sepia(0.35) saturate(0.3) contrast(1.06); transition: filter 500ms var(--ease-out); }
-  .cover:hover :global(img) { filter: none; }
+  .cover :global(picture) { position: relative; width: 84%; background: var(--ivory); overflow: hidden; isolation: isolate; }
+  .cover :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; transition: filter 500ms var(--ease-out); }
+  .cover:hover :global(img) { filter: none; mix-blend-mode: normal; }
   .ink-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink-c); stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
   .ink-frame path { vector-effect: non-scaling-stroke; }
 

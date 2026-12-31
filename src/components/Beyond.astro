@@ -117,6 +117,10 @@ const strides = [[68, -12, -28, -52, -58, 30, 34, 118], [34, 10, -6, -88, -34, 5
     width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; align-items: center;
   }
   :global(.js) .sl:not(.is-on):not(.is-out) { opacity: 0; pointer-events: none; }
+  /* without scripting there is nothing to switch slides with, so all three are shown */
+  :global(html:not(.js)) .deck { gap: 4rem; }
+  :global(html:not(.js)) .sl { grid-area: auto; }
+  :global(html:not(.js)) .count { display: none; }
   /* the branch hangs over the photo but behind the words */
   .stats, .also, .big { position: relative; z-index: 4; }
   .is-on .pic { z-index: 2; }

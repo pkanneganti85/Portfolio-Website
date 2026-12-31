@@ -49,8 +49,9 @@ import { dryEdge } from '../lib/ink';
   .about h2, .about h3 { color: var(--ink); }
 
   .intro { padding-block: var(--section-pad) 4rem; }
-  .intro > * { grid-column: 1 / -1; }
-  .intro h2 { grid-column: 1 / span 10; margin-block: 1.5rem 2.5rem; }
+  .intro :global(.sec-label), .p1, .p2 { grid-column: 1 / -1; }
+  .p1 { margin-bottom: 1rem; }
+  .intro h2 { grid-column: 1 / -1; margin-block: 1.5rem 2.5rem; }
 
   .panels { display: grid; }
   .p-beach { background: var(--apricot); } /* no edge below it: it becomes the background of 02 */
@@ -66,14 +67,15 @@ import { dryEdge } from '../lib/ink';
     .p1 { grid-column: 1 / span 6; }
     .p2 { grid-column: 7 / span 6; }
     .panels { grid-template-columns: 1fr 1fr; }
-    .p-cap { padding-bottom: 6rem; }
+    .p-cap { padding-bottom: 5rem; }
   }
   @media (min-width: 1000px) {
+    .intro h2 { grid-column: 1 / span 10; }
     .p1 { grid-column: 5 / span 4; }
     .p2 { grid-column: 9 / span 4; }
     /* the seam sits half a gap before column 5, so both captions start on the page grid */
     .panels { --edge: max(var(--gutter), (100vw - var(--wrap)) / 2); --col: calc((min(100vw - 2 * var(--gutter), var(--wrap)) + 24px) / 12); grid-template-columns: calc(var(--edge) + 4 * var(--col) - 24px) minmax(0, 1fr); }
-    .p-pic { height: clamp(22rem, 56svh, 34rem); }
+    .p-pic { height: clamp(20rem, 48svh, 32rem); }
     .p-beach .p-cap { padding-inline: var(--edge) 0; }
     .p-stone .p-cap { padding-inline: 24px var(--edge); }
   }

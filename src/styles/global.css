@@ -5,15 +5,12 @@
 /* ---------- Tokens ---------- */
 :root {
   --bg: #000000;
-  --bg-2: #0b0b0b;
   --surface: #121212;
-  --surface-2: #1a1a1a;
   --line: rgba(237, 234, 228, 0.12);
   --line-strong: rgba(237, 234, 228, 0.24);
   --text: #edeae4;      /* headings */
   --body: #cfcac0;      /* paragraphs and bullets */
   --muted: #aaa59c;      /* 8.4:1 on black */
-  --dim: #87827a;        /* 5.3:1 on black, labels only */
   --gold: #c6a15b;       /* the one gold on dark, never as a gradient */
   --gold-ink: #6b4a16;   /* the same gold, dark enough to read on ivory and apricot */
   --ivory: #f1e9dd;      /* every light section: 01, 03, 05 */
@@ -123,8 +120,6 @@ p { text-wrap: pretty; }
 .tag .num { color: var(--gold); }
 
 main { overflow-x: clip; }
-
-.serif { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
 
 /* ---------- Buttons ---------- */
 .btn {

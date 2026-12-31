@@ -75,7 +75,7 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
   .runner { fill: var(--gold); stroke: #000; stroke-width: 0.9; }
   .nav-links ul { display: flex; gap: 0.25rem; }
   .nav-links a, .pill {
-    font-family: var(--font-serif); font-size: 1.02rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+    font-family: var(--font-serif); font-size: var(--step-0); letter-spacing: var(--track); text-transform: uppercase; font-weight: 500;
   }
   .nav-links a {
     display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem; color: var(--muted);
@@ -105,11 +105,11 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
   .mobile-menu ul { display: grid; gap: 0.25rem; }
   .mobile-menu li a {
     display: flex; align-items: baseline; gap: 1rem; padding: 0.3rem 0;
-    font-family: var(--font-serif); font-size: clamp(2.8rem, 13vw, 4rem); font-weight: 400; letter-spacing: -0.01em;
+    font-family: var(--font-serif); font-size: var(--step-h2); font-weight: 400; letter-spacing: -0.01em;
     animation: mm-in 500ms var(--ease-out) both; animation-delay: calc(var(--i) * 60ms);
   }
   @keyframes mm-in { from { opacity: 0; transform: translateY(24px); } }
-  .mm-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); font-size: 0.95rem; }
+  .mm-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); }
   .mm-foot > a { min-height: 44px; display: inline-flex; align-items: center; }
   .mm-social { display: flex; gap: 0.5rem; }
   .mm-social a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); }
