@@ -35,10 +35,10 @@ const first = years[0], last = years[years.length - 1];
                 <ul class="dash">
                   {job.bullets.map((b) => <li>{b}</li>)}
                 </ul>
-                {job.link && (
-                  <a class="lk" href={job.link.href} target="_blank" rel="noopener">
-                    {job.link.label} on GitHub <Icon name="arrow" />
-                  </a>
+                {job.links && (
+                  <p class="lks">
+                    {job.links.map((l) => <a class="lk" href={l.href} target="_blank" rel="noopener">{l.label}<span class="sr-only">, {job.org} (opens in a new tab)</span> <Icon name="arrow" /></a>)}
+                  </p>
                 )}
               </div></div></div>
             </li>

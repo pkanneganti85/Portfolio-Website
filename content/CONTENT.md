@@ -26,6 +26,7 @@ Dec 2026 – Present · West Lafayette, IN (Remote)
 Sep 2026 – Present · West Lafayette, IN
 - Building a bug-report feature for BoilerCrib, a Purdue housing platform with pricing, maps, and student reviews.
 - Built the backend endpoint (20-case test script) and JavaScript form; fixed shared login and API auth handling.
+- Links (Prabhav said ACM SIGAPP is fine with it, Dec 31 2026; Prabhav's own pull requests, open at that date): https://github.com/Purdue-ACM-SIGAPP/boilercrib-backend/pull/102 and https://github.com/Purdue-ACM-SIGAPP/boilercrib-frontend/pull/99
 
 ### FinTech Intern, Breakthrough Life Sciences
 Jul 2025 – Sep 2026 · Princeton, NJ (Remote)

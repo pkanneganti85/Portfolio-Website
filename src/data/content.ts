@@ -25,7 +25,7 @@ export type Job = {
   current?: boolean;
   location: string;
   bullets: string[];
-  link?: { label: string; href: string };
+  links?: { label: string; href: string }[];
 };
 
 export const experience: Job[] = [
@@ -54,6 +54,11 @@ export const experience: Job[] = [
       'Built the backend endpoint (20-case test script) and JavaScript form for a new bug-report feature; fixed shared login and API auth handling.',
       'The feature is for BoilerCrib, a Purdue housing platform with pricing, maps, and student reviews.',
     ],
+    // Prabhav's own pull requests, both open when linked (Dec 31 2026)
+    links: [
+      { label: 'Backend PR', href: 'https://github.com/Purdue-ACM-SIGAPP/boilercrib-backend/pull/102' },
+      { label: 'Frontend PR', href: 'https://github.com/Purdue-ACM-SIGAPP/boilercrib-frontend/pull/99' },
+    ],
   },
   {
     role: 'FinTech Intern',
@@ -77,10 +82,7 @@ export const experience: Job[] = [
       'Built a React + Firebase ticketing component with ticket creation, editing, search, pagination, and filtering.',
       'Implemented three-level role-based access and Discord OAuth; shipped code via GitHub pull requests.',
     ],
-    link: {
-      label: 'Repo',
-      href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app',
-    },
+    links: [{ label: 'Repo on GitHub', href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app' }],
   },
 ];
 
