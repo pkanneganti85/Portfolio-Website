@@ -16,10 +16,10 @@ const year = new Date().getFullYear();
   <div class="wrap f-row">
     <p class="f-name">Prabhav Kanneganti <span>© {year}</span></p>
     <ul role="list" class="f-links">
-      <li><a class="link-u" href={`mailto:${links.email}`}>Email</a></li>
-      <li><a class="link-u" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a class="link-u" href={links.github} target="_blank" rel="noopener">GitHub</a></li>
-      <li><a class="link-u" href={links.kaggle} target="_blank" rel="noopener">Kaggle</a></li>
+      <li><a class="lk" href={`mailto:${links.email}`}>Email</a></li>
+      <li><a class="lk" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a class="lk" href={links.github} target="_blank" rel="noopener">GitHub</a></li>
+      <li><a class="lk" href={links.kaggle} target="_blank" rel="noopener">Kaggle</a></li>
       <li><a href="#top" class="f-top" aria-label="Back to top"><Icon name="arrow-up" /></a></li>
     </ul>
   </div>
@@ -46,7 +46,7 @@ const year = new Date().getFullYear();
   }
   .f-quote p {
     font-family: var(--font-display); font-weight: 400; font-optical-sizing: auto;
-    font-size: clamp(1.75rem, 1rem + 3.4vw, 4.2rem); line-height: 1.12; letter-spacing: -0.015em;
+    font-size: var(--step-h2); line-height: 1.1; letter-spacing: -0.015em;
     color: #f7f4ee; text-wrap: balance;
     text-shadow: 0 0 40px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.6);
   }
@@ -56,17 +56,17 @@ const year = new Date().getFullYear();
   }
   .q-mark { color: var(--gold); }
   .f-quote figcaption {
-    margin-top: 1.4rem; font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--champagne);
+    margin-top: 1.4rem; font-size: var(--step-label); font-weight: 500; letter-spacing: var(--track); text-transform: uppercase;
+    color: var(--text);
   }
   .f-quote figcaption::before { content: ''; display: inline-block; width: 2.2rem; height: 1px; margin-right: 0.9rem; vertical-align: middle; background: var(--gold); }
 
   .f-row {
     position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 0.5rem 1rem; padding: 1.2rem 0 1.6rem; color: var(--muted); font-size: 0.88rem;
+    gap: 0.5rem 1rem; padding: 1.2rem 0 1.6rem; color: var(--muted);
   }
-  .f-name { font-size: 0.95rem; color: var(--text); letter-spacing: 0.01em; }
-  .f-name span { margin-left: 0.6rem; font-family: var(--font-sans); font-size: 0.78rem; color: var(--dim); letter-spacing: 0.06em; }
+  .f-name { color: var(--text); }
+  .f-name span { margin-left: 0.6rem; font-family: var(--font-sans); font-size: var(--step-label); color: var(--muted); }
   .f-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.2rem; }
   .f-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
   .f-top { width: 44px; justify-content: center; border-radius: 50%; border: 1px solid var(--line-strong); }

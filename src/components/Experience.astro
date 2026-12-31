@@ -10,11 +10,11 @@ const first = years[0], last = years[years.length - 1];
 ---
 <section class="section experience" id="experience" aria-labelledby="exp-title">
   <svg class="edge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d={dryEdge(77)} /></svg>
-  <svg class="handoff" data-handoff="rail" aria-hidden="true"><path stroke="#8f5a24" stroke-width="1.75" /></svg>
+  <svg class="handoff" data-handoff="rail" aria-hidden="true"><path stroke="#6b4a16" stroke-width="1.75" /></svg>
   <div class="stage">
     <header class="wrap exp-head">
       <SectionLabel num="02" label="Experience" />
-      <h2 id="exp-title">Where I've worked</h2>
+      <h2 class="h2" id="exp-title">Where I've worked</h2>
     </header>
 
     {/* one bar steps down the list; the role inside it opens and the big dates ride along (scripts/roles.ts) */}
@@ -25,22 +25,22 @@ const first = years[0], last = years[years.length - 1];
         <ol class="jobs" role="list">
           {experience.map((job) => (
             <li class="job" data-from={split(job.start).join(' ')} data-to={split(job.end).join(' ')}>
-              <div class="row">
+              <div class="row grid">
                 <p class="org">{job.org}{job.orgNote && <span class="org-note">, {job.orgNote}</span>}</p>
-                <h3 class="role">{job.role}</h3>
-                <p class="dates">{job.start} – {job.end}</p>
+                <h3 class="role title">{job.role}</h3>
+                <p class="dates label">{job.start} – {job.end}</p>
               </div>
-              <div class="more"><div class="more-in">
+              <div class="more"><div class="more-in grid"><div class="det">
                 <p class="where"><Icon name="pin" />{job.location}{job.current && <span class="now">Current</span>}</p>
-                <ul class="bullets">
+                <ul class="dash">
                   {job.bullets.map((b) => <li>{b}</li>)}
                 </ul>
                 {job.link && (
-                  <a class="job-link link-u" href={job.link.href} target="_blank" rel="noopener">
+                  <a class="lk" href={job.link.href} target="_blank" rel="noopener">
                     {job.link.label} on GitHub <Icon name="arrow" />
                   </a>
                 )}
-              </div></div>
+              </div></div></div>
             </li>
           ))}
         </ol>
@@ -57,56 +57,54 @@ const first = years[0], last = years[years.length - 1];
 
 <style>
   .experience {
-    --bg: var(--apricot); --text: #241a16; --body: #3a2720; --muted: #55382e; --gold: #7a3a20; --line: rgba(36, 26, 22, 0.24);
-    --bar: #241a16; --bar-text: #f7ebe2; --bar-body: #e6d3c8; --bar-muted: #c9ab9d; --bar-gold: #e7a37f;
+    --bg: var(--apricot); --text: var(--ink); --body: var(--ink-body); --muted: #523f34; --accent: var(--gold-ink); --label: var(--muted); --label-num: var(--gold-ink); --line: rgba(36, 26, 22, 0.24);
+    --bar: var(--ink); --bar-text: var(--ivory); --bar-body: #cfcac0; --bar-muted: #aaa59c; --bar-gold: #c6a15b;
     --row: 4.75rem; /* the bar snaps from role to role, as in Prabhav's video; the text and dates settle just after */
     background: var(--bg); color: var(--body);
   }
   .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: max(100%, 1000px); max-width: none; height: 56px; fill: var(--bg); pointer-events: none; }
   .exp-head { display: grid; gap: 1.5rem; }
-  .exp-head h2 { font-size: var(--step-h2); line-height: 1; }
   .list { position: relative; margin-top: 2.5rem; }
   .list-in { position: relative; }
   .rule { position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--line); }
   .bar { position: absolute; left: 0; right: 0; top: 0; height: var(--bar-h, 0px); translate: 0 var(--bar-y, 0px); background: var(--bar); opacity: 0; }
   .jobs { position: relative; }
   .job { position: relative; }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36rem) minmax(0, 1fr); gap: 1.5rem; align-items: center; min-height: var(--row); }
-  .role { font-size: var(--step-title); font-weight: 500; letter-spacing: 0; line-height: 1.1; text-align: center; color: var(--text); }
-  .org { font-size: 0.9375rem; font-weight: 500; line-height: 1.35; color: var(--text); }
+  .row { align-items: center; min-height: var(--row); }
+  .org { grid-column: 1 / span 4; } .role { grid-column: 5 / span 6; } .dates { grid-column: 11 / -1; } .det { grid-column: 5 / span 6; }
+  .role { color: var(--text); }
+  .org { font-weight: 500; line-height: 1.35; color: var(--text); }
   .org-note { color: var(--muted); font-weight: 400; }
-  .dates { font-family: var(--font-label); font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-align: right; color: var(--muted); }
-  .more-in { max-width: 36rem; margin-inline: auto; padding-bottom: 2rem; }
-  .where { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; align-items: center; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+  .dates { text-align: right; white-space: nowrap; justify-self: end; color: var(--muted); }
+  .more-in { padding-bottom: 2rem; }
+  .where { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; color: var(--muted); line-height: 1.4; }
   .where :global(svg) { width: 1rem; height: 1rem; flex: none; }
-  .now { display: inline-flex; align-items: center; gap: 0.5rem; margin-left: 0.75rem; font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+  .now { display: inline-flex; align-items: center; gap: 0.5rem; margin-left: 0.75rem; font-size: var(--step-label); font-weight: 500; letter-spacing: var(--track); text-transform: uppercase; color: var(--accent); }
   .now::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  .bullets { margin-top: 1rem; padding-left: 1rem; display: grid; gap: 0.5rem; line-height: 1.5; }
-  .bullets li::marker { color: var(--gold); }
-  .job-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; min-height: 32px; font-size: 0.9375rem; color: var(--text); }
-  .job-link :global(svg) { width: 1rem; height: 1rem; }
+  .det .dash { margin-top: 0.75rem; }
+  .det .lk { margin-top: 0.25rem; color: var(--text); }
   .years { display: none; }
 
   /* everything below needs scripting and motion; without them every role is simply open, one under the other */
   :global(.js-motion) .bar { opacity: 1; }
-  :global(.js-motion) :is(.role, .org, .org-note, .where, .now, .bullets, .job-link) { transition: color 90ms linear; }
-  .job.is-now { --text: var(--bar-text); --muted: var(--bar-muted); --gold: var(--bar-gold); color: var(--bar-body); }
+  :global(.js-motion) :is(.role, .org, .org-note, .where, .now, .dash, .lk) { transition: color 90ms linear; }
+  .job.is-now { --text: var(--bar-text); --muted: var(--bar-muted); --accent: var(--bar-gold); color: var(--bar-body); }
   :global(.js-motion) .job.is-now .dates { opacity: 0; }
   :global(.js-motion) .years {
-    position: absolute; right: 0; top: 0; padding-top: 0.8rem; display: flex; gap: 0.18em; translate: 0 var(--years-y, 0px);
-    font-family: var(--font-serif); font-size: 3.25rem; line-height: 0.9; letter-spacing: -0.02em; color: var(--bar-text); font-variant-numeric: lining-nums tabular-nums; pointer-events: none;
+    position: absolute; right: 0; top: 0; padding-top: 0.7rem; display: flex; gap: 0.18em; translate: 0 var(--years-y, 0px);
+    font-family: var(--font-serif); font-size: var(--step-title); line-height: 1; letter-spacing: -0.01em; color: var(--bar-text); font-variant-numeric: lining-nums tabular-nums; pointer-events: none;
   }
   .years i { font-style: normal; font-size: 0.6em; align-self: flex-end; line-height: 1.3; }
   .yr { display: grid; }
   .yr b { font-weight: 400; display: flex; min-width: 1.86em; overflow: hidden; }
-  .yr small { font-family: var(--font-label); font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; min-height: 1.4em; color: var(--bar-muted); }
+  .yr small { font-family: var(--font-label); font-size: var(--step-label); font-weight: 500; letter-spacing: var(--track); line-height: 1.4; text-transform: uppercase; min-height: 1.4em; color: var(--bar-muted); }
   .yr b :global(.dg) { display: inline-block; }
   .yr b :global(.dg.tick) { animation: tick 420ms var(--ease-out) both; animation-delay: calc(var(--n) * 40ms); }
   @keyframes tick { from { translate: 0 90%; opacity: 0; } }
 
   /* wide screens: the list holds still and scrolling moves the bar */
   @media (min-width: 1000px) and (min-height: 660px) {
-    :global(.js-motion) .experience { padding-block: 0; height: calc(100svh + var(--steps, 4) * 40svh); }
+    :global(.js-motion) .experience { padding-block: 0; height: calc(100svh + var(--steps, 4) * 28svh); }
     :global(.js-motion) .stage { position: sticky; top: 0; height: 100svh; padding-top: clamp(5rem, 11svh, 7.5rem); }
     :global(.js-motion) .list { margin-top: clamp(1.25rem, 4svh, 2.5rem); }
     :global(.js-motion) .job { cursor: pointer; }
@@ -115,20 +113,19 @@ const first = years[0], last = years[years.length - 1];
     :global(.js-motion) .more { overflow: hidden; }
     :global(.js-motion) .more-in { min-height: 0; padding-bottom: 0; }
     :global(.js-motion) .is-now .more { height: var(--open); opacity: 1; transition: opacity 260ms linear; }
-    @media (max-height: 800px) { .experience { --row: 4rem; } .exp-head { gap: 0.75rem; } .exp-head h2 { font-size: clamp(2.6rem, 7svh, 3.5rem); } }
+    @media (max-height: 800px) { .experience { --row: 3.5rem; } .exp-head { gap: 0.5rem; } :global(.js-motion) .stage { padding-top: 4rem; } :global(.js-motion) .list { margin-top: 1rem; } }
   }
   /* phones and tablets: roles stay open and the bar follows the one being read */
   @media (max-width: 999px) {
     .job { padding-top: 1.75rem; }
     .row { grid-template-columns: 1fr; gap: 0.5rem; min-height: 0; padding: 0; }
-    .role { text-align: left; }
-    .dates { text-align: left; }
-    :global(.js-motion) .dates { min-height: 5rem; display: flex; align-items: center; }
+    .org, .role, .dates, .det { grid-column: 1; }
+    .dates { justify-self: start; }
+    :global(.js-motion) .dates { min-height: 3.75rem; display: flex; align-items: center; }
     .role { order: -2; }
     .dates { order: -1; }
-    .org { font-size: 1rem; }
-    .where { justify-content: flex-start; margin-top: 0.35rem; }
-    .more-in { max-width: 60ch; margin: 0; }
-    :global(.js-motion) .years { right: auto; left: 0; padding-top: 0.6rem; font-size: 3rem; }
+    .where { margin-top: 0.35rem; }
+    .more-in { display: block; max-width: 60ch; }
+    :global(.js-motion) .years { right: auto; left: 0; padding-top: 0.25rem; }
   }
 </style>

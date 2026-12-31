@@ -1,32 +1,32 @@
 # Portfolio redesign: instructions for Claude
 
 This repo is Prabhav Kanneganti's portfolio, live at https://prabhavkanneganti.com via GitHub Pages from `main`.
-We are building a new, visually ambitious version on the `redesign` branch.
+The redesign is live; changes go to a branch and reach `main` through a pull request.
 
 ## Hard rules
-- Work only on the `redesign` branch. Never commit to or push `main`; merging is Prabhav's call.
+- Never commit to or push `main`; merging is Prabhav's call. Current work branch: `polish`.
 - Content comes only from `content/CONTENT.md`. Never invent facts, metrics, testimonials or projects. If something is missing, ask.
 - Ignore the current design (`index.html`, `styles.css`). It is a placeholder and only its content matters.
 - Keep the `CNAME` file (contains `prabhavkanneganti.com`) at the root of whatever gets deployed, or the domain breaks.
 - Never publish the phone number.
 
 ## Design direction
-- Dropped directions: storm / Greek, ember / particle orb, and (Dec 29 2026) the repeated ghost word + "white + GOLD CAPS" heading in every section, and Cormorant for body text.
-- Current direction (round 3, Dec 30 2026): a black site whose sections are separate colour worlds. Hero and 06 stay black with off-white #EDEAE4 and solid antique gold #C6A15B (never a gradient). 01 is warm ivory #F1E9DD with an apricot "AI at Purdue" panel; its right panel is ivory too (picked by Prabhav, Dec 30 2026). 02 is apricot (`--apricot` #E4BFA2, liked by Prabhav) with near-black #241A16 text and bar; the left panel of 01 shares it so it runs straight down into 02, which Prabhav loves. Rejected: khaki sand in 01 ("tanned") and a deeper apricot right panel; navy, charcoal, cognac in 02. 03 is paper and ink. 04 is bottle green #13241B with cream #EFE8DA and ginkgo gold #C9A94E. 05 is light linen #E8D8C3 with dark brown #241A16 and rust #7A3A20 (picked by Prabhav, Dec 30 2026, over the old graphite; 04 stays green so it is the one dark section between the light ones): an index where picking a tool shows where it was used (`usedIn` in `src/data/content.ts`, only uses recorded in CONTENT.md; the rest are plain text). Rejected by Prabhav: olive, espresso brown and oxblood in 01, the orange track clay and the Three.js ribbon in 04, the ash smoke video in 05. No pink section colours; no blue (navy was tried in 02 and rejected). No site-wide cursor effects, no marquee.
-- What ties the worlds together: the "01 · About" label (`SectionLabel.astro`), two typefaces, one spacing scale, the ink-brush edge between sections (`dryEdge` in `src/lib/ink.ts`), the track motif (nav logo, 04 badge, the bend under 04), and three handoffs approved by Prabhav: the name from the hero into 01, the beach horizon into the gold rule on top of the 02 list, and the last ink stroke of 03, which turns gold as it enters 04 and fades out by the badge (`src/scripts/handoffs.ts`). No more gold lines. The other joins stay clean cuts.
-- Hero: professional headshot (`me.jpg`), who he is, "Open to Summer 2027 internships" and a résumé button, on phones too. Projects order: video game sales, Unbiased LLMs, Planet Protector; each card has a "My part" line. The link preview `public/og.png` is a screenshot of `scripts/og.html`. On wide screens the name flies from the hero and lands as the About wordmark (`src/scripts/parallax.ts`: two copies on one path, so it changes colour at the seam).
-- 02 is an index of roles modelled on Prabhav's `02inspo` video: one full-width bar snaps (no glide) from role to role as you scroll (or point, click, tab), the role inside opens and the big dates ride along on the right (`src/scripts/roles.ts`). Pinned from 1000x660 up; on phones every role stays open and the bar follows the one being read. No background animation here: Prabhav asked for the window light to go and rejected navy.
-- 01: pinned; scroll slides and widens two photo panels (`panels.ts`). 04: pinned three-slide deck driven by scroll, plus arrows and swipe (`deck.ts`), with a ginkgo branch in the upper-right corner (`ginkgo.ts`, 2D canvas; leaves rendered by `scripts/ginkgo-leaves.py`) and a badge runner who laps in step with the turning text. All three photos share one frame size. Phones and reduced motion get unpinned versions.
-- Parallax is GSAP ScrollTrigger everywhere: `data-layer` in the hero, `data-depth` on blocks, `data-depth-img` on photos inside a figure. It moves the CSS `translate` property only.
-- The nav logo's runner laps with scroll and closes the loop as the footer comes into view. The footer itself stays as it is.
-- All photos are in full colour (no greyscale treatment).
-- 03 colours: paper #EFEBE0, ink #121212, muted #5C574E, body #3A362F, gold #8A6D2F (large type and graphics only: it is 4.1:1 on paper, too low for small text).
-- Type: Cormorant Garamond for 28px and up plus the nav; Instrument Sans (`public/fonts/`) for body, dates, tags and labels. Body #CFCAC0 on black.
-- Section headings in 02, 03 and 05 share `--step-h2` and have no gold words. Labels are 13px (`--step-label`). The menu follows page order: About, Experience, Projects.
-- Spacing: section padding `--section-pad`; gaps from 8/16/24/40/64/96px.
-- The critic-score chart is drawn from `src/data/critic-tiers.json` (`scripts/critic-tiers.py`) and must keep matching Fig. 2 of the report.
-- See `references/NOTES.md` and the tokens in `src/styles/global.css`.
-- Avoid generic AI-site defaults: purple gradients, Inter-on-white hero + three feature cards, emoji icons, buzzword slogans.
+- Clean-up, Dec 31 2026 (branch `polish`): same site and section identities, one system underneath. Prabhav asked for it because Projects sat too far down and "the sections don't fully feel like one site". The "one line" prototype (branch `one-line`) felt "like a gimmick" to him and is on hold; a second, more minimal version comes after this one is final.
+- **Six sizes only** (tokens in `src/styles/global.css`): label 13px, body `--step-0`, item title `--step-title`, heading `--step-h2`, and two fitted display sizes (hero name / email, and 04's slide titles). Capital labels all use `--track`.
+- **One grid**: `.grid`, 12 columns; things start on column 1, 5 or 9 in every section (dates in 02 hang on the right margin). Section padding is `--section-pad`.
+- **One of each**: link `.lk`, bullet `.dash`, item title `.title`, label `.label`.
+- **Colours**: black, `--ivory` (01, 03, 05), `--apricot` (02, the left panel of 01, the picture mounts in 03), `--green` (04). `--gold` on dark, `--gold-ink` on light, `--ink` / `--ink-body` / `--ink-muted` for text on light. Do not add more. Sections 06 and the footer stay black and gold.
+- Rejected by Prabhav: storm / Greek, ember orb, khaki sand ("tanned"), deeper apricot, navy, charcoal, cognac, graphite, olive, espresso, oxblood, orange clay, pink, blue, a ribbon in 04, smoke in 05, marquee, site-wide cursor effects.
+- The name flies from the hero and shrinks to a small line above the 01 heading (Prabhav's pick, Dec 31 2026; `parallax.ts`, two copies on one path so it changes colour at the seam). Reduced motion shows the small name in place; phones leave it out.
+- Only 02 pins. 01 is a statement plus two photo panels; the left one is apricot so it runs straight into 02, which Prabhav loves. 04 is a three-slide deck picked by name, arrows or swipe (`deck.ts`), with the ginkgo branch (`ginkgo.ts`) and the badge runner.
+- 02 is an index of roles modelled on Prabhav's `02inspo` video: one dark bar snaps (no glide) from role to role as you scroll, point, click or tab (`roles.ts`). On phones every role stays open and the bar follows the one being read.
+- 03: text on column 1, picture from column 5, for every project. Chart and screenshots share one apricot mount with an inked edge; screenshots are toned to ink and show their own colours on hover. Photos stay in full colour. The chart is drawn from `src/data/critic-tiers.json` (`scripts/critic-tiers.py`) and must keep matching Fig. 2 of the report.
+- 05: picking a tool shows where it was used (`usedIn` in `src/data/content.ts`, only uses recorded in CONTENT.md).
+- Joins: the "01 · About" label (`SectionLabel.astro`), the ink-brush edge (`dryEdge` in `src/lib/ink.ts`), and one drawn line (`handoffs.ts`): the beach horizon into the rule on top of 02. The ink stroke from 03 into 04 was removed (Dec 31 2026) because it crowded that join. No more gold lines.
+- Hero: headshot (`me.jpg`), who he is, "Open to Summer 2027 internships" and a résumé button, on phones too. Projects order: video game sales, Unbiased LLMs, Planet Protector; each has a "My part" line. The link preview `public/og.png` is a screenshot of `scripts/og.html`.
+- Parallax is GSAP ScrollTrigger (`parallax.ts`): `data-layer` in the hero, `data-depth` on blocks, `data-depth-img` on photos inside a figure. It moves the CSS `translate` property only.
+- Type: Cormorant Garamond for titles, headings and the nav; Instrument Sans for everything read at text size.
+- See `references/NOTES.md`. Avoid generic AI-site defaults: purple gradients, Inter-on-white hero + three feature cards, emoji icons, buzzword slogans.
 
 ## Non-negotiables for a recruiter-facing site
 - Within ~10 seconds, a visitor knows who he is (AI @ Purdue, ML data/eval/backend), what he's done, and how to contact him.

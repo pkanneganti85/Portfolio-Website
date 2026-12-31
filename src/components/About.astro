@@ -1,118 +1,88 @@
 ---
-// 01: a wordmark on sand, with colour panels on the right that slide and widen as you scroll.
-// Wide screens pin the section (the maths is in scripts/panels.ts); phones and reduced motion get a plain stack.
+// 01: what I do, in one sentence, over two photo panels. The apricot panel runs straight down into 02.
 import SectionLabel from './SectionLabel.astro';
-import Letters from './Letters.astro';
 import { Picture } from 'astro:assets';
 import beach from '../assets/img/beach.jpg';
 import jetski from '../assets/img/jetski.jpg';
 import { education } from '../data/content';
 import { dryEdge } from '../lib/ink';
 ---
-<section class="about" id="about" aria-labelledby="about-title" data-panels>
+<section class="about" id="about" aria-labelledby="about-title">
   <svg class="edge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d={dryEdge(63)} /></svg>
-  <div class="a-stage" data-stage>
-    <div class="a-intro" data-intro>
-      <div class="a-in">
-        <SectionLabel num="01" label="About" />
-        <h2 class="mark" id="about-title"><span class="sr-only">About </span><span class="m1">Prabhav</span> <span class="m2">Kanneganti</span></h2>
-        <p class="opener">I work on the data and backend side of machine learning.</p>
-        <div class="prose">
-          <p>
-            I'm from Clinton, New Jersey, and I'm working toward a B.S. in Artificial Intelligence at Purdue.
-            The work I gravitate to is the data side of machine learning: the datasets, the evaluation, and the
-            backend that ties it together.
-          </p>
-          <p>
-            Right now that means testing a healthcare chatbot's long-term memory for accuracy and building a
-            tested backend endpoint for a Purdue housing platform. Before that I used process mining to help
-            find duplicate invoices and shipped a React + Firebase ticketing tool for a nonprofit.
-          </p>
-        </div>
-      </div>
-    </div>
+  <div class="wrap grid intro">
+    <SectionLabel num="01" label="About" />
+    {/* the name lands here, small, after its flight from the hero (scripts/parallax.ts); with reduced motion it is simply there */}
+    <p class="mark" aria-hidden="true"><span class="m1">Prabhav</span><span class="m2">Kanneganti</span></p>
+    <h2 class="h2" id="about-title">I work on the data and backend side of machine learning.</h2>
+    <p class="p1" data-reveal>
+      I'm from Clinton, New Jersey, and I'm working toward a B.S. in Artificial Intelligence at Purdue.
+      The work I gravitate to is the data side of machine learning: the datasets, the evaluation, and the
+      backend that ties it together.
+    </p>
+    <p class="p2" data-reveal style="--d:1">
+      Right now that means testing a healthcare chatbot's long-term memory for accuracy and building a
+      tested backend endpoint for a Purdue housing platform. Before that I used process mining to help
+      find duplicate invoices and shipped a React + Firebase ticketing tool for a nonprofit.
+    </p>
+  </div>
 
-    <article class="panel p-beach" data-panel>
-      <figure class="p-pic"><Picture src={beach} formats={['avif', 'webp']} widths={[640, 960, 1440, 2000]} sizes="(max-width: 999px) 100vw, 64vw" alt="Prabhav standing on a beach, looking out over the water, with waves and a wide blue sky behind him" loading="lazy" decoding="async" data-focal="0.3" data-depth-img /></figure>
+  <div class="panels">
+    <article class="panel p-beach">
+      <figure class="p-pic"><Picture src={beach} formats={['avif', 'webp']} widths={[640, 960, 1440, 2000]} sizes="(max-width: 699px) 100vw, 60vw" alt="Prabhav standing on a beach, looking out over the water, with waves and a wide blue sky behind him" loading="lazy" decoding="async" data-depth-img /></figure>
       <div class="p-cap">
-        <h3><Letters text="AI at Purdue" /></h3>
-        <p><span>{education.degree}</span><span>{education.when}</span></p>
-        <p class="p-more">Coursework: {education.coursework.join(', ')}</p>
+        <h3 class="title">AI at Purdue</h3>
+        <p>{education.degree}, {education.when.toLowerCase().replace('may', 'May')}. Coursework: {education.coursework.join(', ')}.</p>
       </div>
     </article>
-
-    <article class="panel p-stone" data-panel>
-      <figure class="p-pic"><Picture src={jetski} formats={['avif', 'webp']} widths={[640, 960, 1440, 2000]} sizes="(max-width: 999px) 100vw, 64vw" alt="Prabhav riding a jet ski on bright blue water" loading="lazy" decoding="async" data-focal="0.36" data-depth-img /></figure>
-      <div class="p-cap">
-        <h3><Letters text="Outside of class" /></h3>
-        <p><span>I run, lift, play soccer and basketball.</span></p>
-      </div>
+    <article class="panel p-stone">
+      <figure class="p-pic"><Picture src={jetski} formats={['avif', 'webp']} widths={[640, 960, 1440, 2000]} sizes="(max-width: 699px) 100vw, 64vw" alt="Prabhav riding a jet ski on bright blue water" loading="lazy" decoding="async" data-depth-img /></figure>
+      <div class="p-cap"><h3 class="title">I run, lift, play soccer and basketball.</h3></div>
     </article>
   </div>
 </section>
 
 <style>
   .about {
-    --sand: #f1e9dd; --ink-a: #241a16;
-    --label: #4d4738; --label-num: var(--ink-a);
-    position: relative; z-index: 1; background: var(--sand); color: #2f2c22;
+    --label: var(--ink-muted); --label-num: var(--gold-ink);
+    position: relative; z-index: 1; background: var(--ivory); color: var(--ink-body);
   }
-  .about :global(:focus-visible) { outline-color: var(--ink-a); }
-  .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: max(100%, 1000px); max-width: none; height: 56px; fill: var(--sand); pointer-events: none; }
+  .about :global(:focus-visible) { outline-color: var(--ink); }
+  .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: max(100%, 1000px); max-width: none; height: 56px; fill: var(--ivory); pointer-events: none; }
+  .about h2, .about h3 { color: var(--ink); }
 
-  .a-intro { padding: 6rem var(--gutter) 4rem; }
-  .a-in { container-type: inline-size; max-width: 640px; margin-inline: auto; }
-  /* both names are set to the same width, so they read as one block */
-  .mark { margin-top: 1.5rem; color: var(--ink-a); font-weight: 400; text-transform: uppercase; line-height: 0.8; letter-spacing: -0.012em; white-space: nowrap; }
-  .mark .m1, .mark .m2 { display: block; width: fit-content; }
-  .m1 { font-size: 21.9cqi; }
-  .m2 { font-size: 15.4cqi; margin-top: 0.1em; }
-  .opener { margin-top: 1.75rem; font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.75rem, 2.3vw, 2.2rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--ink-a); }
-  .prose { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+  .intro { padding-block: var(--section-pad) 4rem; clip-path: inset(-22px -50vw 0); } /* the dark copy of the name shows from where the brush edge turns solid (22px up), never on the hero */
+  .intro :global(.sec-label), .p1, .p2 { grid-column: 1 / -1; }
+  .p1 { margin-bottom: 1rem; }
+  .mark { display: none; }
+  .intro h2 { grid-column: 1 / -1; margin-block: 1.5rem 2.5rem; }
 
-  .panel { position: relative; overflow: hidden; color: #f3ecdc; }
-  .panel h3 { color: inherit; font-weight: 500; font-size: clamp(2.5rem, 5vw, 5rem); line-height: 1; letter-spacing: -0.02em; }
-  .p-beach { background: var(--apricot); color: #241a16; } /* no edge below it: it becomes the background of 02 */
-  .p-stone { background: var(--sand); color: var(--ink-a); }
-  .p-pic { margin: 0; overflow: hidden; aspect-ratio: 4 / 3; }
+  .panels { display: grid; }
+  .p-beach { background: var(--apricot); } /* no edge below it: it becomes the background of 02 */
+  .p-pic { margin: 0; overflow: hidden; height: clamp(17rem, 58vw, 26rem); }
   .p-pic :global(picture) { display: block; height: 100%; }
   .p-pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .p-beach .p-pic :global(img) { object-position: 22% 88%; }
   .p-stone .p-pic :global(img) { object-position: 34% 62%; }
-  .p-cap { display: grid; gap: 0.75rem; padding: 1.5rem var(--gutter) 2.25rem; }
-  .p-cap p { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: var(--step-label); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+  .p-cap { display: grid; gap: 0.75rem; align-content: start; padding: 1.5rem var(--gutter) 4rem; }
+  .p-cap p { max-width: 34rem; line-height: 1.5; }
 
-  .p-cap .p-more { font-size: 0.95rem; font-weight: 400; letter-spacing: 0; line-height: 1.5; text-transform: none; max-width: 26rem; }
-
-  .panel:last-of-type .p-cap { padding-bottom: 6rem; }
-  @media (max-width: 1280px) { .p-cap p { flex-direction: column; } }
   @media (min-width: 700px) {
-    .panel .p-cap { padding-bottom: 6rem; }
-    .a-stage { display: grid; grid-template-columns: 1fr 1fr; }
-    .a-intro { grid-column: 1 / -1; }
+    .p1 { grid-column: 1 / span 6; }
+    .p2 { grid-column: 7 / span 6; }
+    .panels { grid-template-columns: 1fr 1fr; }
+    .p-cap { padding-bottom: 5rem; }
   }
-
-  /* pinned: every panel is full width and simply overlapped by the next one, so nothing re-lays out while scrolling */
   @media (min-width: 1000px) and (min-height: 640px) {
-    :global(.js-motion) .about { height: calc(100svh + 95vw); }
-    :global(.js-motion) .a-stage { position: sticky; top: 0; display: block; height: 100svh; overflow: hidden; }
-    :global(.js-motion) .a-intro { position: absolute; z-index: 2; inset: 0 auto 0 0; width: 48vw; display: grid; align-items: center; padding: 5rem 3.75rem 2rem max(var(--gutter), (100vw - var(--wrap)) / 2); will-change: transform; }
-    :global(.js-motion) .a-in { width: 100%; margin: 0; max-width: 46rem; }
-    :global(.js-motion) .prose { font-size: clamp(0.95rem, 1.9svh, 1.0625rem); line-height: 1.55; }
-    :global(.js-motion) .panel { position: absolute; inset: 0 auto 0 0; width: 66vw; transform: translate3d(var(--x, 100vw), 0, 0); will-change: transform; }
-    :global(.js-motion) .panel:nth-of-type(1) { --x: 48vw; }
-    :global(.js-motion) .panel:nth-of-type(2) { --x: 84vw; }
-    /* the photo opens from a band into the full picture as its panel widens (--g: 0 to 1) */
-    :global(.js-motion) .p-pic { position: absolute; inset: 0 0 30% 0; aspect-ratio: auto; clip-path: inset(calc((1 - var(--g, 0.5)) * 34%) 0 calc((1 - var(--g, 0.5)) * 34%) 0); transform: translate3d(0, calc((1 - var(--g, 0.5)) * 24svh), 0); }
-    :global(.js-motion) .p-pic :global(picture) { transform: translate3d(var(--s, 0), 0, 0); }
-    :global(.js-motion) .panel .p-cap { position: absolute; inset: 70% 0 0 0; align-content: center; max-width: 55vw; padding: 0 3rem; transform: translate3d(var(--cx, 0), 0, 0); }
-    :global(.js-motion) .p-cap p { flex-wrap: nowrap; opacity: 0; transition: opacity 500ms var(--ease-out); }
-    :global(.js-motion) .is-open .p-cap p:not(.p-more), :global(.js-motion) .is-open.is-wide .p-cap p { opacity: 1; transition-delay: 260ms; }
-    :global(.js-motion) .p-cap :global(.ch) { translate: 0 115%; rotate: 8deg; transition: translate 800ms var(--ease-out), rotate 800ms var(--ease-out); transition-delay: calc(var(--c) * 22ms); }
-    :global(.js-motion) .is-open .p-cap :global(.ch) { translate: 0 0; rotate: 0deg; }
+    .mark { grid-column: 1 / -1; display: flex; gap: 0.3em; margin-top: 1.5rem; font-family: var(--font-serif); font-size: var(--step-title); font-weight: 400; line-height: 0.8; letter-spacing: -0.012em; text-transform: uppercase; white-space: nowrap; color: var(--ink); }
+  }
+  @media (min-width: 1000px) {
+    .intro h2 { grid-column: 1 / span 10; }
+    .p1 { grid-column: 5 / span 4; }
+    .p2 { grid-column: 9 / span 4; }
+    /* the seam sits half a gap before column 5, so both captions start on the page grid */
+    .panels { --edge: max(var(--gutter), (100vw - var(--wrap)) / 2); --col: calc((min(100vw - 2 * var(--gutter), var(--wrap)) + 24px) / 12); grid-template-columns: calc(var(--edge) + 4 * var(--col) - 24px) minmax(0, 1fr); }
+    .p-pic { height: clamp(20rem, 48svh, 32rem); }
+    .p-beach .p-cap { padding-inline: var(--edge) 0; }
+    .p-stone .p-cap { padding-inline: 24px var(--edge); }
   }
 </style>
-
-<script>
-  import '../scripts/panels';
-</script>

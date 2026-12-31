@@ -7,14 +7,14 @@ const tools = skills.flatMap((g) => g.items).filter((t) => usedIn[t]);
 const start = tools[0];
 ---
 <section class="section skills" id="skills" aria-labelledby="skills-title">
-  <div class="wrap s-in">
+  <div class="wrap grid s-in">
     <div class="s-head" data-depth="0.08"><SectionLabel num="05" label="Toolkit" />
-    <h2 id="skills-title">What I work with</h2></div>
+    <h2 class="h2" id="skills-title">What I work with</h2></div>
     <div class="s-index" data-index>
       <dl class="s-groups">
         {skills.map((g, i) => (
           <div class="s-row" data-reveal="fast" style={`--d:${i}`}>
-            <dt>{g.group}</dt>
+            <dt class="label">{g.group}</dt>
             <dd>
               <ul role="list">{g.items.map((s) => (
                 <li>{usedIn[s] ? <button type="button" data-tool={s} aria-pressed={s === start ? 'true' : 'false'}><span>{s}</span></button> : s}</li>
@@ -27,7 +27,7 @@ const start = tools[0];
       <div class="s-used" data-reveal="fast" style={`--d:${skills.length}`} aria-live="polite">
         {tools.map((t) => (
           <div class:list={['use', { 'is-on': t === start }]} data-use={t}>
-            <p class="u-label">Used in<span class="sr-only">: {t}</span></p>
+            <p class="u-label label">Used in<span class="sr-only">: {t}</span></p>
             <ul role="list">{usedIn[t].map((u) => <li><b>{u.where}</b><span>{u.what}</span></li>)}</ul>
           </div>
         ))}
@@ -40,27 +40,28 @@ const start = tools[0];
 
 <style>
   .skills {
-    --linen: #e8d8c3; --ink-s: #241a16; --soft: #5a4a3d; --rust: #7a3a20; --hair: rgba(36, 26, 22, 0.22);
-    --label: var(--soft); --label-num: var(--rust);
-    overflow: hidden; isolation: isolate; z-index: 0; background: var(--linen); color: #3a2c24;
-    padding: calc(8vw + clamp(56px, 6vw, 88px)) 0 clamp(72px, 7vw, 104px); /* 8vw: the bend of the track above */
+    --ink-s: var(--ink); --soft: var(--ink-muted); --accent: var(--gold-ink); --hair: rgba(36, 26, 22, 0.22);
+    --label: var(--soft); --label-num: var(--gold-ink);
+    overflow: hidden; isolation: isolate; z-index: 0; background: var(--ivory); color: var(--ink-body);
+    padding: calc(8vw + var(--section-pad)) 0 var(--section-pad); /* 8vw: the bend of the track above */
   }
   .skills :global(:focus-visible) { outline-color: var(--ink-s); }
-  .s-in { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); gap: 2.5rem 4rem; align-items: start; }
-  .skills h2 { margin-top: 1.5rem; color: var(--ink-s); font-size: var(--step-h2); line-height: 1; }
-  .s-row, .use { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.35rem 1.5rem; align-items: baseline; }
+  .s-in { row-gap: 2.5rem; align-items: start; }
+  .s-head { grid-column: 1 / span 4; } .s-index { grid-column: 5 / -1; }
+  .skills h2 { margin-top: 1.5rem; color: var(--ink-s); }
+  .s-row, .use { display: grid; grid-template-columns: 8.75rem minmax(0, 1fr); gap: 0.35rem 0.5rem; align-items: baseline; }
   .s-row { padding: 0.65rem 0; border-top: 1px solid var(--hair); }
-  .s-row dt, .u-label { font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--soft); }
+  .s-row dt, .u-label { color: var(--soft); }
   .s-row dd { margin: 0; overflow: hidden; }
   /* each slash belongs to the word after it; at the start of a line it falls outside the box, so no line begins or ends with one */
-  .s-row ul { display: flex; flex-wrap: wrap; margin-left: -1.4em; font-family: var(--font-serif); font-size: 1.75rem; line-height: 44px; }
+  .s-row ul { display: flex; flex-wrap: wrap; margin-left: -0.8em; font-family: var(--font-serif); font-size: var(--step-title); line-height: 44px; }
   .s-row li { display: flex; color: var(--ink-s); }
-  .s-row li::before { content: '/'; content: '/' / ''; width: 1.4em; text-align: center; color: var(--soft); opacity: 0.5; }
+  .s-row li::before { content: '/'; content: '/' / ''; width: 0.8em; text-align: center; color: var(--soft); opacity: 0.5; }
   .s-row button { padding: 0; min-height: 44px; font: inherit; color: inherit; line-height: inherit; }
   .s-row button:focus-visible { outline-offset: -3px; }
   .s-row button span {
     padding-bottom: 0.08em;
-    background: linear-gradient(var(--rust), var(--rust)) 0 100% / 0 1px no-repeat, linear-gradient(rgba(36, 26, 22, 0.35), rgba(36, 26, 22, 0.35)) 0 100% / 100% 1px no-repeat;
+    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat, linear-gradient(rgba(36, 26, 22, 0.35), rgba(36, 26, 22, 0.35)) 0 100% / 100% 1px no-repeat;
     transition: background-size var(--dur-2) var(--ease-out);
   }
   .s-row button:hover span, .s-row button[aria-pressed='true'] span { background-size: 100% 1px, 100% 1px; }
@@ -72,11 +73,9 @@ const start = tools[0];
   .use li { display: grid; line-height: 1.5; }
   .use b { font-weight: 500; color: var(--ink-s); }
   @media (max-width: 1100px) {
-    .s-in { grid-template-columns: minmax(0, 1fr); }
+    .s-head, .s-index { grid-column: 1 / -1; }
     .s-row, .use { grid-template-columns: minmax(0, 1fr); }
     .s-row { padding: 0.9rem 0 0.5rem; }
-    .s-row ul { margin-left: -1.2em; }
-    .s-row li::before { width: 1.2em; }
   }
 </style>
 
