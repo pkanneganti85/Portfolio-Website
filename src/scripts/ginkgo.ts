@@ -142,7 +142,6 @@ export async function startGinkgo(canvas: HTMLCanvasElement, section: HTMLElemen
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const b of branches) {
-      ctx.globalAlpha = b.depth === 0 && section.dataset.tone === 'light' ? 0.3 : 1; // on a light ground the far leaves fade into the air instead of the dark
       leaves(b, true, t);
       if (b.depth === 0) limb(b, 1, 0, '#27301f');
       else { limb(b, 1, 0, '#2b2218'); limb(b, 0.68, 0.12, '#51412d'); limb(b, 0.28, 0.24, '#7d694a'); }
