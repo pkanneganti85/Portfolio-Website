@@ -10,137 +10,125 @@ const first = years[0], last = years[years.length - 1];
 ---
 <section class="section experience" id="experience" aria-labelledby="exp-title">
   <svg class="edge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d={dryEdge(77)} /></svg>
-  {/* evening light from a window: one soft patch that sinks, stretches and dims as the roles go by */}
-  <div class="dusk" aria-hidden="true"><div class="dusk-view"><div class="window">{[0, 1, 2, 3, 4, 5].map(() => <i />)}</div></div></div>
   <svg class="handoff" data-handoff="rail" aria-hidden="true"><path stroke="#c6a15b" stroke-width="1.75" /></svg>
-  <div class="wrap">
-    <div class="exp-grid">
-    <header class="exp-head" data-depth="0.06">
+  <div class="stage">
+    <header class="wrap exp-head">
       <SectionLabel num="02" label="Experience" />
       <h2 id="exp-title">Where I've worked</h2>
     </header>
 
-    {/* the years tick to each role as the gold line passes it; the real dates are in the list */}
-    <div class="years" aria-hidden="true"><p class="years-in" data-years>
-      <span class="yr"><small data-y="m0"></small><b data-y="y0">{first}</b></span>
-      <i>—</i>
-      <span class="yr"><small data-y="m1"></small><b data-y="y1">{last}</b></span>
-    </p></div>
-
-    <div class="timeline" data-timeline>
-    <span class="rail" aria-hidden="true"><span class="rail-fill"></span></span>
-    <ol class="jobs" role="list">
-      {experience.map((job, i) => (
-        <li class="job" data-reveal="fast" style={`--d:${i}`} data-from={split(job.start).join(' ')} data-to={split(job.end).join(' ')}>
-          <div class="when">
-            <span class="dates">{job.start} – {job.end}</span>
-            {job.current && <span class="now">Current</span>}
-          </div>
-          <div class="what">
-            <h3 class="role">{job.role}</h3>
-            <p class="org">
-              {job.org}{job.orgNote && <span class="org-note">, {job.orgNote}</span>}
-            </p>
-            <p class="where"><Icon name="pin" />{job.location}</p>
-            <ul class="bullets">
-              {job.bullets.map((b) => <li>{b}</li>)}
-            </ul>
-            {job.link && (
-              <a class="job-link link-u" href={job.link.href} target="_blank" rel="noopener">
-                {job.link.label} on GitHub <Icon name="arrow" />
-              </a>
-            )}
-          </div>
-        </li>
-      ))}
-    </ol>
-    </div>
+    {/* one bar steps down the list; the role inside it opens and the big dates ride along (scripts/roles.ts) */}
+    <div class="list" data-roles style={`--n:${experience.length}`}>
+      <span class="bar" aria-hidden="true"></span>
+      <div class="wrap list-in">
+        <span class="rule" aria-hidden="true"></span>{/* the gold line from 01 lands here (scripts/handoffs.ts) */}
+        <ol class="jobs" role="list">
+          {experience.map((job) => (
+            <li class="job" data-from={split(job.start).join(' ')} data-to={split(job.end).join(' ')}>
+              <div class="row">
+                <p class="org">{job.org}{job.orgNote && <span class="org-note">, {job.orgNote}</span>}</p>
+                <h3 class="role">{job.role}</h3>
+                <p class="dates">{job.start} – {job.end}</p>
+              </div>
+              <div class="more"><div class="more-in">
+                <p class="where"><Icon name="pin" />{job.location}{job.current && <span class="now">Current</span>}</p>
+                <ul class="bullets">
+                  {job.bullets.map((b) => <li>{b}</li>)}
+                </ul>
+                {job.link && (
+                  <a class="job-link link-u" href={job.link.href} target="_blank" rel="noopener">
+                    {job.link.label} on GitHub <Icon name="arrow" />
+                  </a>
+                )}
+              </div></div>
+            </li>
+          ))}
+        </ol>
+        {/* the real dates are in the list */}
+        <p class="years" aria-hidden="true" data-years>
+          <span class="yr"><small data-y="m0"></small><b data-y="y0">{first}</b></span>
+          <i>–</i>
+          <span class="yr"><small data-y="m1"></small><b data-y="y1">{last}</b></span>
+        </p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  /* blue hour: midnight navy with the last warm light through a window */
   .experience {
-    --bg: #101c30; --text: #edeae4; --muted: #b1bbc9; --dim: #8b97a8; --gold: #cfab66; --champagne: #e0c48c; --line: rgba(200, 214, 235, 0.14); --line-strong: rgba(200, 214, 235, 0.28);
-    --l: 0.35; background: var(--bg); color: #d6d9dd; isolation: isolate;
+    --bg: #2c2926; --text: #efe8da; --body: #d8d0c2; --muted: #b9b0a3; --gold: #cfab66; --line: rgba(239, 232, 218, 0.22);
+    --bar: #efe8da; --bar-text: #1b1816; --bar-body: #38332d; --bar-muted: #5e564c; --bar-gold: #75551c;
+    --row: 4.75rem; --move: 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    background: var(--bg); color: var(--body);
   }
-  /* --l runs from 0 (first role) to 1 (last role); see scripts/interactions.ts */
-  .dusk { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 22rem, #000 calc(100% - 24rem), transparent); mask-image: linear-gradient(transparent, #000 22rem, #000 calc(100% - 24rem), transparent); }
-  .dusk-view { position: sticky; top: 0; height: 100svh; }
-  .window {
-    position: absolute; right: 5vw; top: 12svh; width: min(34vw, 32rem); height: 62svh; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.1rem;
-    filter: blur(13px); opacity: calc(0.21 - 0.08 * var(--l)); will-change: transform; transform-origin: 70% 0;
-    transform: translate3d(calc(var(--l) * -13vw), calc(var(--l) * 20svh), 0) skew(calc(-13deg - 17deg * var(--l)), -9deg) scaleY(calc(0.9 + 0.28 * var(--l)));
-  }
-  .window i { background: linear-gradient(200deg, #ffe2b4, #d99a55); }
-  /* the role being read keeps its full brightness; the others step back a little but stay readable */
-  .when, .role, .org, .bullets, .job-link { transition: opacity 600ms var(--ease-out); }
-  .timeline.has-now .job:not(.is-now, :hover, :focus-within) :is(.when, .role, .bullets, .job-link) { opacity: 0.78; }
-  .timeline.has-now .job:not(.is-now, :hover, :focus-within) .org { opacity: 0.92; } /* its grey text has less to give */
   .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: max(100%, 1000px); max-width: none; height: 56px; fill: var(--bg); pointer-events: none; }
-  .exp-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'head years' 'jobs years'; gap: 4rem; }
-  .exp-head { grid-area: head; display: grid; gap: 1.5rem; }
+  .exp-head { display: grid; gap: 1.5rem; }
   .exp-head h2 { font-size: var(--step-h2); line-height: 1; }
-  .timeline { grid-area: jobs; }
-  .years { grid-area: years; }
-  .years-in { position: sticky; top: 7rem; display: flex; align-items: flex-end; gap: 0.18em; font-family: var(--font-serif); font-size: clamp(3.6rem, 5vw, 4.5rem); line-height: 0.9; letter-spacing: -0.02em; color: var(--gold); font-variant-numeric: lining-nums tabular-nums; }
-  .years-in i { font-style: normal; font-size: 0.6em; line-height: 1.35; }
+  .list { position: relative; margin-top: 2.5rem; }
+  .list-in { position: relative; }
+  .rule { position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--line); }
+  .bar { position: absolute; left: 0; right: 0; top: 0; height: var(--bar-h, 0px); translate: 0 var(--bar-y, 0px); background: var(--bar); opacity: 0; }
+  .jobs { position: relative; }
+  .job { position: relative; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36rem) minmax(0, 1fr); gap: 1.5rem; align-items: center; min-height: var(--row); }
+  .role { font-size: var(--step-title); font-weight: 500; letter-spacing: 0; line-height: 1.1; text-align: center; color: var(--text); }
+  .org { font-size: 0.9375rem; font-weight: 500; line-height: 1.35; color: var(--text); }
+  .org-note { color: var(--muted); font-weight: 400; }
+  .dates { font-family: var(--font-label); font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-align: right; color: var(--muted); }
+  .more-in { max-width: 36rem; margin-inline: auto; padding-bottom: 2rem; }
+  .where { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; align-items: center; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+  .where :global(svg) { width: 1rem; height: 1rem; flex: none; }
+  .now { display: inline-flex; align-items: center; gap: 0.5rem; margin-left: 0.75rem; font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+  .now::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .bullets { margin-top: 1rem; padding-left: 1rem; display: grid; gap: 0.5rem; line-height: 1.5; }
+  .bullets li::marker { color: var(--gold); }
+  .job-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; min-height: 32px; font-size: 0.9375rem; color: var(--text); }
+  .job-link :global(svg) { width: 1rem; height: 1rem; }
+  .years { display: none; }
+
+  /* everything below needs scripting and motion; without them every role is simply open, one under the other */
+  :global(.js-motion) .bar { opacity: 1; transition: translate var(--move), height var(--move); }
+  :global(.js-motion) :is(.role, .org, .org-note, .where, .now, .bullets, .job-link) { transition: color 260ms linear; }
+  .job.is-now { --text: var(--bar-text); --muted: var(--bar-muted); --gold: var(--bar-gold); color: var(--bar-body); }
+  :global(.js-motion) .job.is-now .dates { opacity: 0; }
+  :global(.js-motion) .years {
+    position: absolute; right: 0; top: 0; padding-top: 0.8rem; display: flex; gap: 0.18em; translate: 0 var(--years-y, 0px); transition: translate var(--move);
+    font-family: var(--font-serif); font-size: 3.25rem; line-height: 0.9; letter-spacing: -0.02em; color: var(--bar-text); font-variant-numeric: lining-nums tabular-nums; pointer-events: none;
+  }
+  .years i { font-style: normal; font-size: 0.6em; align-self: flex-end; line-height: 1.3; }
   .yr { display: grid; }
   .yr b { font-weight: 400; display: flex; min-width: 1.86em; overflow: hidden; }
-  .yr small { font-family: var(--font-label); font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; min-height: 1.4em; color: var(--muted); }
+  .yr small { font-family: var(--font-label); font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; min-height: 1.4em; color: var(--bar-muted); }
   .yr b :global(.dg) { display: inline-block; }
   .yr b :global(.dg.tick) { animation: tick 420ms var(--ease-out) both; animation-delay: calc(var(--n) * 40ms); }
   @keyframes tick { from { translate: 0 90%; opacity: 0; } }
-  /* timeline: a faint rail with a gold line that draws down as you scroll (full when JS is off or motion is reduced) */
-  .timeline { --pad: 2.4rem; position: relative; padding-left: var(--pad); }
-  .rail { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); }
-  .rail-fill { position: absolute; inset: 0; background: var(--gold); transform-origin: top; transform: scaleY(var(--p, 1)); }
-  .job::after {
-    content: ''; position: absolute; left: calc(-1 * var(--pad) - 3.5px); top: 2.95rem; width: 8px; height: 8px; border-radius: 50%;
-    background: var(--bg); border: 1px solid var(--line-strong); transition: background-color 400ms, border-color 400ms, box-shadow 400ms;
-  }
-  :global(.js-motion) .job:not(.is-lit)::after { background: var(--bg); }
-  .job.is-lit::after, :global(html:not(.js-motion)) .job::after { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px rgba(207, 171, 102, 0.16); }
-  .jobs { border-top: 1px solid var(--line-strong); }
-  .job {
-    position: relative;
-    display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem 2.5rem;
-    padding: 2.5rem 0; border-bottom: 1px solid var(--line);
-  }
-  .job::before {
-    content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 100%;
-    background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-out);
-  }
-  .job:hover::before { transform: scaleX(1); }
-  .when { display: grid; gap: 0.5rem; align-content: start; justify-items: start; padding-top: 0.5rem; }
-  .dates { font-family: var(--font-label); font-size: var(--step-label); font-weight: 500; color: var(--text); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.6; font-variant-numeric: lining-nums tabular-nums; }
-  .now {
-    display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-label); font-size: var(--step-label);
-    text-transform: uppercase; font-weight: 500; letter-spacing: 0.12em; color: var(--champagne);
-  }
-  .now::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--champagne); }
-  .role { font-size: var(--step-title); font-weight: 500; letter-spacing: 0; line-height: 1.12; }
-  .org { margin-top: 0.5rem; font-weight: 500; color: #ddbf82; line-height: 1.5; } /* a lighter gold, so it holds up where the light crosses it */
-  .org-note { color: var(--muted); }
-  .bullets { margin-top: 1rem; padding-left: 1rem; display: grid; gap: 0.5rem; max-width: 66ch; }
-  .bullets li::marker { color: var(--dim); }
-  .job-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; min-height: 32px; font-size: 0.92rem; color: var(--text); }
-  .job-link :global(svg) { width: 1rem; height: 1rem; }
-  .where { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.5rem; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
-  .where :global(svg) { width: 1rem; height: 1rem; flex: none; color: var(--dim); }
 
-  /* tablets and phones: the years ride along as a slim strip above the list */
-  @media (max-width: 1100px) {
-    .window { right: -6vw; width: 62vw; height: 54svh; opacity: calc(0.15 - 0.06 * var(--l)); }
-    .exp-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'years' 'jobs'; gap: 1.5rem; }
-    .years { display: contents; }
-    .years-in { grid-area: years; top: 0; z-index: 2; justify-content: flex-end; padding-block: 0.5rem; background: var(--bg); box-shadow: 0 0 14px 8px var(--bg); font-size: clamp(2.6rem, 9vw, 3.6rem); }
+  /* wide screens: the list holds still and scrolling moves the bar */
+  @media (min-width: 1000px) and (min-height: 660px) {
+    :global(.js-motion) .experience { padding-block: 0; height: calc(100svh + var(--steps, 4) * 56svh); }
+    :global(.js-motion) .stage { position: sticky; top: 0; height: 100svh; padding-top: clamp(5rem, 11svh, 7.5rem); }
+    :global(.js-motion) .list { margin-top: clamp(1.25rem, 4svh, 2.5rem); }
+    :global(.js-motion) .job { cursor: pointer; }
+    :global(.js-motion) .job.is-now { cursor: auto; }
+    :global(.js-motion) .more { height: 0; opacity: 0; transition: height var(--move), opacity 200ms linear; }
+    :global(.js-motion) .more { overflow: hidden; }
+    :global(.js-motion) .more-in { min-height: 0; padding-bottom: 0; }
+    :global(.js-motion) .is-now .more { height: var(--open); opacity: 1; transition: height var(--move), opacity 360ms linear 120ms; }
+    @media (max-height: 800px) { .experience { --row: 4rem; } .exp-head { gap: 0.75rem; } .exp-head h2 { font-size: clamp(2.6rem, 7svh, 3.5rem); } }
   }
-  @media (max-width: 640px) {
-    .timeline { --pad: 1.4rem; }
-    .job::after { top: 1.85rem; }
-    .job { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.5rem 0; }
-    .when { grid-auto-flow: column; align-items: center; gap: 1rem; padding: 0; }
+  /* phones and tablets: roles stay open and the bar follows the one being read */
+  @media (max-width: 999px) {
+    .job { padding-top: 1.75rem; }
+    .row { grid-template-columns: 1fr; gap: 0.5rem; min-height: 0; padding: 0; }
+    .role { text-align: left; }
+    .dates { text-align: left; }
+    :global(.js-motion) .dates { min-height: 5rem; display: flex; align-items: center; }
+    .role { order: -2; }
+    .dates { order: -1; }
+    .org { font-size: 1rem; }
+    .where { justify-content: flex-start; margin-top: 0.35rem; }
+    .more-in { max-width: 60ch; margin: 0; }
+    :global(.js-motion) .years { right: auto; left: 0; padding-top: 0.6rem; font-size: 3rem; }
   }
 </style>
