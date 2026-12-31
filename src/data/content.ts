@@ -93,7 +93,7 @@ export type Project = {
   badge?: string;
   tags: string[];
   links: { label: string; href: string }[];
-  image: 'award' | 'chart' | 'certificate';
+  image: 'site' | 'chart' | 'certificate';
   imageAlt?: string;
   facts?: string[];
 };
@@ -112,8 +112,8 @@ export const projects: Project[] = [
       { label: 'Live site', href: 'https://pkanneganti85.github.io/Hackathon-Apr-2025/HomePage.HTML' },
       { label: 'Code', href: 'https://github.com/pkanneganti85/Hackathon-Apr-2025' },
     ],
-    image: 'award',
-    imageAlt: 'HackMCST X First Place Themed Award certificate',
+    image: 'site',
+    imageAlt: 'Planet Protector home page: an Earth Day site with a photo of the globe among trees',
   },
   {
     id: 'video-game-sales',
@@ -165,6 +165,25 @@ export const skills = [
   { group: 'Building', items: ['JavaScript', 'React', 'Firebase', 'Java', 'HTML', 'CSS'] },
   { group: 'Everyday tools', items: ['Git', 'GitHub', 'VS Code', 'Figma', 'LaTeX'] },
 ];
+
+// 05: where each tool was used, only where CONTENT.md says so. Tools not listed here are shown as plain text.
+type Use = { where: string; what: string };
+const videoGames: Use = { where: 'What Makes a Video Game Sell?', what: 'Cleaned and merged three Kaggle datasets.' };
+const csClub: Use = { where: 'Computer Science Club, North Hunterdon High School', what: 'Taught it to peers as a club officer.' };
+const planet: Use = { where: 'Planet Protector, HackMCST X', what: 'Built the Earth Day site that took 1st in the themed track.' };
+const stemE: Use = { where: 'Digital Product Developer Intern, STEM.E', what: 'Built the ticketing component.' };
+export const usedIn: Record<string, Use[]> = {
+  Python: [videoGames, csClub],
+  pandas: [videoGames],
+  Celonis: [{ where: 'FinTech Intern, Breakthrough Life Sciences', what: 'Helped identify duplicate invoices.' }],
+  JavaScript: [{ where: 'Software Development Contributor, ACM SIGAPP', what: 'Built the bug-report form for BoilerCrib.' }, planet],
+  React: [stemE],
+  Firebase: [stemE],
+  Java: [csClub],
+  HTML: [planet],
+  CSS: [planet],
+  GitHub: [{ where: 'Digital Product Developer Intern, STEM.E', what: 'Shipped code through pull requests.' }],
+};
 
 // 04 Outside class: three slides. Each pairs a running photo with one other thing done outside class.
 // The half-marathon numbers are read from the photo of the watch.

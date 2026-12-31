@@ -53,7 +53,7 @@ Apr 2025 – Mar 2026 · Remote
 - Built an Earth Day site with a live carbon-emissions API and a Scratch mini-game; 1st in the themed track (40 teams).
 - Live: https://pkanneganti85.github.io/Hackathon-Apr-2025/HomePage.HTML
 - Code: https://github.com/pkanneganti85/Hackathon-Apr-2025
-- Photo: assets/img/hackmcstx-award.jpg
+- Image: screenshot of the live home page, taken Dec 30 2026 (src/assets/img/planet-protector.jpg); the award photo (hackmcstx-award.jpg) is no longer shown
 
 ### Inspirit AI Scholars (Remote, Jun – Jul 2024)
 - Tested ChatGPT outputs for gender bias and studied neural network training in a mentored project.
