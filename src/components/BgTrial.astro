@@ -1,36 +1,35 @@
 ---
-// TEMPORARY: lets Prabhav try background colours for 02 in the local preview. Only built when PUBLIC_BG_TRIAL is set
-// (PUBLIC_BG_TRIAL=1 npm run build), so it never reaches the live site. Delete it once a colour is picked.
-const options = [
-  ['teal', 'Sea teal', '#123f45'],
-  ['cognac', 'Cognac', '#693b21'],
-  ['gold', 'Antique gold', '#c9a75f'],
-  ['ochre', 'Dark ochre', '#5e4518'],
-  ['plum', 'Plum', '#26172a'],
-];
+// TEMPORARY: lets Prabhav try colours for 02 in the local preview. Only built when PUBLIC_BG_TRIAL is set
+// (PUBLIC_BG_TRIAL=1 npm run build), so it never reaches the live site. Delete it once the colours are picked.
 ---
-<div class="trial" role="group" aria-label="Try a background for 02">
+<div class="trial" role="group" aria-label="Try colours for 02">
   <span>02 colour</span>
-  {options.map(([key, name, color]) => <button type="button" data-try={key} style={`--c:${color}`}>{name}</button>)}
+  <button type="button" data-tone="#e7b9ab">Peach</button>
+  <button type="button" data-tone="#e4bfa2">Apricot</button>
+  <span class="gap">Left panel in 01</span>
+  <button type="button" data-lead="match">Matches 02</button>
+  <button type="button" data-lead="cognac">Cognac</button>
 </div>
 
 <style is:global>
-  .experience.experience.experience[data-bg='cognac'] { --bg: #693b21; --text: #f6ede0; --body: #eadccb; --muted: #dfcbb5; --gold: #e3c07f; --bar: #efe8da; --bar-text: #1b1510; --bar-body: #3b2f26; --bar-muted: #5f4c3d; --bar-gold: #7a4a1c; }
-  .experience.experience.experience[data-bg='gold'] { --bg: #c9a75f; --text: #17130b; --body: #2a2213; --muted: #40351d; --gold: #3f2f0c; --bar: #14120e; --bar-text: #f1eadb; --bar-body: #d8d0c0; --bar-muted: #b5ab98; --bar-gold: #d6b26c; }
-  .experience.experience.experience[data-bg='ochre'] { --bg: #5e4518; --text: #f4ecdc; --body: #e8dcc4; --muted: #d8c7a4; --gold: #e6c684; --bar: #14110b; --bar-text: #f4ecdc; --bar-body: #dcd2bf; --bar-muted: #b8ad98; --bar-gold: #d6b26c; }
-  .experience.experience.experience[data-bg='plum'] { --bg: #26172a; --text: #efe8da; --body: #dcd3d2; --muted: #bfb0bd; --gold: #d3b06c; --bar: #efe8da; --bar-text: #22152a; --bar-body: #3d3040; --bar-muted: #5d4f60; --bar-gold: #75551c; }
-  .experience[data-bg='gold'] [data-handoff='rail'] path { stroke: #17130b; }
-  .trial { position: fixed; z-index: 95; left: 50%; bottom: 14px; translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; max-width: calc(100vw - 20px); padding: 8px 12px; border-radius: 16px; background: #fff; color: #111; font: 500 13px/1.2 var(--font-sans); box-shadow: 0 6px 30px rgba(0, 0, 0, 0.35); }
-  .trial button { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 11px; border: 1px solid #ccc; border-radius: 99px; }
-  .trial button::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+  .about.about.about[data-lead='cognac'] .p-beach { background: #693b21; color: #f3ecdc; }
+  .trial { position: fixed; z-index: 95; left: 50%; bottom: 14px; translate: -50% 0; width: max-content; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; max-width: calc(100vw - 20px); padding: 8px 12px; border-radius: 16px; background: #fff; color: #111; font: 500 13px/1.2 var(--font-sans); box-shadow: 0 6px 30px rgba(0, 0, 0, 0.35); }
+  .trial .gap { margin-left: 12px; }
+  .trial button { min-height: 34px; padding: 0 12px; border: 1px solid #ccc; border-radius: 99px; }
   .trial button[aria-pressed='true'] { border-color: #111; background: #111; color: #fff; }
 </style>
 
 <script>
-  const section = document.querySelector<HTMLElement>('.experience')!;
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-try]')];
-  const pick = (key: string) => { section.dataset.bg = key; buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.try === key))); };
-  buttons.forEach((b) => b.addEventListener('click', () => pick(b.dataset.try!)));
-  const asked = new URLSearchParams(location.search).get('bg');
-  pick(buttons.some((b) => b.dataset.try === asked) ? asked! : 'teal');
+  const about = document.querySelector<HTMLElement>('.about')!;
+  const all = [...document.querySelectorAll<HTMLButtonElement>('.trial button')];
+  const press = (b: HTMLButtonElement) => {
+    const kind = b.dataset.tone ? 'tone' : 'lead';
+    if (b.dataset.tone) document.documentElement.style.setProperty('--peach', b.dataset.tone);
+    else about.dataset.lead = b.dataset.lead;
+    all.filter((o) => kind in o.dataset).forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  };
+  all.forEach((b) => b.addEventListener('click', () => press(b)));
+  const q = new URLSearchParams(location.search);
+  press(all[q.get('bg') === 'apricot' ? 1 : 0]);
+  press(all[q.get('lead') === 'cognac' ? 3 : 2]);
 </script>
