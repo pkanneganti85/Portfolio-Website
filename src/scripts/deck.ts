@@ -1,7 +1,4 @@
 // Outside class: the slide deck. The photo wipes across, the title changes letter by letter, the small text rises line by line.
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-gsap.registerPlugin(ScrollTrigger);
 
 const root = document.querySelector<HTMLElement>('[data-deck]')!;
 const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
@@ -9,8 +6,8 @@ const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
 const prev = $<HTMLButtonElement>('[data-prev]'), next = $<HTMLButtonElement>('[data-next]');
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease = 'cubic-bezier(0.65, 0, 0.2, 1)', out = 'cubic-bezier(0.16, 1, 0.3, 1)';
+const names = [...root.querySelectorAll<HTMLButtonElement>('[data-go]')];
 let at = 0;
-let pinned: ScrollTrigger | null = null;
 
 const show = (to: number) => {
   if (to === at || !slides[to]) return;
@@ -20,7 +17,8 @@ const show = (to: number) => {
   b.classList.add('is-on');
   at = to;
   $('[data-now]').textContent = String(to + 1);
-  if (!pinned) { prev.disabled = to === 0; next.disabled = to === slides.length - 1; }
+  prev.disabled = to === 0; next.disabled = to === slides.length - 1;
+  names.forEach((b, i) => b.setAttribute('aria-pressed', String(i === to)));
   if (calm) return;
 
   a.classList.add('is-out');
@@ -42,12 +40,11 @@ const show = (to: number) => {
 const go = (to: number) => {
   if (!slides[to]) return;
   $('[data-say]').textContent = `Slide ${to + 1} of ${slides.length}: ${slides[to].querySelector('.big .sr-only')!.textContent}`;
-  if (!pinned) return show(to);
-  const y = pinned.start + ((to + 0.5) / slides.length) * (pinned.end - pinned.start);
-  if (window.dispatchEvent(new CustomEvent('pk:scrollto', { detail: y, cancelable: true }))) window.scrollTo({ top: y, behavior: 'smooth' });
+  show(to);
 };
 prev.addEventListener('click', () => go(at - 1));
 next.addEventListener('click', () => go(at + 1));
+names.forEach((b, i) => b.addEventListener('click', () => go(i)));
 prev.disabled = true;
 
 // swipe
@@ -59,19 +56,6 @@ area.addEventListener('touchend', (e) => {
   if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) go(at + (dx < 0 ? 1 : -1));
 }, { passive: true });
 
-// wide screens: scrolling through the pinned section turns the slides, and the line fills within each one
-gsap.matchMedia().add('(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)', () => {
-  const bar = $('[data-bar]');
-  const turn = (st: ScrollTrigger) => {
-    const f = st.progress * slides.length, i = Math.min(slides.length - 1, Math.floor(f));
-    bar.style.setProperty('--b', Math.min(1, f - i).toFixed(3));
-    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
-    show(i);
-  };
-  pinned = ScrollTrigger.create({ trigger: root, start: 'top top', end: 'bottom bottom', onUpdate: turn, onRefresh: turn });
-  return () => { pinned = null; bar.style.removeProperty('--b'); };
-});
-
 // the ginkgo branch: its code and leaf pictures are only fetched when the section is about a screen away
 const canvas = root.querySelector<HTMLCanvasElement>('[data-ginkgo]')!;
 const near = new IntersectionObserver((es) => {
@@ -80,3 +64,4 @@ const near = new IntersectionObserver((es) => {
   import('./ginkgo').then((m) => m.startGinkgo(canvas, root)).catch(() => { canvas.hidden = true; }); // the section works without it
 }, { rootMargin: '100% 0px' });
 near.observe(root);
+export {};

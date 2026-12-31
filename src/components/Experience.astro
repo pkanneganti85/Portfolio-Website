@@ -36,7 +36,7 @@ const first = years[0], last = years[years.length - 1];
                   {job.bullets.map((b) => <li>{b}</li>)}
                 </ul>
                 {job.link && (
-                  <a class="job-link link-u" href={job.link.href} target="_blank" rel="noopener">
+                  <a class="lk" href={job.link.href} target="_blank" rel="noopener">
                     {job.link.label} on GitHub <Icon name="arrow" />
                   </a>
                 )}
@@ -106,7 +106,7 @@ const first = years[0], last = years[years.length - 1];
 
   /* wide screens: the list holds still and scrolling moves the bar */
   @media (min-width: 1000px) and (min-height: 660px) {
-    :global(.js-motion) .experience { padding-block: 0; height: calc(100svh + var(--steps, 4) * 40svh); }
+    :global(.js-motion) .experience { padding-block: 0; height: calc(100svh + var(--steps, 4) * 32svh); }
     :global(.js-motion) .stage { position: sticky; top: 0; height: 100svh; padding-top: clamp(5rem, 11svh, 7.5rem); }
     :global(.js-motion) .list { margin-top: clamp(1.25rem, 4svh, 2.5rem); }
     :global(.js-motion) .job { cursor: pointer; }

@@ -1,5 +1,5 @@
 ---
-// 04: a deck of three slides on bottle green, under a ginkgo branch. Scroll turns the slides on wide screens; arrows and swipe work everywhere.
+// 04: a deck of three slides on bottle green, under a ginkgo branch. Pick a slide by name, or use the arrows or a swipe.
 // Behaviour is in scripts/deck.ts, the ginkgo branch in scripts/ginkgo.ts (loaded only when the section is near).
 import SectionLabel from './SectionLabel.astro';
 import Letters from './Letters.astro';
@@ -69,11 +69,11 @@ const strides = [[68, -12, -28, -52, -58, 30, 34, 118], [34, 10, -6, -88, -34, 5
 
     <div class="count" data-deck-nav>
       <button type="button" data-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg></button>
-      <span data-now>1</span><i class="bar"><b data-bar></b></i><span>{n}</span>
+      <span class="of"><span data-now>1</span> / {n}</span>
+      {beyond.map((b, i) => <button type="button" class="nm label" data-go aria-pressed={i === 0 ? 'true' : 'false'}>{b.title}</button>)}
       <button type="button" data-next aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg></button>
       <span class="sr-only" aria-live="polite" data-say></span>
     </div>
-    <p class="cue" aria-hidden="true">Scroll</p>
   </div>
   {/* the section ends on the bend of a track */}
   <style is:inline set:html={`@keyframes lap{${lap.join('')}}`}></style>
@@ -85,13 +85,13 @@ const strides = [[68, -12, -28, -52, -58, 30, 34, 118], [34, 10, -6, -88, -34, 5
 
 <style>
   .beyond {
-    --ground: #13241b; --chalk: #efe8da; --leaf: #c9a94e;
+    --ground: var(--green); --chalk: var(--text); --leaf: var(--gold);
     --label: var(--chalk); --label-num: var(--leaf);
     position: relative; z-index: 1; background: var(--ground); color: var(--chalk);
   }
   .beyond :global(:focus-visible) { outline-color: var(--chalk); }
   .beyond h3, .beyond h4 { color: inherit; }
-  .stage { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 1.5rem; min-height: 100svh; padding: 6.5rem 0 2.5rem; overflow-x: clip; }
+  .stage { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 1.5rem; min-height: 100svh; padding: var(--section-pad) 0 2.5rem; overflow-x: clip; }
   .top { position: relative; }
   .seal { position: absolute; left: -1rem; top: 2.5rem; width: 7.5rem; height: 7.5rem; overflow: visible; }
   .seal text { font-family: var(--font-sans); font-size: 9.6px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; fill: currentColor; }
@@ -113,51 +113,40 @@ const strides = [[68, -12, -28, -52, -58, 30, 34, 118], [34, 10, -6, -88, -34, 5
 
   .deck { display: grid; touch-action: pan-y; }
   .sl {
-    grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 1.5rem 2.75rem;
+    grid-area: 1 / 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 1.5rem 24px; /* columns 1, 5 and 9 of the page grid */
     width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; align-items: center;
   }
   :global(.js) .sl:not(.is-on):not(.is-out) { opacity: 0; pointer-events: none; }
   /* the branch hangs over the photo but behind the words */
   .stats, .also, .big { position: relative; z-index: 4; }
   .is-on .pic { z-index: 2; }
-  .pic { position: relative; z-index: 1; margin: 0; height: min(50svh, 33rem); aspect-ratio: 3 / 4; overflow: hidden; }
+  .pic { position: relative; z-index: 1; margin: 0; height: min(50svh, 33rem); aspect-ratio: 3 / 4; max-width: 100%; overflow: hidden; }
   .pic :global(picture) { display: block; height: 100%; }
   .pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .stats { display: grid; gap: 1.1rem; justify-self: end; min-width: 11rem; align-self: end; padding-bottom: 1rem; }
-  .stats dt, .kick { font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; }
-  .stats dd { margin: 0.2rem 0 0; font-family: var(--font-serif); font-size: 1.9rem; line-height: 1.05; }
-  .also { display: grid; gap: 0.6rem; max-width: 21rem; align-self: end; padding-bottom: 1rem; }
-  .also h4 { font-family: var(--font-serif); letter-spacing: -0.01em; font-size: 1.9rem; font-weight: 500; line-height: 1.08; }
-  .also p:not(.kick) { font-size: 1rem; line-height: 1.5; }
+  .stats { display: grid; gap: 1.1rem; align-self: end; padding-bottom: 1rem; }
+  .stats dt, .kick { font-size: var(--step-label); font-weight: 500; letter-spacing: var(--track); line-height: 1.4; text-transform: uppercase; }
+  .stats dd { margin: 0.2rem 0 0; font-family: var(--font-serif); font-size: var(--step-title); line-height: 1.05; }
+  .also { display: grid; gap: 0.6rem; align-self: end; padding-bottom: 1rem; }
+  .also h4 { font-family: var(--font-serif); letter-spacing: -0.01em; font-size: var(--step-title); font-weight: 500; line-height: 1.1; }
+  .also p:not(.kick) { line-height: 1.5; }
   .also { grid-area: 1 / 3; }
   .big { grid-area: 2 / 1 / auto / -1; text-align: center; font-weight: 500; font-size: clamp(2.9rem, min(9.6vw, 17svh), 10rem); line-height: 0.86; letter-spacing: -0.025em; text-transform: uppercase; white-space: nowrap; }
   .big :global(.wd) { overflow: visible; }
 
-  .count { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 0.75rem; font-size: 0.9rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .count { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 0.75rem; font-size: var(--step-label); font-weight: 500; font-variant-numeric: tabular-nums; }
   .count button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: background-color var(--dur-2); }
   .count button:hover { background: rgba(239, 232, 218, 0.16); }
   .count button[disabled] { opacity: 0.4; cursor: default; background: none; }
   .count svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .bar { position: relative; width: 9rem; height: 1px; background: rgba(239, 232, 218, 0.35); }
-  .bar b { position: absolute; inset: 0; background: var(--leaf); transform-origin: left; transform: scaleX(var(--b, 1)); }
-  .cue { display: none; }
+  .of { display: none; min-width: 3rem; text-align: center; }
+  .count .nm { width: auto; border-radius: 0; padding: 0 0.5rem; text-decoration: underline transparent 1px; text-underline-offset: 0.5em; transition: text-decoration-color var(--dur-2); }
+  .count .nm:hover { background: none; text-decoration-color: currentColor; }
+  .count .nm[aria-pressed='true'] { color: var(--leaf); text-decoration-color: currentColor; }
 
   .bend { position: absolute; left: 0; top: calc(100% - 1px); z-index: 1; width: 100%; height: clamp(48px, 8.4vw, 120px); max-width: none; overflow: visible; pointer-events: none; }
   .ground { fill: var(--ground); }
   .chalk { fill: none; stroke: var(--leaf); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0.55; }
 
-  @media (min-width: 900px) and (min-height: 600px) {
-    /* pinned: a little over half a screen of scrolling per slide */
-    :global(.js-motion) .beyond { height: 290svh; }
-    :global(.js-motion) .stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
-    :global(.js-motion) .cue {
-      display: block; position: absolute; left: max(var(--gutter), (100vw - var(--wrap)) / 2); bottom: 2.6rem; padding-bottom: 3.4rem;
-      writing-mode: vertical-rl; font-size: var(--step-label); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1;
-    }
-    :global(.js-motion) .cue::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 1px; height: 2.8rem; background: currentColor; transform-origin: top; animation: drip 2.4s var(--ease-out) infinite; }
-    @keyframes drip { 0% { transform: scaleY(0); } 60%, 100% { transform: scaleY(1); } }
-  }
-  @media (max-width: 1100px) and (min-width: 761px) { .sl { gap: 1.5rem; } .stats { min-width: 0; } .stats dd, .also h4 { font-size: 1.6rem; } }
   @media (max-width: 760px) {
     .stage { padding-top: 5.5rem; gap: 1.25rem; min-height: 0; padding-bottom: 1.5rem; }
     .seal { left: -0.6rem; top: 2rem; width: 6rem; height: 6rem; z-index: 4; }
@@ -167,9 +156,8 @@ const strides = [[68, -12, -28, -52, -58, 30, 34, 118], [34, 10, -6, -88, -34, 5
     .pic { order: 1; height: auto; width: 62vw; }
     .big { order: 2; grid-area: auto; font-size: 11vw; }
     .stats { order: 3; justify-self: stretch; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.75rem; padding: 0; text-align: center; }
-    .stats dd { font-size: 1.75rem; }
     .also { order: 4; grid-area: auto; justify-items: center; text-align: center; padding: 1.1rem 0 0; border-top: 1px solid rgba(239, 232, 218, 0.35); max-width: 26rem; width: 100%; }
-    .also h4 { font-size: 1.75rem; }
+    .of { display: block; } .count .nm { display: none; }
   }
 </style>
 
