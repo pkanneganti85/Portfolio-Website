@@ -10,6 +10,12 @@ The redesign is live; changes go to a branch and reach `main` through a pull req
 - Keep the `CNAME` file (contains `prabhavkanneganti.com`) at the root of whatever gets deployed, or the domain breaks.
 - Never publish the phone number.
 
+## This branch: `one-line` (prototype, Dec 31 2026)
+Prabhav chose "Try B: one line" after a full review. It replaces the design below ON THIS BRANCH ONLY; `main` and `redesign` keep the current one, and work here goes to `one-line`, never to `main`.
+- One idea: a single gold line from the name to the email, drawn by scrolling (`src/scripts/line.ts`). It rounds the hero, tops the work list, keeps level with the open row, becomes the median line of the sales chart, and ends under the email.
+- Strict system in `src/styles/line.css`: five text sizes (one fitted to the page width), a 12-column grid used as 4 / 5 / 3, black + ivory + apricot, gold for the line only, one link style (`.lk`). Do not add sizes, colours or other motifs.
+- Components in `src/components/line/`. Hero, Work and Chart are the prototype. `Rest.astro` (about, running, tools, contact) is a rough placeholder; the contact form and the quote are not in it yet.
+
 ## Design direction
 - Clean-up, Dec 31 2026 (branch `polish`): same site and section identities, one system underneath. Prabhav asked for it because Projects sat too far down and "the sections don't fully feel like one site". The "one line" prototype (branch `one-line`) felt "like a gimmick" to him and is on hold; a second, more minimal version comes after this one is final.
 - **Six sizes only** (tokens in `src/styles/global.css`): label 13px, body `--step-0`, item title `--step-title`, heading `--step-h2`, and two fitted display sizes (hero name / email, and 04's slide titles). Capital labels all use `--track`.

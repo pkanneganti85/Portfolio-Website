@@ -1,31 +1,23 @@
 ---
+// PROTOTYPE, branch one-line. The previous design's components are still in src/components, unused here.
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import Experience from '../components/Experience.astro';
-import Projects from '../components/Projects.astro';
-import Beyond from '../components/Beyond.astro';
-import Skills from '../components/Skills.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+import Top from '../components/line/Top.astro';
+import Hero from '../components/line/Hero.astro';
+import Work from '../components/line/Work.astro';
+import Chart from '../components/line/Chart.astro';
+import Rest from '../components/line/Rest.astro';
+import '../styles/line.css';
 ---
 <Base>
-  <Nav />
+  <Top />
   <main id="main" tabindex="-1">
     <Hero />
-    <About />
-    <Experience />
-    <Projects />
-    <Beyond />
-    <Skills />
-    <Contact />
+    <Work />
+    <Chart />
+    <Rest><p>I'm from Clinton, New Jersey, and I'm working toward a B.S. in Artificial Intelligence at Purdue. The work I gravitate to is the data side of machine learning: the datasets, the evaluation, and the backend that ties it together.</p><p>Right now that means testing a healthcare chatbot's long-term memory for accuracy and building a tested backend endpoint for a Purdue housing platform. Before that I used process mining to help find duplicate invoices and shipped a React + Firebase ticketing tool for a nonprofit.</p></Rest>
   </main>
-  <Footer />
 </Base>
 
 <script>
-  import '../scripts/interactions';
-  import '../scripts/handoffs';
-  import '../scripts/bgvideo';
+  import '../scripts/line';
 </script>

@@ -1,0 +1,48 @@
+---
+// PLACEHOLDER: the rest of the page, laid out on the same grid so the line has somewhere to run. Not designed yet.
+import { Picture } from 'astro:assets';
+import { beyond, links, skills } from '../../data/content';
+import xc from '../../assets/img/xc-run.jpg';
+import track from '../../assets/img/track-stand.jpg';
+import half from '../../assets/img/half-marathon.jpg';
+const photos = { xc, track, half };
+---
+<div class="rest" data-rest>
+  <svg class="ln" data-seg="rest" aria-hidden="true"><path /><circle r="5" /></svg>
+  <section class="sec on-ivory" id="about" data-ground="ivory" aria-labelledby="about-title">
+    <div class="wrap g">
+      <h2 class="h a" id="about-title">About</h2>
+      <div class="bb copy"><slot /></div>
+    </div>
+    <ul class="wrap g runs" role="list">
+      {beyond.map((b) => <li><Picture src={photos[b.photo]} formats={['avif', 'webp']} widths={b.photo === 'track' ? [395] : [400, 600]} sizes="(max-width: 999px) 100vw, 400px" alt={b.alt} loading="lazy" decoding="async" /><h3 class="t">{b.title}</h3><p>{b.stats.map(([k, v]) => `${k}: ${v}`).join('. ')}</p></li>)}
+    </ul>
+    <dl class="wrap g tools">
+      {skills.map((g) => <><dt class="s a">{g.group}</dt><dd class="t bc">{g.items.join(', ')}</dd></>)}
+    </dl>
+  </section>
+  <section class="end on-black" id="contact" data-ground="black" aria-labelledby="mail">
+    <div class="wrap mail"><h2 class="d" id="mail"><a href={`mailto:${links.email}`}>{links.email}</a></h2></div>
+    <div class="finish" data-finish></div>
+    <div class="wrap g">
+      <p class="a">Open to Summer 2027 internships.</p>
+      <p class="bb lks"><a class="lk" href={links.resume} target="_blank" rel="noopener">Résumé</a><a class="lk" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a><a class="lk" href={links.github} target="_blank" rel="noopener">GitHub</a><a class="lk" href={links.kaggle} target="_blank" rel="noopener">Kaggle</a></p>
+    </div>
+  </section>
+</div>
+<style>
+  .rest { position: relative; }
+  .sec { padding-block: 9rem; }
+  .copy { display: grid; gap: 1rem; }
+  .runs { margin-top: 6rem; row-gap: 3rem; }
+  .runs li { grid-column: span 4; }
+  .runs :global(img) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .runs .t { margin: 1rem 0 0.25rem; }
+  .tools { margin-block: 6rem 0; row-gap: 1.5rem; align-items: baseline; }
+  .tools dd { margin: 0; }
+  .end { min-height: 80svh; display: flex; flex-direction: column; justify-content: flex-end; padding-block: 6rem 4rem; }
+  .mail { container-type: inline-size; }
+  .mail .d { font-size: 11.9cqw; line-height: 1.1; letter-spacing: -0.03em; }
+  .finish { height: 5rem; }
+  @media (max-width: 999px) { .sec { padding-block: 5rem; } .sec .wrap { row-gap: 1.5rem; } .runs { margin-top: 3.5rem; } .runs li { grid-column: 1 / -1; } .tools { row-gap: 0.5rem !important; margin-top: 3.5rem; } .end { min-height: 70svh; } }
+</style>

@@ -1,0 +1,30 @@
+/* The "one line" system. Everything on the page uses these and nothing else.
+   Type: --d (fitted to the page width), --h, --t, --b, --s. Grid: 12 columns, used as 4 / 5 / 3.
+   Colour: black, ivory, apricot. Gold belongs to the line only. Links: .lk only. */
+:root {
+  --black: #050505; --ivory: #f1e9dd; --apricot: #e4bfa2; --dark: #1a1512; --quiet: #6a5f55; --quiet-w: #aaa59c; --stroke: #b8832f;
+  --h: clamp(2.75rem, 1.9rem + 3.4vw, 4.5rem); --t: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem); --b: 1.0625rem; --s: 0.8125rem;
+  --gap: 24px;
+}
+/* short laptop screens: headings and titles step down so a whole block still fits */
+@media (min-width: 1000px) and (max-height: 820px) { :root { --h: 3.25rem; --t: 1.875rem; } }
+html { background: var(--black); }
+body { background: var(--ivory); color: var(--dark); font-size: var(--b); line-height: 1.55; }
+.progress { display: none; } /* gold is for the line */
+.wrap.g, .g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.a { grid-column: 1 / span 4; } .bb { grid-column: 5 / span 5; } .c { grid-column: 10 / span 3; } .bc { grid-column: 5 / -1; }
+.h { font-family: var(--font-serif); font-size: var(--h); font-weight: 500; line-height: 1; letter-spacing: -0.015em; color: inherit; }
+.t { font-family: var(--font-serif); font-size: var(--t); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; color: inherit; }
+.s { font-size: var(--s); font-weight: 500; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; }
+.d { font-family: var(--font-serif); font-weight: 400; line-height: 0.8; letter-spacing: -0.012em; white-space: nowrap; color: inherit; }
+.lk { display: inline-block; padding-block: 0.3rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; transition: text-underline-offset 200ms var(--ease-out); }
+.lk:hover { text-underline-offset: 0.45em; }
+.lks { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.on-black { background: var(--black); color: #edeae4; --quiet: var(--quiet-w); }
+.on-ivory { background: var(--ivory); color: var(--dark); }
+:focus-visible { outline-color: currentColor; }
+/* each block carries its own piece of the line; scripts/line.ts lays them out and draws them as one */
+.ln { position: absolute; left: 0; top: 0; z-index: 3; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; fill: none; stroke: var(--stroke); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ln path { visibility: hidden; }
+.ln circle { fill: var(--stroke); stroke: none; visibility: hidden; }
+@media (max-width: 999px) { .ln { stroke-width: 2; } .a, .bb, .c, .bc { grid-column: 1 / -1; } }
