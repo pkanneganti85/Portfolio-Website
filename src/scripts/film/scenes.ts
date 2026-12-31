@@ -1,5 +1,5 @@
 // The nine panels of the day, each built from brush strokes on a 1600x900 page.
-import { Builder, PAPER, W, H, ell, quad, drawStroke, type Pt, type Item } from './ink';
+import { Builder, PAPER, W, H, ell, quad, drawStroke, type Pt, type Item } from '../../lib/ink';
 
 export type Scene = { caption: string; typed?: boolean; alt: string; build: (b: Builder) => void };
 

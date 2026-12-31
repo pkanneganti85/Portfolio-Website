@@ -13,10 +13,8 @@ import Footer from '../components/Footer.astro';
 <Base>
   <Nav />
   <main id="main" tabindex="-1">
-    <div class="stack">
-      <Hero />
-      <About />
-    </div>
+    <Hero />
+    <About />
     <Experience />
     <Projects />
     <Beyond />
@@ -26,12 +24,8 @@ import Footer from '../components/Footer.astro';
   <Footer />
 </Base>
 
-<style>
-  /* Hero sticks only until About has fully covered it */
-  .stack { position: relative; }
-</style>
-
 <script>
   import '../scripts/interactions';
+  import '../scripts/handoffs';
   import '../scripts/bgvideo';
 </script>

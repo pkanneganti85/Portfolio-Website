@@ -2,16 +2,18 @@
 import Icon from './Icon.astro';
 import { links } from '../data/content';
 const items = [
-  { href: '#projects', label: 'Portfolio' },
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
+  { href: '#projects', label: 'Projects' },
 ];
 const menuItems = [...items, { href: '#contact', label: 'Contact' }];
 ---
 <header class="nav" data-nav>
   <div class="nav-inner">
     <a href="#top" class="mark" aria-label="Prabhav Kanneganti, back to top">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M13 8h14a12 12 0 0 1 0 24H13a12 12 0 0 1 0-24Zm0 8a4 4 0 0 0 0 8h14a4 4 0 0 0 0-8Z" /></g><g fill="none" stroke="#000" stroke-width="0.9"><rect x="3.7" y="10.7" width="32.6" height="18.6" rx="9.3" /><rect x="6.35" y="13.35" width="27.3" height="13.3" rx="6.65" /></g><path d="M25 24v8" stroke="#000" stroke-width="0.9" /></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M13 8h14a12 12 0 0 1 0 24H13a12 12 0 0 1 0-24Zm0 8a4 4 0 0 0 0 8h14a4 4 0 0 0 0-8Z" /></g><g fill="none" stroke="#000" stroke-width="0.9"><rect x="3.7" y="10.7" width="32.6" height="18.6" rx="9.3" /><rect x="6.35" y="13.35" width="27.3" height="13.3" rx="6.65" /></g><path d="M25 24v8" stroke="#000" stroke-width="0.9" />
+        {/* the runner: one lap of the middle lane is one trip down to the footer */}
+        <path d="M25 28H27A8 8 0 0 0 27 12H13A8 8 0 0 0 13 28H25" fill="none" data-lap /><circle class="runner" cx="25" cy="28" r="2.2" data-runner /></svg>
     </a>
     <nav aria-label="Primary" class="nav-links">
       <ul role="list">
@@ -69,6 +71,8 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
   .mark { display: grid; place-items: center; width: 44px; height: 44px; color: var(--text); transition: color var(--dur-2), transform 600ms var(--ease-out); }
   .mark svg { width: 34px; height: 34px; }
   .mark:hover { color: var(--gold); }
+  /* 3px gold dot with a black rim, so it reads against the white lanes */
+  .runner { fill: var(--gold); stroke: #000; stroke-width: 0.9; }
   .nav-links ul { display: flex; gap: 0.25rem; }
   .nav-links a, .pill {
     font-family: var(--font-serif); font-size: 1.02rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
@@ -123,14 +127,16 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
   const menu = document.querySelector<HTMLElement>('[data-menu]')!;
   let lastY = window.scrollY;
   let ticking = false;
+  const linksEls = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a'));
+  let home = false; // the logo's runner has finished the lap
 
   const onScroll = () => {
     const y = window.scrollY;
     nav.classList.toggle('is-scrolled', y > 24);
     const open = btn.getAttribute('aria-expanded') === 'true';
-    const hide = !open && y > 400 && y > lastY + 4 && !nav.contains(document.activeElement);
+    const hide = !open && !home && y > 400 && y > lastY + 4 && !nav.contains(document.activeElement);
     if (hide) nav.classList.add('is-hidden');
-    else if (y < lastY - 4 || y < 400) nav.classList.remove('is-hidden');
+    else if (home || y < lastY - 4 || y < 400) nav.classList.remove('is-hidden');
     lastY = y;
     ticking = false;
   };
@@ -157,7 +163,27 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
   });
   window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 
-  const linksEls = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a'));
+  // Track runner: scrolling down the page is one lap of the logo, closed exactly as the footer comes into view
+  // (the bar slides back in at that moment, so the finish is seen). Stays on the start line for reduced motion.
+  const lap = document.querySelector<SVGPathElement>('[data-lap]')!;
+  const runner = document.querySelector<SVGCircleElement>('[data-runner]')!;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const len = lap.getTotalLength();
+    const footer = document.querySelector('footer')!;
+    let queued = false;
+    const run = () => {
+      queued = false;
+      const left = footer.getBoundingClientRect().top - window.innerHeight, y = window.scrollY; // how far the footer still is
+      const p = left <= 0 ? 1 : Math.max(0, y / (y + left));
+      if (home !== p >= 1) { home = p >= 1; if (home) { nav.classList.remove('is-hidden'); linksEls.forEach((a) => { a.classList.remove('is-active'); a.removeAttribute('aria-current'); }); } }
+      const pt = lap.getPointAtLength(p * len);
+      runner.setAttribute('cx', pt.x.toFixed(2));
+      runner.setAttribute('cy', pt.y.toFixed(2));
+    };
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
+    run();
+  }
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
@@ -168,7 +194,7 @@ const menuItems = [...items, { href: '#contact', label: 'Contact' }];
       });
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['about', 'experience', 'projects'].forEach((id) => {
+  ['top', 'about', 'experience', 'projects', 'beyond', 'skills', 'contact'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) io.observe(el);
   });

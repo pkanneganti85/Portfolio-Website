@@ -1,40 +1,99 @@
 ---
-import SectionHead from './SectionHead.astro';
-import { skills } from '../data/content';
+// 05: the toolkit as an index. Pick a tool (hover, tap or keyboard) to see where it was used.
+// Tools without a recorded use in content/CONTENT.md stay plain text.
+import SectionLabel from './SectionLabel.astro';
+import { skills, usedIn } from '../data/content';
+const tools = skills.flatMap((g) => g.items).filter((t) => usedIn[t]);
+const start = tools[0];
 ---
 <section class="section skills" id="skills" aria-labelledby="skills-title">
-  <div class="s-bg" aria-hidden="true">
-    <video class="s-video" data-bgvideo="ash" poster="/video/ash-poster.jpg" muted loop playsinline preload="none" tabindex="-1"></video>
+  <div class="wrap s-in">
+    <div class="s-head" data-depth="0.08"><SectionLabel num="05" label="Toolkit" />
+    <h2 id="skills-title">What I work with</h2></div>
+    <div class="s-index" data-index>
+      <dl class="s-groups">
+        {skills.map((g, i) => (
+          <div class="s-row" data-reveal="fast" style={`--d:${i}`}>
+            <dt>{g.group}</dt>
+            <dd>
+              <ul role="list">{g.items.map((s) => (
+                <li>{usedIn[s] ? <button type="button" data-tool={s} aria-pressed={s === start ? 'true' : 'false'}><span>{s}</span></button> : s}</li>
+              ))}</ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {/* every answer shares one grid cell, so the section never changes height */}
+      <div class="s-used" data-reveal="fast" style={`--d:${skills.length}`} aria-live="polite">
+        {tools.map((t) => (
+          <div class:list={['use', { 'is-on': t === start }]} data-use={t}>
+            <p class="u-label">Used in<span class="sr-only">: {t}</span></p>
+            <ul role="list">{usedIn[t].map((u) => <li><b>{u.where}</b><span>{u.what}</span></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
-  <div class="wrap">
-    <SectionHead num="05" word="Toolkit" label="Skills" id="skills-title" align="right">What I <span class="serif accent">work with</span></SectionHead>
-    <dl class="s-groups">
-      {skills.map((g, i) => (
-        <div class="s-row" data-reveal="fast" style={`--d:${i}`}>
-          <dt>{g.group}</dt>
-          <dd>
-            <ul role="list">{g.items.map((s) => <li>{s}</li>)}</ul>
-          </dd>
-        </div>
-      ))}
-    </dl>
-  </div>
+  {/* without JavaScript every answer is listed */}
+  <noscript><style is:inline>.s-used .use { grid-area: auto; visibility: visible; opacity: 1; } .s-used .u-label .sr-only { position: static; width: auto; height: auto; clip: auto; }</style></noscript>
 </section>
 
 <style>
-  .skills { padding-block: clamp(6rem, 11vw, 9rem); overflow: hidden; isolation: isolate; }
-  .s-bg { position: absolute; inset: 0; z-index: -1; }
-  .s-video { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
-  .s-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#000 0%, rgba(0,0,0,.2) 30%, rgba(0,0,0,.2) 70%, #000 100%), linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,0) 55%); }
-  .s-groups { display: grid; max-width: 64rem; margin-left: auto; }
-  .s-row { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--line-strong); align-items: baseline; }
-  .s-row dt { font-size: 0.9rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
-  .s-row ul { display: flex; flex-wrap: wrap; gap: 0.2rem 0; }
-  .s-row li {
-    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem); line-height: 1.2; color: var(--text); text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9);
-    transition: color var(--dur-2);
+  .skills {
+    --graphite: #1c1d1f; --silver: #c9cbce;
+    --label: var(--silver); --label-num: #fff;
+    overflow: hidden; isolation: isolate; z-index: 0; background: var(--graphite); color: var(--silver);
+    padding: calc(8vw + clamp(56px, 6vw, 88px)) 0 clamp(72px, 7vw, 104px); /* 8vw: the bend of the track above */
   }
-  .s-row li:not(:last-child)::after { content: '/'; margin: 0 0.55em; color: var(--gold); opacity: 0.55; font-weight: 400; }
-  .s-row li:hover { color: var(--gold); }
-  @media (max-width: 640px) { .s-row { grid-template-columns: 1fr; gap: 0.5rem; } }
+  .skills :global(:focus-visible) { outline-color: #fff; }
+  .s-in { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); gap: 2.5rem 4rem; align-items: start; }
+  .skills h2 { margin-top: 1.5rem; color: #eceded; font-size: var(--step-h2); line-height: 1; }
+  .s-row, .use { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.35rem 1.5rem; align-items: baseline; }
+  .s-row { padding: 0.65rem 0; border-top: 1px solid rgba(201, 203, 206, 0.26); }
+  .s-row dt, .u-label { font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--silver); }
+  .s-row dd { margin: 0; overflow: hidden; }
+  /* each slash belongs to the word after it; at the start of a line it falls outside the box, so no line begins or ends with one */
+  .s-row ul { display: flex; flex-wrap: wrap; margin-left: -1.4em; font-family: var(--font-serif); font-size: 1.75rem; line-height: 44px; }
+  .s-row li { display: flex; color: #e4e5e7; }
+  .s-row li::before { content: '/'; content: '/' / ''; width: 1.4em; text-align: center; color: var(--silver); opacity: 0.5; }
+  .s-row button { padding: 0; min-height: 44px; font: inherit; color: inherit; line-height: inherit; }
+  .s-row button:focus-visible { outline-offset: -3px; }
+  .s-row button span {
+    padding-bottom: 0.08em;
+    background: linear-gradient(#fff, #fff) 0 100% / 0 1px no-repeat, linear-gradient(rgba(201, 203, 206, 0.4), rgba(201, 203, 206, 0.4)) 0 100% / 100% 1px no-repeat;
+    transition: background-size var(--dur-2) var(--ease-out), color var(--dur-2);
+  }
+  .s-row button:hover span, .s-row button[aria-pressed='true'] span { color: #fff; background-size: 100% 1px, 100% 1px; }
+
+  .s-used { display: grid; border-block: 1px solid rgba(201, 203, 206, 0.26); }
+  .use { grid-area: 1 / 1; align-content: start; padding: 1.25rem 0; visibility: hidden; opacity: 0; transition: opacity 250ms var(--ease-out), visibility 0s 250ms; }
+  .use.is-on { visibility: visible; opacity: 1; transition: opacity 250ms var(--ease-out); }
+  .use ul { display: grid; gap: 0.75rem; }
+  .use li { display: grid; line-height: 1.5; }
+  .use b { font-weight: 500; color: #fff; }
+  @media (max-width: 1100px) {
+    .s-in { grid-template-columns: minmax(0, 1fr); }
+    .s-row, .use { grid-template-columns: minmax(0, 1fr); }
+    .s-row { padding: 0.9rem 0 0.5rem; }
+    .s-row ul { margin-left: -1.2em; }
+    .s-row li::before { width: 1.2em; }
+  }
 </style>
+
+<script>
+  const index = document.querySelector<HTMLElement>('[data-index]');
+  if (index) {
+    const buttons = [...index.querySelectorAll<HTMLButtonElement>('[data-tool]')];
+    const uses = [...index.querySelectorAll<HTMLElement>('[data-use]')];
+    const pick = (tool: string) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === tool)));
+      uses.forEach((u) => u.classList.toggle('is-on', u.dataset.use === tool));
+    };
+    buttons.forEach((b) => {
+      const go = () => pick(b.dataset.tool!);
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') go(); });
+      b.addEventListener('focus', go);
+      b.addEventListener('click', go);
+    });
+  }
+</script>

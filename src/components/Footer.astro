@@ -6,11 +6,11 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="f-stage">
     <video class="f-video" data-bgvideo="laser" poster="/video/laser-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    <figure class="f-quote">
+    <figure class="f-quote" data-depth="0.25">
       <blockquote>
-        <p><span class="q-mark" aria-hidden="true">“</span>Shoot for the stars, so if you fall, you land on a cloud<span class="q-mark" aria-hidden="true">”</span></p>
+        <p><span class="q-mark" aria-hidden="true">“</span>Always felt like my vision been bigger than the bigger picture.<span class="q-mark" aria-hidden="true">”</span></p>
       </blockquote>
-      <figcaption>Kanye West</figcaption>
+      <figcaption>Drake</figcaption>
     </figure>
   </div>
   <div class="wrap f-row">
@@ -56,7 +56,7 @@ const year = new Date().getFullYear();
   }
   .q-mark { color: var(--gold); }
   .f-quote figcaption {
-    margin-top: 1.4rem; font-size: 0.74rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase;
+    margin-top: 1.4rem; font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--champagne);
   }
   .f-quote figcaption::before { content: ''; display: inline-block; width: 2.2rem; height: 1px; margin-right: 0.9rem; vertical-align: middle; background: var(--gold); }
@@ -65,7 +65,7 @@ const year = new Date().getFullYear();
     position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
     gap: 0.5rem 1rem; padding: 1.2rem 0 1.6rem; color: var(--muted); font-size: 0.88rem;
   }
-  .f-name { font-family: var(--font-display); font-size: 1.05rem; color: var(--text); letter-spacing: 0.01em; }
+  .f-name { font-size: 0.95rem; color: var(--text); letter-spacing: 0.01em; }
   .f-name span { margin-left: 0.6rem; font-family: var(--font-sans); font-size: 0.78rem; color: var(--dim); letter-spacing: 0.06em; }
   .f-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.2rem; }
   .f-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }

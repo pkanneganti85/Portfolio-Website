@@ -1,43 +1,70 @@
 ---
-import SectionHead from './SectionHead.astro';
+// The paper-and-ink section: the ink film's world, drawn with the film's own brush code (src/lib/ink.ts).
+import SectionLabel from './SectionLabel.astro';
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import award from '../assets/img/hackmcstx-award.jpg';
-import boxplot from '../assets/img/vg-critic-boxplot.png';
-import certificate from '../assets/img/inspirit-certificate.jpg';
+import TierChart from './TierChart.astro';
+import site from '../assets/img/planet-protector.jpg';
+import slide from '../assets/img/unbiased-llms-results.png';
 import { projects } from '../data/content';
-const covers = { award, boxplot, certificate } as const;
+import { dryEdge, framePath, swash, wobPath } from '../lib/ink';
+const covers = { site, slide } as const;
+
+const edge = dryEdge(31);
+const stroke = swash(47, 1000, 170);
+const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
 ---
 <section class="section projects" id="projects" aria-labelledby="proj-title">
+  <svg class="edge edge-top" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path id="dry-edge" d={edge} /></svg>
+  <svg class="edge edge-bot" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><use href="#dry-edge" /></svg>
+  <svg class="handoff" data-handoff="lane" aria-hidden="true">
+    <defs><linearGradient id="ink-to-gold" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#121212" /><stop offset="0.25" stop-color="#c9a94e" /><stop offset="0.5" stop-color="#c9a94e" /><stop offset="1" stop-color="#c9a94e" stop-opacity="0" /></linearGradient></defs>
+    <path stroke="url(#ink-to-gold)" stroke-width="2.4" /><path stroke="#121212" stroke-width="1.5" /><path stroke="#121212" stroke-width="1.2" />
+  </svg>
+  <p class="ghost" aria-hidden="true" data-word="Work" data-depth="0.9"></p>
   <div class="wrap">
-    <SectionHead num="03" word="Projects" label="Selected work" id="proj-title" align="right">Selected <span class="serif accent">projects</span></SectionHead>
+    <header class="p-head">
+      <SectionLabel num="03" label="Projects" />
+      <div class="p-title" data-reveal="paint">
+        <svg viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true">
+          <mask id="paint" maskUnits="userSpaceOnUse" x="0" y="-20" width="1000" height="210"><path class="paint" d="M0 92 L330 78 L690 88 L1000 74" pathLength="1" /></mask>
+          <g mask="url(#paint)"><path d={stroke} /></g>
+        </svg>
+        <h2 id="proj-title">Selected work</h2>
+      </div>
+    </header>
 
     <ol class="works" role="list">
       {projects.map((p, i) => (
         <li class={`work ${i % 2 ? 'work-flip' : ''} card`}>
+          {i > 0 && <svg class="divider" viewBox="0 0 120 12" aria-hidden="true"><path d={wobPath(60 + i * 7, [[3, 6], [60, 5], [117, 7]], 2, 6)} /></svg>}
           <article class="card-inner">
             <div class="media">
-              <span class="w-num" aria-hidden="true">0{i + 1}</span>
+              <span class="w-num" aria-hidden="true" data-depth="-0.16">0{i + 1}</span>
+              {p.image === 'chart' ? <TierChart report={p.links[0].href} /> : (
               <figure class={`cover cover-${p.image}`} data-reveal>
-                <Picture src={covers[p.image]} formats={['avif', 'webp']} widths={[480, 720, 960, 1200]} sizes="(max-width: 760px) 92vw, 560px" alt={p.imageAlt} loading="lazy" decoding="async" />
+                <Picture src={covers[p.image]} formats={['avif', 'webp']} widths={[480, 720, 960, 1200]} sizes="(max-width: 760px) 92vw, 560px" alt={p.imageAlt ?? ''} loading="lazy" decoding="async" />
+                <svg class="ink-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d={framePath(80 + i * 11, 400, 300)} /></svg>
                 {p.badge && <span class="badge">{p.badge}</span>}
               </figure>
+              )}
             </div>
-            <div class="body" data-reveal style="--d:1">
+            <div class="body" data-reveal style="--d:1" data-depth="0.1">
               <p class="meta"><span>{p.context}</span><span class="dotsep" aria-hidden="true">·</span><span>{p.date}</span></p>
-              <h3 class="title">{p.title}</h3>
+              <h3 class="title"><a class="ink-u" data-peek-for href={p.links[0].href} target="_blank" rel="noopener">{p.title}<span class="sr-only"> ({p.links[0].label}, opens in a new tab)</span><svg viewBox="0 0 200 9" preserveAspectRatio="none" aria-hidden="true"><path d={underline} /></svg></a></h3>
               <p class="summary">{p.summary}</p>
               {p.facts && (
                 <ul class="facts" role="list" aria-label="Key findings">
                   {p.facts.map((f) => <li>{f}</li>)}
                 </ul>
               )}
-              <p class="chips" aria-label="Tools and topics">{p.tags.join(' · ')}</p>
+              <p class="mine"><b>My part</b>{p.mine}</p>
+              <p class="chips" aria-label="Tools and topics">{p.tags.map((t) => t.replaceAll(' ', '\u00a0')).join('\u00a0· ')}</p>
               {p.links.length > 0 && (
                 <div class="links">
                   {p.links.map((l) => (
-                    <a href={l.href} target="_blank" rel="noopener" class="plink link-u">
-                      {l.label}<span class="sr-only"> for {p.title} (opens in a new tab)</span> <Icon name="arrow" />
+                    <a href={l.href} target="_blank" rel="noopener" class="plink">
+                      <span class="ink-u">{l.label}<svg viewBox="0 0 200 9" preserveAspectRatio="none" aria-hidden="true"><path d={underline} /></svg></span><span class="sr-only"> for {p.title} (opens in a new tab)</span> <Icon name="arrow" />
                     </a>
                   ))}
                 </div>
@@ -48,59 +75,181 @@ const covers = { award, boxplot, certificate } as const;
       ))}
     </ol>
   </div>
+  <div class="peek" data-peek aria-hidden="true" hidden>
+    <div class="peek-in"><div class="peek-pic" data-peek-pic></div><svg class="ink-frame" viewBox="0 0 400 300" preserveAspectRatio="none"><path d={framePath(140, 400, 300)} /></svg></div>
+  </div>
 </section>
 
 <style>
-  /* editorial list: one project per spread, image and text alternating sides, the title crossing the image edge like the hero names */
-  .works { display: grid; gap: clamp(5rem, 11vw, 9rem); }
-  .card-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 0 clamp(2rem, 5vw, 5rem); align-items: center; }
+  .projects {
+    --paper: #efebe0; --ink-c: #121212; --pgold: #8a6d2f; --pmuted: #5c574e; --pbody: #3a362f;
+    --label: var(--pmuted); --label-num: var(--ink-c);
+    z-index: 2; background: var(--paper); color: var(--pbody); isolation: isolate;
+  }
+  /* paper grain */
+  .projects::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('/grain.png') 0 0 / 128px; opacity: 0.04; pointer-events: none; }
+  .projects :global(:focus-visible) { outline-color: var(--ink-c); }
+  .edge { position: absolute; left: 0; width: max(100%, 1000px); max-width: none; height: 56px; fill: #ebe7dc; /* paper with the grain averaged in, so there is no seam */ pointer-events: none; }
+  .edge-top { bottom: calc(100% - 1px); }
+  .edge-bot { top: calc(100% - 1px); rotate: 180deg; }
+  /* faint print on the paper; drawn from an attribute so it is not read or contrast-checked as text */
+  .ghost { position: absolute; right: var(--gutter); top: 0.12em; z-index: -1; font-family: var(--font-serif); font-size: clamp(9rem, 30vw, 27rem); line-height: 0.8; text-transform: uppercase; letter-spacing: -0.02em; color: rgba(18, 18, 18, 0.035); pointer-events: none; }
+  .ghost::before { content: attr(data-word); }
+
+  /* the title is lettered in paper on one dry-brush stroke of ink */
+  .p-head { margin-bottom: 6rem; }
+  .p-title { position: relative; width: fit-content; margin: 1.5rem 0 0 -0.75rem; padding: 0.8rem 7rem 1.2rem 2rem; }
+  .p-title svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--ink-c); }
+  .paint { fill: none; stroke: #fff; stroke-width: 230; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .p-title h2 { position: relative; color: var(--paper); font-size: var(--step-h2); line-height: 1; font-weight: 500; white-space: nowrap; }
+  :global(.js-motion) .p-title { opacity: 1; transform: none; }
+  :global(.js-motion) .paint { stroke-dashoffset: 1; transition: stroke-dashoffset 900ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+  :global(.js-motion) .p-title.is-in .paint { stroke-dashoffset: 0; }
+
+  .divider { width: 120px; height: 12px; margin: 6rem auto; overflow: visible; fill: none; stroke: var(--ink-c); stroke-width: 2.4; stroke-linecap: round; }
+
+  /* hand-drawn underline: draws in on hover or focus, erases on the way out */
+  .ink-u { position: relative; display: inline-block; }
+  .ink-u svg { position: absolute; left: 0; bottom: -0.16em; width: 100%; height: 9px; max-width: none; overflow: visible; fill: none; stroke: var(--ink-c); stroke-width: 2.2; stroke-linecap: round; clip-path: inset(-6px 100% -6px 0); transition: clip-path 350ms var(--ease-out); }
+  .ink-u path { vector-effect: non-scaling-stroke; }
+  .ink-u:hover svg, .ink-u:focus-visible svg, .plink:hover .ink-u svg, .plink:focus-visible .ink-u svg { clip-path: inset(-6px -4px -6px -4px); }
+
+  /* one project per spread, image and text alternating sides */
+  .card-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 0 4rem; align-items: center; }
   .work-flip .card-inner { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
   .work-flip .media { order: 2; }
   .work-flip .body { order: 1; }
 
-  .media { display: grid; gap: 0.9rem; }
-  .cover { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #0c0c0c; }
-  .cover::after {
-    content: ''; position: absolute; inset: 0.7rem; border: 1px solid rgba(198, 161, 91, 0.32); pointer-events: none; z-index: 1;
-    transition: border-color 600ms var(--ease-out), inset 600ms var(--ease-out);
-  }
-  .cover :global(img) {
-    width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(0.8) contrast(1.06);
-    transition: transform 1.1s var(--ease-out), filter 800ms var(--ease-out);
-  }
-  .cover-boxplot :global(img), .cover-certificate :global(img) { object-fit: contain; padding: 1.8rem; }
-  .card-inner:hover .cover :global(img), .card-inner:focus-within .cover :global(img), .card.in-view .cover :global(img) { filter: none; }
-  .card-inner:hover .cover :global(img) { transform: scale(1.03); }
-  .card-inner:hover .cover::after, .card-inner:focus-within .cover::after, .card.in-view .cover::after { border-color: rgba(198, 161, 91, 0.8); inset: 0.5rem; }
-  .badge {
-    position: absolute; left: 1.4rem; bottom: 1.4rem; z-index: 2; padding: 0.45rem 0.8rem; border-radius: 999px;
-    background: var(--gold); color: var(--ink); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
-  }
-  /* index sits above the image, on its outer edge, the same for every project */
-  .w-num { display: block; font-size: clamp(3.6rem, 7vw, 6.4rem); line-height: 0.8; color: var(--gold); font-weight: 400; margin-left: -0.04em; }
+  .media { display: grid; gap: 1rem; }
+  .cover { position: relative; margin: 0; aspect-ratio: 4 / 3; }
+  .cover :global(picture) { position: absolute; inset: 3px; overflow: hidden; }
+  .cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .cover-site :global(img) { object-position: 50% 0; }
+  .cover-slide { aspect-ratio: 16 / 9; }
+  .ink-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink-c); stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
+  .ink-frame path { vector-effect: non-scaling-stroke; }
+  .badge { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; padding: 0.5rem 1rem; background: var(--ink-c); color: var(--paper); font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+  .w-num { display: block; font-family: var(--font-serif); font-size: clamp(3.6rem, 7vw, 6.4rem); line-height: 0.8; color: var(--pgold); font-weight: 400; margin-left: -0.04em; }
   .work-flip .w-num { text-align: right; margin: 0 -0.04em 0 0; }
 
-  .body { display: grid; gap: 0.9rem; align-content: center; }
-  .meta { display: flex; flex-wrap: wrap; gap: 0.1rem 0.45rem; font-size: 0.86rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--dim); }
-  .title {
-    font-weight: 400; font-size: clamp(2.3rem, 1.4rem + 2.8vw, 4rem); line-height: 0.98; letter-spacing: -0.01em; text-wrap: balance;
-  }
-  .summary { color: var(--muted); max-width: 46ch; line-height: 1.55; }
-  .facts { display: grid; gap: 0.45rem; max-width: 46ch; }
-  .facts li { position: relative; padding-left: 1.3rem; line-height: 1.5; color: var(--text); }
-  .facts li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 0.7rem; height: 1px; background: var(--gold); }
-  .chips { font-size: 0.86rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--champagne); }
-  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 0.3rem; }
-  .plink { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-size: 1.05rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--text); }
-  .plink :global(svg) { width: 1rem; height: 1rem; color: var(--gold); transition: transform var(--dur-2) var(--ease-out); }
-  .plink:hover { color: var(--gold); }
-  .plink:hover :global(svg) { transform: translate(2px, -2px); }
+  .body { display: grid; gap: 1rem; align-content: center; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0 0.5rem; font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--pmuted); }
+  .title { color: var(--ink-c); font-weight: 500; font-size: var(--step-title); line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+  .summary { max-width: 52ch; }
+  .mine { max-width: 52ch; color: var(--ink-c); }
+  .mine b { display: block; font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pmuted); }
+  .facts { display: grid; gap: 0.5rem; max-width: 52ch; }
+  .facts li { position: relative; padding-left: 1.5rem; }
+  .facts li::before { content: ''; position: absolute; left: 0; top: 0.78em; width: 0.7rem; height: 1.5px; background: var(--pgold); }
+  .chips { font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--pmuted); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .plink { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-family: var(--font-label); color: var(--ink-c); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+  .plink .ink-u svg { bottom: -0.5em; }
+  .plink > :global(svg) { width: 1rem; height: 1rem; transition: transform var(--dur-2) var(--ease-out); }
+  .plink:hover > :global(svg) { transform: translate(2px, -2px); }
 
+  /* title hover preview: one element, reused; mouse only (see the script) */
+  .peek { position: fixed; left: 0; top: 0; z-index: 5; width: 264px; pointer-events: none; will-change: transform; }
+  .peek[hidden] { display: none; }
+  .peek-in { position: relative; aspect-ratio: 4 / 3; background: var(--paper); opacity: 0; transform: scale(0.9); transition: opacity 200ms, transform 200ms var(--ease-out); }
+  .peek.is-on .peek-in { opacity: 1; transform: none; }
+  .peek-pic { position: absolute; inset: 3px; display: grid; place-items: center; overflow: hidden; }
+  .peek-pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .peek-pic :global(svg) { width: 92%; height: 92%; fill: none; stroke: var(--ink-c); stroke-width: 2; stroke-linecap: round; }
+  .peek-pic :global(.hi) { stroke: var(--pgold); }
+  .peek-pic :global(.fill) { fill: rgba(18, 18, 18, 0.07); }
+  .peek-pic :global(.hi .fill) { fill: rgba(138, 109, 47, 0.24); }
+
+  @media (max-width: 480px) { .badge { padding-inline: 0.75rem; letter-spacing: 0.04em; } }
   @media (max-width: 860px) {
-    .meta { flex-direction: column; gap: 0.15rem; }
+    .p-head { margin-bottom: 4rem; }
+    .p-title { padding: 0.7rem 4rem 1rem 1.4rem; }
+    .divider { margin-block: 4rem; }
+    .meta { flex-direction: column; gap: 0.25rem; }
     .meta .dotsep { display: none; }
-    .card-inner, .work-flip .card-inner { grid-template-columns: 1fr; gap: 1.4rem; }
+    .card-inner, .work-flip .card-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     .work-flip .media, .work-flip .body { order: 0; }
     .w-num, .work-flip .w-num { text-align: left; margin: 0; font-size: 3.4rem; }
   }
 </style>
+
+<script>
+  // Hovering a project title shows that project's picture near the cursor. Mouse only; phones never build it.
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const peek = document.querySelector<HTMLElement>('[data-peek]');
+  if (peek && fine.matches) {
+    const pic = peek.querySelector<HTMLElement>('[data-peek-pic]')!;
+    const section = document.getElementById('projects')!;
+    const W = 264, H = 198, OFF = 24;
+    const pics = new Map<HTMLElement, Element>();
+    let raf = 0, on = false, x = 0, y = 0, tx = 0, ty = 0;
+
+    // build and decode every picture once the section is close, so the first hover is instant
+    const load = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      load.disconnect();
+      section.querySelectorAll<HTMLElement>('[data-peek-for]').forEach((a) => {
+        const card = a.closest('.card-inner')!;
+        const img = card.querySelector<HTMLImageElement>('.cover img');
+        if (img) {
+          const copy = new Image();
+          const take = () => { copy.src = img.currentSrc || img.src; copy.decode().catch(() => {}); };
+          copy.alt = '';
+          img.loading = 'eager';
+          if (img.complete && img.currentSrc) take(); else img.addEventListener('load', take, { once: true });
+          pics.set(a, copy);
+        } else { // the chart: copy its marks, without the axes, labels or focus stops
+          const svg = card.querySelector('.tc-plot svg')!.cloneNode(true) as SVGElement;
+          svg.querySelectorAll('.axes, .note, .hit').forEach((n) => n.remove());
+          svg.querySelectorAll('.tier').forEach((n) => { n.removeAttribute('tabindex'); n.removeAttribute('role'); n.removeAttribute('aria-label'); });
+          svg.querySelectorAll<SVGElement>('.bx, .wh, .med').forEach((n) => { n.style.transform = 'none'; n.style.opacity = '1'; n.style.transition = 'none'; }); // always the finished chart
+          svg.setAttribute('viewBox', '30 44 440 276');
+          pics.set(a, svg);
+        }
+      });
+    }, { rootMargin: '60% 0px' });
+    load.observe(section);
+
+    const aim = (cx: number, cy: number) => {
+      tx = cx + OFF + W > window.innerWidth - 8 ? cx - OFF - W : cx + OFF;
+      ty = Math.min(cy + OFF, window.innerHeight - H - 8);
+    };
+    const place = (tilt: number) => { peek.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`; };
+    const step = () => {
+      const vx = (tx - x) * 0.12;
+      x += vx;
+      y += (ty - y) * 0.12;
+      place(Math.max(-3, Math.min(3, vx * 0.35)));
+      raf = on || Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
+    };
+    const hide = () => {
+      on = false;
+      peek.classList.remove('is-on');
+      window.setTimeout(() => { if (!on) { peek.hidden = true; cancelAnimationFrame(raf); raf = 0; } }, 220);
+    };
+    section.querySelectorAll<HTMLElement>('[data-peek-for]').forEach((a) => {
+      a.addEventListener('pointerenter', (e) => {
+        const p = pics.get(a);
+        if (!p || e.pointerType !== 'mouse') return;
+        pic.replaceChildren(p);
+        const fresh = peek.hidden;
+        on = true;
+        peek.hidden = false;
+        if (calm.matches) { // no following: it simply sits beside the title
+          const r = a.getBoundingClientRect();
+          aim(r.right, r.top - OFF);
+          x = tx; y = ty; place(0);
+        } else {
+          aim(e.clientX, e.clientY);
+          if (fresh) { x = tx; y = ty; }
+          if (!raf) raf = requestAnimationFrame(step);
+        }
+        void peek.offsetWidth; // start the fade from the hidden state
+        peek.classList.add('is-on');
+      });
+      a.addEventListener('pointermove', (e) => { if (on && !calm.matches) aim(e.clientX, e.clientY); });
+      a.addEventListener('pointerleave', hide);
+    });
+  }
+</script>

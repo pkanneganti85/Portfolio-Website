@@ -1,6 +1,6 @@
 // "A day in college, in ink": full-screen player for the nine-panel brush animation.
 import markerUrl from '@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2?url';
-import { W, H, PAPER, FONT, drawStroke, drawText, drawTextBg, type Item, type Stroke } from './ink';
+import { W, H, PAPER, FONT, drawStroke, drawText, drawTextBg, type Item, type Stroke } from '../../lib/ink';
 import { scenes, buildScene } from './scenes';
 import { Sound, BEAT } from './audio';
 

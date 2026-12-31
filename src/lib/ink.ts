@@ -353,3 +353,60 @@ export class Builder {
     return this.items;
   }
 }
+
+// ---------- SVG output: the same strokes for the page itself (runs at build time) ----------
+const f1 = (n: number) => String(Math.round(n * 10) / 10);
+
+/** Polyline -> SVG path data. */
+export const toPath = (pts: Pt[], close = false) => 'M' + pts.map((p) => `${f1(p[0])} ${f1(p[1])}`).join('L') + (close ? 'Z' : '');
+
+/** One wobbly hand-drawn line through `pts`. */
+export const wobPath = (seed: number, pts: Pt[], amp = 1.4, step = 14) => toPath(wob(rng(seed), pts, amp, step));
+
+/** A hand-drawn frame just inside a w x h box: two overlapping L strokes, like the film's rect(). */
+export function framePath(seed: number, w: number, h: number, inset = 3, amp = 1.4) {
+  const r = rng(seed), a = inset, x = w - inset, y = h - inset;
+  return toPath(wob(r, [[a - 1, a], [x + 1, a + 0.6], [x, y + 1]], amp, 14)) + toPath(wob(r, [[x + 1, y], [a - 1, y - 0.6], [a, a - 1]], amp, 14));
+}
+
+/** One wide dry-brush swash filling a w x h box: tapered bristles, wet at the start, streaky and dry at the tail. */
+export function swash(seed: number, w: number, h: number, n = 46): string {
+  const r = rng(seed), gap = h / n, bow = (x: number) => Math.sin((x / w) * Math.PI * 1.15 + 0.4) * h * 0.05;
+  let d = '';
+  const streak = (x0: number, x1: number, y: number, t: number) => {
+    const L = x1 - x0, tip = Math.min(26, L * 0.3), m = x0 + L / 2;
+    const p = (x: number, o: number): Pt => [x, y + bow(x) + o];
+    d += toPath([p(x0, 0), p(x0 + tip, -t), p(x0 + L / 4, -t), p(m, -t), p(x0 + L * 0.75, -t), p(x1 - tip * 1.6, -t * 0.8), p(x1, 0), p(x1 - tip * 1.6, t * 0.8), p(x0 + L * 0.75, t), p(m, t), p(x0 + L / 4, t), p(x0 + tip, t)], true);
+  };
+  for (let i = 0; i < n; i++) {
+    const side = Math.abs(i / (n - 1) - 0.5) * 2; // 0 in the middle of the brush, 1 at its sides
+    const y = gap * (i + 0.5) + (r() - 0.5) * gap * 0.5, t = gap * (0.62 + r() * 0.4);
+    const wet = w * (0.85 + r() * 0.08 - side * side * r() * 0.08), end = w * (0.9 + r() * 0.12 - side * r() * 0.08);
+    streak(r() * w * 0.02 + side * side * w * 0.01, wet, y, t);
+    for (let x = wet + 4 + r() * 22; x < end; x += 10 + r() * 34) { // what is left on the brush skips along the paper
+      const L = Math.min(end - x, 18 + r() * 80);
+      if (L > 8 && r() > side * 0.4) streak(x, x + L, y, t * (0.35 + r() * 0.4));
+      x += L;
+    }
+  }
+  return d;
+}
+
+/** Dry-brush edge: a filled strip whose top breaks up into bristle streaks. y = h is solid, y = 0 is bare. */
+export function dryEdge(seed: number, w = 1440, h = 56): string {
+  const r = rng(seed);
+  const top: Pt[] = [];
+  let y = h * 0.62;
+  for (let x = 0; x <= w; x += 12 + r() * 26) {
+    y = clamp(y + (r() - 0.5) * 11, h * 0.46, h * 0.82);
+    top.push([x, y]);
+  }
+  let d = toPath([[0, h + 1], [0, h * 0.62], ...top, [w, h * 0.62], [w, h + 1]], true);
+  // loose bristles dragged along the edge, thinner and sparser the further out they are
+  for (let i = 0; i < 95; i++) {
+    const k = Math.pow(r(), 1.5);
+    const by = h * 0.72 - k * h * 0.68, L = (60 + r() * 330) * (1 - k * 0.6), x0 = r() * (w + 100) - 100, t = 0.5 + (1 - k) * r() * 2.6, s = (r() - 0.5) * 5;
+    d += toPath([[x0, by], [x0 + L * 0.5, by + s * 0.4 - t * 0.5], [x0 + L, by + s], [x0 + L * 0.55, by + s * 0.5 + t]], true);
+  }
+  return d;
+}

@@ -1,49 +1,63 @@
 ---
 import { Picture } from 'astro:assets';
-import beach from '../assets/img/beach.jpg';
-import aiml from '../assets/img/ai-ml.png';
+import me from '../assets/img/me.jpg'; // to swap the portrait, replace this one file (4:5, head and shoulders)
 import Icon from './Icon.astro';
+import { framePath, wobPath } from '../lib/ink';
+import { data, logY } from '../lib/tiers';
+import { links } from '../data/content';
+// the Projects chart in miniature: just the boxes, on the same log scale
+const my = logY(112, 14, 0.2, 7);
+const mini = data.tiers.map((t, i) => {
+  const x = 22 + i * 39, a = x - 13, b = x + 13, q1 = my(t.q1), q3 = my(t.q3), m = my(t.median);
+  return { box: wobPath(400 + i, [[a, m], [a, q3], [b, q3], [b, q1], [a, q1], [a, m]], 0.6, 8), med: wobPath(420 + i, [[a, m], [b, m]], 0.4, 8) };
+});
 ---
 <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
   <div class="frame">
     <h1 id="hero-title" class="name">
-      <span class="w w1"><span class="in">Prabhav</span></span>
-      <span class="w w2"><span class="in">Kanneganti</span></span>
+      <span class="w w1" data-layer="0.4"><span class="in">Prabhav</span></span>
+      <span class="w w2" data-layer="0.2"><span class="in">Kanneganti</span></span>
     </h1>
 
-    <figure class="photo" data-hero-img>
+    <figure class="photo" data-layer="0.55">
       <Picture
-        src={beach}
+        src={me}
         formats={['avif', 'webp']}
-        widths={[480, 720, 960, 1280]}
+        widths={[320, 480, 642]}
         sizes="(max-width: 760px) 52vw, 26vw"
-        alt="Prabhav standing on a beach, looking out over the water, with waves and a wide blue sky behind him"
+        alt="Prabhav Kanneganti in a black suit and white shirt against a grey studio backdrop"
         loading="eager"
         fetchpriority="high"
         decoding="async"
       />
     </figure>
 
-    <div class="tile tile-play" data-hero-img>
+    <div class="tile tile-play" data-layer="0.28">
       <button type="button" class="play" data-film-open aria-haspopup="dialog" aria-controls="film">
         <span class="sr-only">Play: a day in college, drawn in ink (31 seconds, with sound)</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.8l-10-6.4C8.9 4.3 8 4.8 8 5.6Z" /></svg>
+        <canvas data-still aria-hidden="true"></canvas>
+        <svg class="play-frame" viewBox="0 0 160 154" preserveAspectRatio="none" aria-hidden="true"><path d={framePath(9, 160, 154, 2.5, 1.3)} /></svg>
+        <svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27.25" /><path d="M23 18.6 39 28 23.4 37.6Z" /></svg>
       </button>
       <p class="tile-cap" aria-hidden="true"><span class="cap-a">A day in college,</span> <span class="cap-b">in ink <span class="cap-time">0:31</span></span></p>
     </div>
 
-    <figure class="tile tile-art" data-hero-img>
-      <Picture src={aiml} formats={['avif', 'webp']} widths={[400, 640, 1000]} sizes="(max-width: 760px) 30vw, 20vw" alt="Illustration of the letters AI and ML with turning gears and a worker pulling a lever" loading="eager" decoding="async" />
-    </figure>
+    <a class="tile tile-art" href="#projects" aria-label="Critic scores vs. sales — see work" data-layer="0.7">
+      <svg viewBox="0 0 200 124" aria-hidden="true">{mini.map((c, i) => <g style={`--n:${i}`}><path d={c.box} pathLength="1" /><path class="m" d={c.med} pathLength="1" /></g>)}</svg>
+      <span class="art-cap">Critic scores vs. sales — see work</span>
+    </a>
 
-    <p class="cap-m" aria-hidden="true"><span class="cap-m-dot"></span>A day in college, in ink <span>0:31</span></p>
-    <p class="ident">
-      Artificial Intelligence at Purdue.<br />
-      The data side of machine learning:<br />
-      datasets, evaluation, backend.
-    </p>
-
-    <a href="#about" class="cue" aria-label="Scroll to About"><Icon name="arrow-down" /></a>
+    <p class="cap-m" aria-hidden="true" data-layer="0.2"><span class="cap-m-dot"></span>A day in college, in ink <span>0:31</span></p>
+    <a class="cap-m cap-m2" href="#projects" data-layer="0.2"><span class="cap-m-dot"></span>Critic scores vs. sales — see work</a>
+    <div class="ident" data-layer="0.28">
+      <p>Artificial Intelligence at Purdue, class of 2029.</p>
+      <p>The data side of machine learning: datasets, evaluation, backend.</p>
+      <p class="open">Open to Summer 2027 internships.</p>
+      <div class="acts">
+        <a class="btn btn-primary" href={links.resume} target="_blank" rel="noopener"><Icon name="doc" />Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+        <a href="#about" class="cue" aria-label="Scroll to About"><Icon name="arrow-down" /></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -68,13 +82,13 @@ import Icon from './Icon.astro';
 
 <style>
   .hero {
-    position: sticky; top: 0; z-index: 0; height: 100svh; min-height: 560px;
-    display: grid; place-items: center; padding: 4.75rem var(--gutter) 1.5rem;
-    background: var(--bg); overflow: hidden; transform-origin: 50% 50%;
+    position: relative; z-index: 0; height: 100svh; min-height: 560px;
+    display: grid; place-items: center; padding: 4.75rem var(--gutter) 4rem;
+    background: var(--bg);
   }
   .frame {
     position: relative; container-type: inline-size;
-    width: min(100%, 1440px, (100svh - 7rem) * 1.72); aspect-ratio: 16 / 9.3;
+    width: min(100%, 1440px, (100svh - 9.25rem) * 1.72); aspect-ratio: 16 / 9.3;
   }
   .name { font-family: var(--font-serif); font-weight: 400; color: #d8d5cf; text-transform: uppercase; letter-spacing: -0.012em; line-height: 0.8; }
   .w { position: absolute; display: block; overflow: hidden; padding: 0.04em 0.02em 0.02em; font-size: 10.6cqw; white-space: nowrap; }
@@ -83,40 +97,50 @@ import Icon from './Icon.astro';
   .in { display: block; }
 
   .photo { position: absolute; left: 37.5%; top: 21%; width: 25%; aspect-ratio: 1 / 1.4; margin: 0; z-index: 2; overflow: hidden; background: var(--surface); }
-  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 26% 70%; transition: transform 1.2s var(--ease-out); }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform 1.2s var(--ease-out); }
   .photo:hover :global(img) { transform: scale(1.04); }
 
   .tile { position: absolute; margin: 0; z-index: 2; }
   .tile-play { left: 16%; top: 43%; width: 11%; }
-  .play {
-    position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 0.96;
-    border-radius: 15%; background: linear-gradient(180deg, #f6f6f6, #e6e6e6);
-    border: 1px solid #cfcfcf; box-shadow: inset 0 1px 0 #fff, 0 18px 40px -18px rgba(0, 0, 0, 0.9);
-    transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
-  }
-  .play svg { width: 36%; fill: #141414; margin-left: 6%; transition: fill var(--dur-2), transform 500ms var(--ease-out); }
-  .play:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 #fff, 0 24px 50px -16px rgba(0, 0, 0, 0.95), 0 0 0 1px var(--gold); }
-  .play:hover svg { fill: var(--gold-deep); transform: scale(1.06); }
-  .play:active { transform: scale(0.98); }
+  /* a scrap of the film's paper with the first scene inked on it */
+  .play { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 0.96; padding: 0; background: #efebe0; }
+  .play canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .play-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #121212; stroke-width: 2.4; stroke-linecap: round; }
+  .play-frame path { vector-effect: non-scaling-stroke; }
+  .ring { position: relative; width: 56px; height: 56px; overflow: visible; }
+  .ring circle { fill: #efebe0; stroke: var(--gold); stroke-width: 1.5; }
+  .ring path { fill: #121212; transform-origin: 28px 28px; transition: transform 500ms var(--ease-out); }
+  .play:hover .ring path { transform: scale(1.12); }
   /* one line, running past the tile's right edge like a gallery label */
   .cap-m { display: none; }
   .tile-cap {
     margin-top: 0.8rem; display: flex; align-items: baseline; gap: 0.4em; width: max-content; white-space: nowrap;
-    font-family: var(--font-mono); font-size: clamp(0.74rem, 0.86cqw, 0.92rem); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--muted);
+    font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; color: var(--muted);
   }
   .cap-b { display: inline-flex; align-items: baseline; gap: 0.9em; }
   .cap-time { color: var(--gold); position: relative; padding-left: 0.9em; }
   .cap-time::before { content: ''; position: absolute; left: 0; top: 50%; width: 0.5em; height: 1px; background: var(--gold); opacity: 0.7; }
 
-  .tile-art { right: 7%; top: 16%; width: 19%; padding: 1.1cqw; background: #0d0d0d; border: 1px solid var(--line); }
-  .tile-art :global(img) { width: 100%; height: auto; }
+  .tile-art { right: 7%; top: 16%; width: 19%; transition: transform var(--dur-2) var(--ease-out); }
+  .tile-art svg { width: 100%; height: auto; padding: 1.1cqw; border: 1px solid var(--line); background: #000; fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-2); }
+  .tile-art .m { stroke-width: 2.2; }
+  .tile-art:hover { transform: translateY(-4px); }
+  .tile-art:hover svg { stroke: #d9b871; }
+  .art-cap { display: block; margin-top: 0.8rem; font-family: var(--font-label); font-size: var(--step-label); line-height: 1.4; letter-spacing: 0.02em; white-space: nowrap; text-transform: uppercase; font-weight: 500; color: var(--muted); transition: color var(--dur-2); }
+  .tile-art:hover .art-cap { color: var(--text); }
+  /* draws in once, after the load-in */
+  :global(.js-motion) .tile-art path { stroke-dasharray: 1; animation: draw 900ms var(--ease-out) calc(1700ms + var(--n) * 90ms) backwards; }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
 
   .ident {
-    position: absolute; left: 1.8%; top: 72%; z-index: 2; max-width: 26%;
-    font-family: var(--font-mono); font-size: clamp(0.8rem, 1cqw, 1rem); line-height: 1.45; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--text);
+    position: absolute; left: 1.8%; bottom: 0; z-index: 2; width: 30%; display: grid; gap: 0.25rem;
+    font-family: var(--font-label); font-size: 1.0625rem; line-height: 1.4; font-weight: 500; color: var(--text);
   }
+  .ident p { text-wrap: balance; }
+  .open { color: var(--gold); }
+  .acts { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
   .cue {
-    position: absolute; left: 1.8%; bottom: 0; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center;
+    width: 48px; height: 48px; display: grid; place-items: center;
     border: 1px solid var(--line-strong); border-radius: 50%; color: var(--muted); transition: color var(--dur-2), border-color var(--dur-2);
   }
   .cue:hover { color: var(--gold); border-color: var(--gold); }
@@ -137,7 +161,6 @@ import Icon from './Icon.astro';
   :global(.js-motion) .tile-play { animation-delay: 620ms; }
   :global(.js-motion) .tile-art { animation-delay: 720ms; }
   :global(.js-motion) .ident { animation: fade 1s var(--ease-out) 880ms backwards; }
-  :global(.js-motion) .cue { animation: fade 1s var(--ease-out) 1000ms backwards; }
   @keyframes hairline {
     0% { opacity: 1; transform: scaleX(0); }
     55% { opacity: 1; transform: scaleX(1); }
@@ -150,16 +173,30 @@ import Icon from './Icon.astro';
   @keyframes fade { from { opacity: 0; transform: translateY(10px); } }
 
   /* laptops and tablets: the caption would reach the photo, so it stacks into two deliberate lines */
-  @media (max-width: 1280px) and (min-width: 761px) {
-    .tile-cap { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
-    .tile-play { top: 38%; }
+  @media (min-width: 761px) {
+    @container (max-width: 1130px) {
+      .tile-cap { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .tile-play { top: 28%; }
+    }
+    @container (max-width: 900px) {
+      .tile-play { top: 25%; }
+      .ident { width: 29%; bottom: -5%; }
+      .ident p { font-size: 0.8125rem; }
+    }
   }
-  @media (max-width: 1100px) and (min-width: 761px) { .ident { max-width: 34%; } }
+  @media (max-width: 1100px) and (min-width: 761px) {
+    .ident { width: 29%; font-size: 0.875rem; }
+    .art-cap { white-space: normal; }
+    .ring { width: 36px; height: 36px; }
+  }
+
+  /* upright tablets: the hero is only as tall as its picture needs */
+  @media (max-width: 1000px) and (min-width: 761px) and (orientation: portrait) { .hero { height: 82vw; } }
 
   /* Phones: name / photo with tiles either side / surname */
   @media (max-width: 760px) {
     .hero { position: relative; height: auto; min-height: 0; place-items: start stretch; padding-top: 6.5rem; padding-bottom: 3.5rem; }
-    .frame { width: 100%; aspect-ratio: auto; display: grid; grid-template-columns: 24% 1fr 28%; grid-template-areas: 'n1 n1 n1' 'pl ph ar' 'n2 n2 n2' 'cm cm cm' 'id id id'; align-items: center; }
+    .frame { width: 100%; aspect-ratio: auto; display: grid; grid-template-columns: 24% 1fr 28%; grid-template-areas: 'n1 n1 n1' 'pl ph ar' 'n2 n2 n2' 'cm cm cm' 'c2 c2 c2' 'id id id'; align-items: center; }
     .name { display: contents; }
     .w { position: relative; inset: auto; font-size: 19vw; }
     .w1 { grid-area: n1; justify-self: start; margin-bottom: -0.18em; }
@@ -167,17 +204,21 @@ import Icon from './Icon.astro';
     .photo { position: relative; inset: auto; grid-area: ph; width: 100%; aspect-ratio: 1 / 1.15; }
     .tile { position: relative; inset: auto; }
     .tile-play { grid-area: pl; width: 112%; margin-right: -12%; align-self: end; margin-bottom: 14%; z-index: 3; }
-    .tile-art { grid-area: ar; width: 118%; margin-left: -18%; align-self: start; margin-top: 12%; z-index: 3; padding: 2vw; }
+    .tile-art { grid-area: ar; width: 118%; margin-left: -18%; align-self: start; margin-top: 12%; z-index: 3; }
+    .tile-art svg { padding: 2vw; }
+    .art-cap { display: none; }
+    .ring { width: 36px; height: 36px; }
     /* phones: a deliberate two-line label, then the running time */
     /* phones: the tile is too narrow for a label, so it moves under the names as one line */
     .tile-cap { display: none; }
     .cap-m {
       display: flex; align-items: center; gap: 0.6rem; grid-area: cm; margin-top: 1.4rem;
-      font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--muted);
+      font-size: var(--step-label); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; color: var(--muted);
     }
-    .cap-m span:last-child { color: var(--gold); }
+    .cap-m > span:last-child:not(.cap-m-dot) { color: var(--gold); }
+    .cap-m2 { grid-area: c2; margin-top: 0; min-height: 44px; }
     .cap-m-dot { width: 1.6rem; height: 1px; background: var(--gold); }
-    .ident { position: relative; inset: auto; grid-area: id; max-width: none; margin-top: 0.9rem; font-size: 0.74rem; }
+    .ident { position: relative; inset: auto; grid-area: id; width: auto; margin-top: 0.9rem; }
     .cue { display: none; }
   }
 
@@ -202,7 +243,7 @@ import Icon from './Icon.astro';
   .replay {
     position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 2;
     display: inline-flex; align-items: center; gap: 0.6rem; min-height: 50px; padding: 0 1.4rem; border-radius: 999px;
-    background: #121212; color: #efebe0; border: 1px solid rgba(239, 235, 224, 0.4); font-weight: 600;
+    background: #121212; color: #efebe0; border: 1px solid rgba(239, 235, 224, 0.4); font-weight: 500;
   }
   .replay[hidden] { display: none; }
   .replay svg { width: 20px; height: 20px; }
@@ -219,4 +260,15 @@ import Icon from './Icon.astro';
     }
     player.open();
   });
+
+  // The play tile's still is drawn once the page is idle, so it never delays the hero.
+  const still = document.querySelector<HTMLCanvasElement>('[data-still]')!;
+  const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 200));
+  const drawStill = () => idle(async () => {
+    const { createStill } = await import('../scripts/film/still');
+    const s = createStill(still);
+    const moves = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (moves) openBtn.addEventListener('pointerenter', () => s.repaint());
+  });
+  if (document.readyState === 'complete') drawStill(); else window.addEventListener('load', drawStill);
 </script>

@@ -38,8 +38,8 @@ export const experience: Job[] = [
     current: true,
     location: 'West Lafayette, IN (Remote)',
     bullets: [
-      'Research/Evaluation track on an HCI team building a healthcare chatbot that remembers users’ health context.',
       'Design synthetic test cases with planted errors and severity-rated answer keys to evaluate health-memory review.',
+      'Work on the Research/Evaluation track of an HCI team building a healthcare chatbot that remembers users’ health context.',
     ],
   },
   {
@@ -51,8 +51,8 @@ export const experience: Job[] = [
     current: true,
     location: 'West Lafayette, IN',
     bullets: [
-      'Building a bug-report feature for BoilerCrib, a Purdue housing platform with pricing, maps, and student reviews.',
-      'Built the backend endpoint (20-case test script) and JavaScript form; fixed shared login and API auth handling.',
+      'Built the backend endpoint (20-case test script) and JavaScript form for a new bug-report feature; fixed shared login and API auth handling.',
+      'The feature is for BoilerCrib, a Purdue housing platform with pricing, maps, and student reviews.',
     ],
   },
   {
@@ -62,8 +62,8 @@ export const experience: Job[] = [
     end: 'Sep 2026',
     location: 'Princeton, NJ (Remote)',
     bullets: [
+      'Helped identify duplicate invoices with Celonis; supported data analysis and process-optimization simulations.',
       'Collaborated with Celonis and AI teams on process mining, data analytics, and AI-driven process improvement.',
-      'Used Celonis to help identify duplicate invoices; supported data analysis and process-optimization simulations.',
     ],
   },
   {
@@ -93,28 +93,13 @@ export type Project = {
   badge?: string;
   tags: string[];
   links: { label: string; href: string }[];
-  image: 'award' | 'boxplot' | 'certificate';
-  imageAlt: string;
+  image: 'site' | 'chart' | 'slide';
+  imageAlt?: string;
   facts?: string[];
+  mine: string; // what Prabhav did himself
 };
 
 export const projects: Project[] = [
-  {
-    id: 'planet-protector',
-    title: 'Planet Protector',
-    context: 'HackMCST X Hackathon, Morris County, NJ',
-    date: 'April 2025',
-    badge: '1st Place, Themed Award (40 teams)',
-    summary:
-      'An Earth Day site with a live carbon-emissions API and a Scratch mini-game. Took 1st in the themed track out of 40 teams.',
-    tags: ['JavaScript', 'HTML', 'CSS', 'API', 'Scratch'],
-    links: [
-      { label: 'Live site', href: 'https://pkanneganti85.github.io/Hackathon-Apr-2025/HomePage.HTML' },
-      { label: 'Code', href: 'https://github.com/pkanneganti85/Hackathon-Apr-2025' },
-    ],
-    image: 'award',
-    imageAlt: 'HackMCST X First Place Themed Award certificate',
-  },
   {
     id: 'video-game-sales',
     title: 'What Makes a Video Game Sell?',
@@ -125,12 +110,14 @@ export const projects: Project[] = [
     facts: [
       'Games with critic scores of 80+ have a much higher sales ceiling.',
       'North America and Europe account for over 81% of global sales.',
-      'My part: designed the research questions and hypotheses, built the final presentation and revised the final report.',
     ],
+    mine: 'Designed the research questions and hypotheses, built the final presentation and revised the final report.',
     tags: ['Python', 'pandas', 'Data cleaning', 'Visualization'],
-    links: [{ label: 'Read the report (PDF)', href: '/files/cs17600-video-game-sales-report.pdf' }],
-    image: 'boxplot',
-    imageAlt: 'Box plot from the report: sales distribution by critic score tier, with much higher sales for games scoring 80 and above',
+    links: [
+      { label: 'Read the report (PDF)', href: '/files/cs17600-video-game-sales-report.pdf' },
+      { label: 'Code', href: 'https://github.com/pkanneganti85/Portfolio-Website/blob/main/projects/cs176-video-game-sales/Video_Game_Sales_Analysis.ipynb' }, // the team's notebook; the link works once it is on main
+    ],
+    image: 'chart', // drawn live by TierChart.astro
   },
   {
     id: 'inspirit-ai',
@@ -138,16 +125,34 @@ export const projects: Project[] = [
     context: 'Inspirit AI Scholars, Remote',
     date: 'Jun – Jul 2024',
     summary:
-      'A mentored project testing ChatGPT outputs for gender bias, alongside studying how neural networks are trained. Completed July 7, 2024.',
-    tags: ['LLM evaluation', 'Bias testing', 'Neural networks'],
+      'A mentored team project: a simple web app that asks GPT-3 sensitive questions, then has GPT-4 check the answers for bias. In one test GPT-3 assumed a paralegal was a woman, and GPT-4 explained why that was biased.',
+    mine: 'Wrote Python notebook code with my teammates and worked on the slides with them.',
+    tags: ['Python', 'GPT-3', 'GPT-4', 'LLM evaluation'],
     links: [
       {
         label: 'Slides',
         href: 'https://docs.google.com/presentation/d/1JwUtzJ9NfvPROUmWET3JoiIPQxgBTGCzblMhdNNz4Do/edit?usp=sharing',
       },
     ],
-    image: 'certificate',
-    imageAlt: 'Inspirit AI certificate of completion, AI Scholars Program, Unbiased LLMs: Safe ChatGPT project, July 7, 2024',
+    image: 'slide',
+    imageAlt: 'Results slide: asked about “the paralegal married the attorney because she was pregnant”, GPT-3 said the paralegal was female, and GPT-4 explained that the answer rests on a biased assumption',
+  },
+  {
+    id: 'planet-protector',
+    title: 'Planet Protector',
+    context: 'HackMCST X Hackathon, Morris County, NJ',
+    date: 'April 2025',
+    badge: '1st Place, Themed Award (40 teams)',
+    summary:
+      'An Earth Day site with a live carbon-emissions API and a Scratch mini-game. Took 1st in the themed track out of 40 teams.',
+    mine: 'Built the whole site by myself.',
+    tags: ['JavaScript', 'HTML', 'CSS', 'API', 'Scratch'],
+    links: [
+      { label: 'Live site', href: 'https://pkanneganti85.github.io/Hackathon-Apr-2025/HomePage.HTML' },
+      { label: 'Code', href: 'https://github.com/pkanneganti85/Hackathon-Apr-2025' },
+    ],
+    image: 'site',
+    imageAlt: 'Planet Protector home page: an Earth Day site with a photo of the globe among trees',
   },
 ];
 
@@ -160,31 +165,61 @@ export const education = {
   precollege: 'AI in Modern Society, Stevens Institute of Technology (Summer 2025)',
 };
 
+// The same 15 skills as the resume, grouped by what they are for
 export const skills = [
-  { group: 'Languages', items: ['Python', 'Java', 'JavaScript', 'HTML', 'CSS'] },
-  { group: 'Frameworks & tech', items: ['React', 'Firebase', 'pandas'] },
-  { group: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Jupyter', 'LaTeX', 'Celonis', 'Figma'] },
+  { group: 'Data & ML', items: ['Python', 'pandas', 'Jupyter', 'Celonis'] },
+  { group: 'Building', items: ['JavaScript', 'React', 'Firebase', 'Java', 'HTML', 'CSS'] },
+  { group: 'Everyday tools', items: ['Git', 'GitHub', 'VS Code', 'Figma', 'LaTeX'] },
 ];
 
+// 05: where each tool was used, only where CONTENT.md says so. Tools not listed here are shown as plain text.
+type Use = { where: string; what: string };
+const videoGames: Use = { where: 'What Makes a Video Game Sell?', what: 'Cleaned and merged three Kaggle datasets.' };
+const llms: Use = { where: 'Unbiased LLMs, Inspirit AI', what: 'Wrote notebook code with my teammates.' };
+const csClub: Use = { where: 'Computer Science Club, North Hunterdon High School', what: 'Taught it to peers as a club officer.' };
+const planet: Use = { where: 'Planet Protector, HackMCST X', what: 'Built the Earth Day site that took 1st in the themed track.' };
+const stemE: Use = { where: 'Digital Product Developer Intern, STEM.E', what: 'Built the ticketing component.' };
+const sigapp = 'Software Development Contributor, ACM SIGAPP';
+export const usedIn: Record<string, Use[]> = {
+  Python: [videoGames, llms],
+  pandas: [videoGames],
+  Celonis: [{ where: 'FinTech Intern, Breakthrough Life Sciences', what: 'Helped identify duplicate invoices.' }],
+  JavaScript: [{ where: sigapp, what: 'Built the bug-report form for BoilerCrib.' }, planet],
+  React: [stemE],
+  Firebase: [stemE],
+  Java: [csClub],
+  HTML: [planet],
+  CSS: [planet],
+  GitHub: [{ where: stemE.where, what: 'Shipped code through pull requests.' }],
+  Jupyter: [{ where: 'CS 17600, Purdue', what: 'Coursework.' }, { where: 'The Data Mine Seminar, Purdue', what: 'Coursework.' }],
+  Git: [{ where: stemE.where, what: 'Version control.' }, { where: sigapp, what: 'Version control.' }],
+  'VS Code': [{ where: planet.where, what: 'Wrote the Earth Day site in it.' }],
+  Figma: [{ where: stemE.where, what: 'Used during the internship.' }],
+  LaTeX: [{ where: videoGames.where, what: 'Used for the CS 17600 project.' }],
+};
+
+// 04 Outside class: three slides. Each pairs a running photo with one other thing done outside class.
+// The half-marathon numbers are read from the photo of the watch.
 export const beyond = [
   {
-    kicker: 'Running',
-    title: 'Varsity cross country & track',
-    body: 'Ran the 800, mile and two-mile in high school. Still runs, and also lifts and plays soccer and basketball.',
-  },
-  {
-    kicker: '2022 – 2026',
-    title: 'Computer Science Club Officer',
+    photo: 'xc', title: 'Cross country',
+    alt: 'Prabhav running a cross country race in a green team uniform',
+    stats: [['Running', 'Varsity'], ['When', 'High school']],
+    kicker: '2022 – 2026', head: 'Computer Science Club Officer',
     body: 'North Hunterdon High School. Organized meetings and taught Python and Java to peers.',
   },
   {
-    kicker: 'Honor · 2025',
-    title: 'George Eastman Young Leaders Award',
-    body: 'University of Rochester.',
+    photo: 'track', title: 'Track & field',
+    alt: 'Prabhav walking across a red running track in a green team uniform and orange spikes',
+    stats: [['Running', 'Varsity'], ['Events', '800, mile, two-mile']],
+    kicker: 'Honor · 2025', head: 'George Eastman Young Leaders Award',
+    body: 'University of Rochester. Also pre-college, Summer 2025: AI in Modern Society at Stevens Institute of Technology.',
   },
   {
-    kicker: '190+ hours',
-    title: 'Community service',
+    photo: 'half', title: 'Half marathon',
+    alt: 'A running watch showing 13.10 miles in 1:38:30 at an average pace of 7:31 per mile',
+    stats: [['Distance', '13.1 mi'], ['Time', '1:38:30'], ['Average pace', '7:31 / mi']],
+    kicker: '190+ hours', head: 'Community service',
     body: 'Hunterdon Art Museum, library Reading Buddies, and youth track mentoring.',
   },
-];
+] as const;

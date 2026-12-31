@@ -1,0 +1,138 @@
+---
+// "Sales distribution by critic score tier" from the CS 17600 report, redrawn live as SVG in ink and gold.
+// Numbers: src/data/critic-tiers.json (scripts/critic-tiers.py). No chart library.
+import { data, isHigh, logY, type Tier } from '../lib/tiers';
+import { wobPath } from '../lib/ink';
+interface Props { report: string }
+const { report } = Astro.props;
+
+const W = 460, H = 356, L = 42, R = 456, T = 58, B = 312, BW = 44;
+const y = logY(B, T);
+const tiers = data.tiers as Tier[];
+const step = (R - L) / tiers.length;
+const m = (v: number) => `${v.toFixed(2)}M`;
+const cols = tiers.map((t, i) => {
+  const x = L + step * (i + 0.5), a = x - BW / 2, b = x + BW / 2;
+  const q1 = y(t.q1), q3 = y(t.q3), med = y(t.median), lo = y(t.min), hi = y(t.max);
+  return {
+    t, i, x, q1, q3, med, lo, hi,
+    box: wobPath(200 + i, [[a, q3], [b, q3 + 0.4], [b, q1], [a, q1 - 0.4], [a, q3 - 1]], 0.9, 9) ,
+    mid: wobPath(220 + i, [[a - 3, med], [b + 3, med]], 0.7, 9),
+    up: wobPath(240 + i, [[x, q3], [x, hi]], 0.8, 9),
+    upCap: wobPath(260 + i, [[x - 9, hi], [x + 9, hi]], 0.5, 6),
+    down: wobPath(280 + i, [[x, q1], [x, lo]], 0.8, 9),
+    downCap: wobPath(300 + i, [[x - 9, lo], [x + 9, lo]], 0.5, 6),
+  };
+});
+const { above80: hi80, below80: lo80, games } = data;
+const finding = `Box plot of global sales by critic score for ${games} games: games scoring above 80 sold a median of ${hi80.median} million copies, against ${lo80.median} million for games scoring lower.`;
+---
+<figure class="tc" data-tier-chart data-reveal="chart">
+  <div class="tc-plot">
+    <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={finding}>
+      <g class="axes" aria-hidden="true">
+        {[0.1, 1, 10].map((v) => (<><path class="grid" d={wobPath(Math.round(v * 40), [[L, y(v)], [R, y(v)]], 0.7, 20)} /><text x={L - 7} y={y(v) + 4} text-anchor="end">{v}M</text></>))}
+        <path class="base" d={wobPath(5, [[L, B], [R, B]], 1, 16)} />
+        {cols.map((c) => <text x={c.x} y={B + 19} text-anchor="middle">{c.t.label}</text>)}
+        <text x={(L + R) / 2} y={B + 39} text-anchor="middle" class="ax-t">Critic score</text>
+        <text x="0" y={T - 14} class="ax-t">Copies sold</text>
+      </g>
+      {cols.map((c) => (
+        <g class={`tier ${isHigh(c.i) ? 'hi' : ''}`} style={`--n:${c.i}`} tabindex="0" role="img" data-i={c.i}
+          aria-label={`Critic score ${c.t.label}, ${c.t.count} games: minimum ${m(c.t.min)}, first quartile ${m(c.t.q1)}, median ${m(c.t.median)}, third quartile ${m(c.t.q3)}, maximum ${m(c.t.max)}`}>
+          <rect class="hit" x={c.x - step / 2 + 2} y={T - 6} width={step - 4} height={B - T + 28} />
+          <g class="wh" style={`transform-origin:${c.x}px ${c.q3}px`}><path d={c.up} /><path d={c.upCap} /></g>
+          <g class="wh" style={`transform-origin:${c.x}px ${c.q1}px`}><path d={c.down} /><path d={c.downCap} /></g>
+          <g class="bx" style={`transform-origin:${c.x}px ${c.med}px`}><path class="fill" d={c.box} /></g>
+          <path class="med" d={c.mid} />
+        </g>
+      ))}
+      <g class="note" aria-hidden="true">
+        <text x={R} y="15" text-anchor="end" class="note-a">80+ sells about {Math.round(hi80.median / lo80.median)}× the median</text>
+        <text x={R} y="34" text-anchor="end">Top seller {hi80.max}M, median {hi80.median}M vs {lo80.median}M</text>
+      </g>
+    </svg>
+    <dl class="tip" data-tip hidden aria-hidden="true"></dl>
+  </div>
+  <figcaption>
+    Source: <a href={data.url} target="_blank" rel="noopener">Kaggle, Video Game Sales 2024</a>. {games} games with complete data.
+    <a href={report} target="_blank" rel="noopener">Read the report<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+  </figcaption>
+</figure>
+<script type="application/json" data-tier-data set:html={JSON.stringify(tiers)} />
+
+<style>
+  .tc { margin: 0; color: var(--ink-c); }
+  .tc-plot { position: relative; }
+  svg { width: 100%; height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  text { fill: var(--pmuted); stroke: none; font-family: var(--font-label); font-size: 12px; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
+  .note text { fill: var(--ink-c); }
+  .note .note-a { font-size: 14px; }
+  .grid { stroke-width: 0.7; opacity: 0.28; }
+  .base { stroke-width: 1.3; }
+  .hit { fill: transparent; stroke: none; }
+  .tier { cursor: pointer; outline: none; }
+  .fill { fill: rgba(18, 18, 18, 0.07); }
+  .med { stroke-width: 2.6; }
+  .hi { stroke: var(--pgold); }
+  .hi .fill { fill: rgba(138, 109, 47, 0.24); }
+  .fill, .tier path { transition: fill 200ms; }
+  .tier:hover .fill, .tier:focus .fill, .tier.is-on .fill { fill: rgba(18, 18, 18, 0.2); }
+  .hi:hover .fill, .hi:focus .fill, .hi.is-on .fill { fill: rgba(138, 109, 47, 0.45); }
+  .tier:focus-visible .hit { stroke: var(--ink-c); stroke-width: 1.4; }
+
+  /* draws once on view: axes fade, boxes grow out of the median, whiskers extend, then the note writes in */
+  :global(.js-motion) .tc { opacity: 1; transform: none; }
+  :global(.js-motion) .axes { opacity: 0; transition: opacity 400ms; }
+  :global(.js-motion) .med { opacity: 0; transition: opacity 200ms 300ms; }
+  :global(.js-motion) .bx { transform: scaleY(0); transition: transform 600ms var(--ease-out) calc(350ms + var(--n) * 70ms); }
+  :global(.js-motion) .wh { transform: scaleY(0); transition: transform 450ms var(--ease-out) calc(850ms + var(--n) * 70ms); }
+  :global(.js-motion) .note { clip-path: inset(-10% 100% -10% 0); transition: clip-path 700ms linear 1450ms; }
+  :global(.js-motion) .is-in .axes, :global(.js-motion) .is-in .med { opacity: 1; }
+  :global(.js-motion) .is-in .bx, :global(.js-motion) .is-in .wh { transform: none; }
+  :global(.js-motion) .is-in .note { clip-path: inset(-10% -2% -10% 0); }
+
+  .tip {
+    position: absolute; z-index: 3; top: 16%; translate: -50% 0; display: grid; grid-template-columns: auto auto; gap: 0.1rem 1rem; padding: 0.7rem 0.9rem;
+    background: var(--ink-c); color: var(--paper); font-family: var(--font-label); font-size: 0.8rem; line-height: 1.4; pointer-events: none; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums;
+  }
+  .tip[hidden] { display: none; }
+  .tip :global(dt), .tip :global(dd) { margin: 0; }
+  .tip :global(dd) { text-align: right; }
+  .tip :global(.h) { grid-column: 1 / -1; text-align: left; font-weight: 500; }
+  figcaption { margin-top: 1rem; font-family: var(--font-label); font-size: 0.85rem; line-height: 1.5; color: var(--pmuted); }
+  figcaption a { color: var(--ink-c); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+  @media (max-width: 560px) { text { font-size: 15px; } .note .note-a { font-size: 16px; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-tier-chart]');
+  if (root) {
+    const tiers = JSON.parse(document.querySelector('[data-tier-data]')!.textContent!) as Record<string, number | string>[];
+    const tip = root.querySelector<HTMLElement>('[data-tip]')!;
+    const plot = root.querySelector<HTMLElement>('.tc-plot')!;
+    const els = [...root.querySelectorAll<SVGGElement>('.tier')];
+    const rows: [string, string][] = [['max', 'Max'], ['q3', 'Q3'], ['median', 'Median'], ['q1', 'Q1'], ['min', 'Min']];
+    const show = (el: SVGGElement | null) => {
+      els.forEach((e) => e.classList.toggle('is-on', e === el));
+      tip.hidden = !el;
+      if (!el) return;
+      const t = tiers[+el.dataset.i!];
+      tip.innerHTML = `<dt class="h">Score ${t.label} · ${t.count} games</dt>` + rows.map(([k, n]) => `<dt>${n}</dt><dd>${(t[k] as number).toFixed(2)}M</dd>`).join('');
+      const p = plot.getBoundingClientRect(), b = el.getBoundingClientRect(), half = tip.offsetWidth / 2;
+      // sits beside the box it describes, on whichever side has room, so the box itself stays visible
+      const right = b.right - p.left + half + 4;
+      tip.style.left = `${right + half <= p.width ? right : b.left - p.left - half - 4}px`;
+    };
+    els.forEach((el) => {
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(el); });
+      el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') show(null); });
+      el.addEventListener('focus', () => show(el));
+      el.addEventListener('blur', () => show(null));
+      el.addEventListener('click', () => show(el));
+    });
+    document.addEventListener('pointerdown', (e) => { if (!(e.target as Element).closest?.('.tier')) show(null); });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(null); });
+  }
+</script>

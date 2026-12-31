@@ -1,32 +1,25 @@
 ---
-import SectionHead from './SectionHead.astro';
+import SectionLabel from './SectionLabel.astro';
 import Icon from './Icon.astro';
 import { links } from '../data/content';
 import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
 ---
 <section class="section contact" id="contact" aria-labelledby="contact-title">
-  <div class="c-glow" aria-hidden="true"></div>
   <div class="wrap">
-  <SectionHead num="06" word="Contact" label="Contact" id="contact-title">Get in <span class="serif accent">touch</span></SectionHead>
+  <SectionLabel num="06" label="Contact" id="contact-title" />
+  <a class="c-email" href={`mailto:${links.email}`} data-depth="0.05" data-reveal="fast" style={`--len:${links.email.length}`}><span class="sr-only">Email </span><span class="c-addr">{links.email}</span></a>
   <div class="c-grid">
-    <div class="c-copy">
-      <p class="c-lede" data-reveal style="--d:2">
+    <div class="c-copy" data-depth="0.14">
+      <p class="c-lede" data-reveal>
         I'm looking for Summer 2027 internships and research in ML, data, or backend engineering.
         Email is the fastest way to reach me.
       </p>
 
-      <a class="c-email" href={`mailto:${links.email}`} data-reveal style="--d:3" >
-        <span class="c-email-label tag">Email</span>
-        <span class="c-email-addr">{links.email}</span>
-        <Icon name="arrow" class="c-email-arrow" />
-      </a>
-
-      <ul class="c-socials" role="list" data-reveal style="--d:4">
-        <li><a class="btn btn-primary" href={`mailto:${links.email}`}><Icon name="mail" />Email</a></li>
-        <li><a class="btn btn-ghost btn-resume" href={links.resume} target="_blank" rel="noopener"><Icon name="doc" />Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a></li>
-        <li><a class="btn btn-ghost" href={links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn</a></li>
-        <li><a class="btn btn-ghost" href={links.github} target="_blank" rel="noopener"><Icon name="github" />GitHub</a></li>
-        <li><a class="btn btn-ghost" href={links.kaggle} target="_blank" rel="noopener"><Icon name="kaggle" />Kaggle</a></li>
+      <ul class="c-socials" role="list" data-reveal style="--d:1">
+        <li><a href={links.resume} target="_blank" rel="noopener"><Icon name="doc" />Résumé<span class="sr-only"> (PDF, opens in a new tab)</span><Icon name="arrow" class="go" /></a></li>
+        <li><a href={links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn<Icon name="arrow" class="go" /></a></li>
+        <li><a href={links.github} target="_blank" rel="noopener"><Icon name="github" />GitHub<Icon name="arrow" class="go" /></a></li>
+        <li><a href={links.kaggle} target="_blank" rel="noopener"><Icon name="kaggle" />Kaggle<Icon name="arrow" class="go" /></a></li>
       </ul>
     </div>
 
@@ -79,49 +72,56 @@ import { WEB3FORMS_ACCESS_KEY, formEnabled } from '../config';
 
 <style>
   .contact { overflow: hidden; }
-  .c-glow { position: absolute; inset: auto -20% -40% -20%; height: 80%; pointer-events: none; background: radial-gradient(50% 50% at 50% 100%, rgba(198, 161, 91, 0.10), transparent 70%); }
-  .c-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: start; margin-left: clamp(0rem, 8vw, 8rem); }
-  .c-copy { display: grid; gap: 1.5rem; }
-  .c-lede { color: var(--muted); font-size: var(--step-1); line-height: 1.5; max-width: 44ch; }
-  .c-email {
-    display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.25rem 1rem;
-    padding: 1.4rem 0; border-block: 1px solid var(--line-strong);
+  /* the address is the headline: sized so its characters fill the page width */
+  .contact .wrap { container-type: inline-size; }
+  .c-email { display: block; color: var(--text); width: fit-content; margin-top: 1.5rem; }
+  .c-addr {
+    position: relative; display: inline-block; font-family: var(--font-serif); font-weight: 400; white-space: nowrap;
+    font-size: calc(100cqw / (var(--len) * 0.44)); line-height: 1.15; letter-spacing: -0.03em;
   }
-  .c-email-label { grid-column: 1 / -1; }
-  .c-email-addr { font-family: var(--font-display); font-size: clamp(1.5rem, 0.9rem + 2.2vw, 2.8rem); font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; line-height: 1.1; transition: color var(--dur-2); }
-  .c-email :global(.c-email-arrow) { width: clamp(1.6rem, 3vw, 2.4rem); height: auto; color: var(--gold); transition: transform var(--dur-2) var(--ease-out); }
-  .c-email:hover .c-email-addr { color: var(--gold); }
-  .c-email:hover :global(.c-email-arrow) { transform: translate(4px, -4px) rotate(0deg); }
-  .c-socials { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .c-addr::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0.08em; height: max(2px, 0.018em); background: var(--gold);
+    transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-out);
+  }
+  .c-email:hover .c-addr::after, .c-email:focus-visible .c-addr::after { transform: none; }
+  @media (hover: none) { .c-addr::after { transform: none; } }
+  .c-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem 6rem; align-items: start; margin-top: 4rem; }
+  .c-copy { display: grid; gap: 2.5rem; }
+  .c-lede { font-family: var(--font-serif); font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: var(--text); }
+  /* one row per link, as tall as the form beside it */
+  .c-socials { border-top: 1px solid var(--line-strong); }
+  .c-socials a { display: flex; align-items: center; gap: 1rem; min-height: 60px; border-bottom: 1px solid var(--line-strong); color: var(--text); transition: color var(--dur-2), border-color var(--dur-2); }
+  .c-socials a:hover { color: var(--gold); border-color: var(--gold); }
+  .c-socials :global(svg) { width: 1.25rem; height: 1.25rem; flex: none; }
+  .c-socials :global(.go) { margin-left: auto; color: var(--muted); transition: transform var(--dur-2) var(--ease-out); }
+  .c-socials a:hover :global(.go) { transform: translate(2px, -2px); color: inherit; }
 
-  .c-form { display: grid; gap: 1.6rem; padding-top: 0.4rem; }
+  .c-form { display: grid; gap: 1.5rem; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .field { display: grid; gap: 0.4rem; }
-  .field label { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .field { display: grid; gap: 0.5rem; }
+  .field label { font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
   .field label span { color: var(--gold); }
   .field input, .field textarea {
-    width: 100%; min-height: 48px; padding: 0.6rem 0; border-radius: 0;
-    background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); font-size: 1.25rem;
+    width: 100%; min-height: 48px; padding: 0.5rem 0; border-radius: 0;
+    background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); font-size: 1.125rem; color: var(--text);
     transition: border-color var(--dur-2), box-shadow var(--dur-2);
   }
   .field textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
   .field input:hover, .field textarea:hover { border-color: rgba(243, 237, 228, 0.4); }
   .field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 1px 0 0 var(--gold); }
   .field [aria-invalid='true'] { border-color: #ff8a8a; }
-  .err { color: #ff9c9c; font-size: 0.86rem; min-height: 0; }
+  .err { color: #ff9c9c; font-size: 0.875rem; min-height: 0; }
   .err:empty { display: none; }
-  .c-submit { justify-self: start; margin-top: 0.3rem; }
+  .c-submit { justify-self: start; margin-top: 0.5rem; }
   .c-submit[disabled] { opacity: 0.6; cursor: progress; }
-  .form-note { color: var(--dim); font-size: 0.84rem; }
+  .form-note { color: var(--dim); font-size: 0.875rem; }
   .status { font-size: 0.95rem; }
   .status:empty { display: none; }
   .status.ok { color: var(--champagne); }
   .status.bad { color: #ff9c9c; }
   .status a { text-decoration: underline; }
 
-  @media (max-width: 1200px) { .c-grid { margin-left: 0; } }
-  @media (max-width: 900px) { .c-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 420px) { .c-socials li { flex: 1 1 calc(50% - 0.3rem); } .c-socials .btn { width: 100%; } }
+  @media (max-width: 900px) { .c-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
 </style>
 
 <script>

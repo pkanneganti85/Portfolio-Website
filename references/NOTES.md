@@ -12,7 +12,12 @@ The Dec 6 2026 ember / particle direction was replaced on Dec 28 2026. Three ear
 Not in this folder but given in chat on Dec 28 2026:
 - **Goth Styling (Squarespace "Night" template)**: the hero layout. Huge thin high-contrast serif words ("PRABHAV" top-left, "KANNEGANTI" bottom-right) overlapping a centre photo, a small tile lower-left and an image upper-right, a mark (ours: a running track) with uppercase serif nav and an outlined pill on the right, all on pure black.
 - **21st.dev "hero-scroll-animation"**: the sticky hero that shrinks and tips back while the next section rises over it, rebuilt in plain JS.
-- **Play button tile (Button.png)**: the light rounded square with a black play triangle that opens the ink film.
+- **Play button tile (Button.png)**: originally a light rounded square; now a scrap of the film's paper with a thin gold play ring.
 
 ## Current direction
-Black, off-white (#EDEAE4) and greys, one solid antique gold (#C6A15B) used sparingly, champagne as the soft secondary. Cormorant Garamond everywhere (hero, nav, headings, body, tracked-caps labels), with lining figures. Heading accent words are gold tracked light caps, never gold italics. Running-track mark (white, gold favicon). Footer: the Kanye quote over the gold laser loop; the Toolkit section has the silver ash-flow loop behind it (noir-mesh and the gold ash-flow were tried and dropped). Background videos are lazy, paused off-screen and replaced by posters for reduced motion / Save-Data. No gradients on type or buttons, no custom cursor, no marquee. The experience section stays flat and calm for instant reading; the motion lives in the hero, the scroll handoff and the ink film.
+Rounds 2 and 3 (Dec 30 2026): every section is its own colour world, joined by one brush edge, one label, two typefaces and the running-track motif. See the design section of `CLAUDE.md` for colours.
+- **01 About** follows the "Akaru" recording Prabhav sent: big wordmark left, colour panels right that widen as you scroll.
+- **04 Outside class** follows the "Residence" recording: centre photo that wipes to the next, title changing letter by letter, rotating badge, numbered progress line. In the recording that line is an autoplay timer; here scrolling drives it.
+- The bougainvillea in that recording became a ginkgo branch at Prabhav's request (round 3), in the same corner and at the same scale.
+- **Parallax** is the Osmo "parallax layers" technique (GSAP ScrollTrigger), rebuilt without React.
+- The footer keeps the Drake quote (it replaced Kanye West, Dec 2026) over the gold laser loop; Toolkit is flat graphite (the ash loop was removed Dec 2026).

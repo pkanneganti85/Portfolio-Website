@@ -1,3 +1,7 @@
+/* ---------- Fonts: Cormorant Garamond (via @fontsource, 28px and up plus the nav) + Instrument Sans (everything read at text size) ---------- */
+@font-face { font-family: 'Instrument Sans'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/instrument-sans-400.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Sans'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/instrument-sans-500.woff2') format('woff2'); }
+
 /* ---------- Tokens ---------- */
 :root {
   --bg: #000000;
@@ -6,7 +10,8 @@
   --surface-2: #1a1a1a;
   --line: rgba(237, 234, 228, 0.12);
   --line-strong: rgba(237, 234, 228, 0.24);
-  --text: #edeae4;
+  --text: #edeae4;      /* headings */
+  --body: #cfcac0;      /* paragraphs and bullets */
   --muted: #aaa59c;      /* 8.4:1 on black */
   --dim: #87827a;        /* 5.3:1 on black, labels only */
   --gold: #c6a15b;       /* antique gold, used sparingly, never as a gradient */
@@ -14,23 +19,20 @@
   --champagne: #d9cbb0;
   --ink: #0c0b09;        /* text on gold */
 
-  /* one family everywhere, the nav's Cormorant Garamond (the ink film keeps its marker font) */
   --font-serif: 'Cormorant Garamond', 'Cormorant', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-sans: var(--font-serif);
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --font-display: var(--font-serif);
-  --font-label: var(--font-serif);
-  --font-mono: var(--font-serif);
+  --font-label: var(--font-sans);
 
-  --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
-  --step-0: clamp(1.1rem, 1.04rem + 0.3vw, 1.25rem);
-  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
-  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
-  --step-3: clamp(2.1rem, 1.6rem + 2.4vw, 3.6rem);
+  --step-label: 0.8125rem;                        /* 13px: dates, tags, labels */
+  --step-0: clamp(1.0625rem, 1.03rem + 0.13vw, 1.125rem); /* 17px phone, 18px desktop */
+  --step-title: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);     /* 28 to 40px: job and project titles */
+  --step-h2: clamp(2.6rem, 1.9rem + 2.9vw, 4.75rem);       /* 42 to 76px: every section heading */
   --step-4: clamp(2.8rem, 1.8rem + 5vw, 6rem);
   --step-hero: clamp(3.4rem, 1rem + 11.5vw, 11.5rem);
 
-  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
-  --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 6rem; --space-10: 9rem;
+  /* gaps inside sections come from one scale: 8 16 24 40 64 96px */
+  --section-pad: clamp(96px, 12vw, 176px);
 
   --radius: 14px;
   --radius-lg: 22px;
@@ -48,7 +50,7 @@
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%;  }
 html:not(.lenis) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:not(.lenis) { scroll-behavior: auto; } }
 html.lenis, html.lenis body { height: auto; }
@@ -56,13 +58,12 @@ html.lenis, html.lenis body { height: auto; }
 body {
   min-height: 100dvh;
   background: var(--bg);
-  color: var(--text);
+  color: var(--body);
   font-family: var(--font-sans);
   font-size: var(--step-0);
-  font-weight: 500;
+  font-weight: 400;
   font-variant-numeric: lining-nums;
-  line-height: 1.55;
-  letter-spacing: 0.005em;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -73,8 +74,8 @@ a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
 ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
-h1, h2, h3 { line-height: 1.05; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
-h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; }
+h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 1.05; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { letter-spacing: -0.015em; }
 p { text-wrap: pretty; }
 ::selection { background: var(--gold); color: var(--ink); }
 
@@ -87,36 +88,30 @@ p { text-wrap: pretty; }
 .skip-link {
   position: fixed; top: 0.75rem; left: 0.75rem; z-index: 200;
   padding: 0.7rem 1rem; border-radius: 10px; background: var(--gold); color: var(--ink);
-  font-weight: 600; transform: translateY(-160%); transition: transform var(--dur-2) var(--ease-out);
+  font-weight: 500; transform: translateY(-160%); transition: transform var(--dur-2) var(--ease-out);
 }
 .skip-link:focus { transform: none; }
 
 /* ---------- Layout helpers ---------- */
 .wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
-.section { position: relative; z-index: var(--z-content); padding-block: clamp(5rem, 11vw, 9rem); }
+.section { position: relative; z-index: var(--z-content); padding-block: var(--section-pad); }
 
 .tag {
   display: inline-flex; align-items: center; gap: 0.6em;
-  font-family: var(--font-label); font-size: 0.92rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  font-family: var(--font-label); font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--muted);
 }
 .tag .num { color: var(--gold); }
 
-.section-head { display: grid; gap: var(--space-4); margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
-.section-head h2 { font-size: calc(var(--step-4) * 1.08); line-height: 0.98; }
 main { overflow-x: clip; }
-.section-head p:not(.tag) { max-width: 56ch; color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
 
 .serif { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
-/* gold accent word in headings: tracked caps in gold, never italics */
-h2 .serif.accent { font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.6em; margin-left: 0.08em; }
-.accent { color: var(--gold); }
 
 /* ---------- Buttons ---------- */
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
   min-height: 48px; padding: 0.8rem 1.4rem; border-radius: 999px;
-  font-weight: 600; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1;
+  font-weight: 500; font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1;
   transition: transform var(--dur-2) var(--ease-out), background-color var(--dur-2), border-color var(--dur-2), color var(--dur-2), box-shadow var(--dur-2);
   touch-action: manipulation; white-space: nowrap;
 }
@@ -163,5 +158,10 @@ h2 .serif.accent { font-weight: 500; text-transform: uppercase; letter-spacing: 
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
-/* parallax: images that drift inside their frames get a little overscan (set from interactions.ts) */
-.js-motion .par-in { scale: 1.12; will-change: translate; }
+/* parallax: --py is driven by scripts/parallax.ts; images that drift inside a frame get a little overscan */
+[data-layer], [data-depth], [data-depth-img] { translate: 0 var(--py, 0px); }
+.js-motion [data-depth-img] { scale: 1.14; }
+
+/* lines that cross from one section into the next (scripts/handoffs.ts) */
+.handoff { position: absolute; left: 0; top: 0; z-index: 2; width: 100%; height: 1px; max-width: none; overflow: visible; pointer-events: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.handoff path { visibility: hidden; }
