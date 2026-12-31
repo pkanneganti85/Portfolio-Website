@@ -43,14 +43,14 @@ const mini = data.tiers.map((t, i) => {
     </div>
 
     <a class="tile tile-art" href="#projects" aria-label="Critic scores vs. sales — see work" data-layer="0.7">
-      <svg viewBox="0 0 200 124" aria-hidden="true">{mini.map((c, i) => <g style={`--n:${i}`}><path d={c.box} pathLength="1" /><path class="m" d={c.med} pathLength="1" /></g>)}</svg>
+      <svg viewBox="-7 14 207 106" aria-hidden="true"><path class="ax" d="M-4 18V116H197" pathLength="1" />{mini.map((c, i) => <g style={`--n:${i}`}><path d={c.box} pathLength="1" /><path class="m" d={c.med} pathLength="1" /></g>)}</svg>
       <span class="art-cap">Critic scores vs. sales — see work</span>
     </a>
 
     <p class="cap-m" aria-hidden="true" data-layer="0.2"><span class="cap-m-dot"></span>A day in college, in ink <span>0:31</span></p>
     <a class="cap-m cap-m2" href="#projects" data-layer="0.2"><span class="cap-m-dot"></span>Critic scores vs. sales — see work</a>
     <div class="ident" data-layer="0.28">
-      <p>Artificial Intelligence at Purdue, class of 2029.</p>
+      <p class="title">Artificial Intelligence at Purdue, class of 2029.</p>
       <p>The data side of machine learning: datasets, evaluation, backend.</p>
       <p class="open">Open to Summer 2027 internships.</p>
       <div class="acts">
@@ -115,19 +115,20 @@ const mini = data.tiers.map((t, i) => {
   .cap-m { display: none; }
   .tile-cap {
     margin-top: 0.8rem; display: flex; align-items: baseline; gap: 0.4em; width: max-content; white-space: nowrap;
-    font-family: var(--font-label); font-size: var(--step-label); letter-spacing: var(--track); text-transform: uppercase; font-weight: 500; color: var(--muted);
+    font-family: var(--font-label); font-size: var(--step-label); letter-spacing: var(--track); text-transform: uppercase; font-weight: 500; color: var(--text);
   }
   .cap-b { display: inline-flex; align-items: baseline; gap: 0.9em; }
   .cap-time { color: var(--gold); position: relative; padding-left: 0.9em; }
   .cap-time::before { content: ''; position: absolute; left: 0; top: 50%; width: 0.5em; height: 1px; background: var(--gold); opacity: 0.7; }
 
-  .tile-art { right: 7%; top: 16%; width: 19%; transition: transform var(--dur-2) var(--ease-out); }
-  .tile-art svg { width: 100%; height: auto; padding: 1.1cqw; border: 1px solid var(--line); background: #000; fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-2); }
-  .tile-art .m { stroke-width: 2.2; }
+  .tile-art { right: 4.5%; top: 14%; width: 25%; transition: transform var(--dur-2) var(--ease-out); }
+  .tile-art svg { width: 100%; height: auto; padding: 1.1cqw; border: 1px solid var(--line-strong); background: #000; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-2); }
+  .tile-art .m { stroke-width: 3.2; }
+  .tile-art .ax { stroke: var(--muted); stroke-width: 0.8; }
   .tile-art:hover { transform: translateY(-4px); }
   .tile-art:hover svg { stroke: var(--text); }
-  .art-cap { display: block; text-wrap: balance; margin-top: 0.8rem; font-family: var(--font-label); font-size: var(--step-label); line-height: 1.4; letter-spacing: var(--track); text-transform: uppercase; font-weight: 500; color: var(--muted); transition: color var(--dur-2); }
-  .tile-art:hover .art-cap { color: var(--text); }
+  .art-cap { display: block; text-wrap: balance; margin-top: 0.8rem; font-family: var(--font-label); font-size: var(--step-label); line-height: 1.4; letter-spacing: var(--track); text-transform: uppercase; font-weight: 500; color: var(--text); transition: color var(--dur-2); }
+  .tile-art:hover .art-cap { color: var(--gold); }
   /* draws in once, after the load-in */
   :global(.js-motion) .tile-art path { stroke-dasharray: 1; animation: draw 900ms var(--ease-out) calc(1700ms + var(--n) * 90ms) backwards; }
   @keyframes draw { from { stroke-dashoffset: 1; } }
@@ -137,6 +138,7 @@ const mini = data.tiers.map((t, i) => {
     font-family: var(--font-label); font-size: var(--step-0); line-height: 1.4; font-weight: 500; color: var(--text);
   }
   .ident p { text-wrap: balance; }
+  .ident .title { margin-bottom: 0.3rem; }
   .open { color: var(--gold); }
   .acts { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
   .cue {
@@ -180,17 +182,23 @@ const mini = data.tiers.map((t, i) => {
     }
     @container (max-width: 960px) {
       .tile-play { top: 25%; }
-      .ident { width: 29%; bottom: -5%; }
-      .ident p { font-size: var(--step-label); }
+      /* no room for the large first line beside the surname, so all of it is body size */
+      .ident { width: 28%; bottom: -5%; }
+      .ident .title { margin: 0; font: inherit; letter-spacing: 0; }
     }
   }
   @media (max-width: 1100px) and (min-width: 761px) {
-    .ident { width: 29%; font-size: var(--step-label); }
+    .ident { width: 28%; }
     .ring { width: 36px; height: 36px; }
   }
 
   /* upright tablets: the hero is only as tall as its picture needs */
-  @media (max-width: 1000px) and (min-width: 761px) and (orientation: portrait) { .hero { height: 82vw; } }
+  @media (max-width: 1000px) and (min-width: 761px) and (orientation: portrait) {
+    .hero { height: auto; min-height: 0; padding-bottom: 5rem; }
+    .frame { width: 100%; margin-bottom: 13.5rem; }
+    .ident { bottom: auto; top: 103%; width: 60%; } /* under the picture, where it has room at full size */
+    .ident .title { margin-bottom: 0.3rem; font: 500 var(--step-title) / 1.1 var(--font-serif); letter-spacing: -0.01em; }
+  }
 
   /* Phones: name / photo with tiles either side / surname */
   @media (max-width: 760px) {
@@ -204,7 +212,9 @@ const mini = data.tiers.map((t, i) => {
     .tile { position: relative; inset: auto; }
     .tile-play { grid-area: pl; width: 112%; margin-right: -12%; align-self: end; margin-bottom: 14%; z-index: 3; }
     .tile-art { grid-area: ar; width: 118%; margin-left: -18%; align-self: start; margin-top: 12%; z-index: 3; }
-    .tile-art svg { padding: 2vw; }
+    .tile-art svg { padding: 1.6vw; stroke-width: 2.6; }
+    .tile-art .m { stroke-width: 4.4; }
+    .tile-art .ax { stroke-width: 1.2; }
     .art-cap { display: none; }
     .ring { width: 36px; height: 36px; }
     /* phones: a deliberate two-line label, then the running time */
@@ -212,7 +222,7 @@ const mini = data.tiers.map((t, i) => {
     .tile-cap { display: none; }
     .cap-m {
       display: flex; align-items: center; gap: 0.6rem; grid-area: cm; margin-top: 1.4rem;
-      font-size: var(--step-label); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; color: var(--muted);
+      font-size: var(--step-label); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; color: var(--text);
     }
     .cap-m > span:last-child:not(.cap-m-dot) { color: var(--gold); }
     .cap-m2 { grid-area: c2; margin-top: 0; min-height: 44px; }
