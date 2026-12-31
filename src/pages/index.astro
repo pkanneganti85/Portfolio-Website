@@ -9,6 +9,7 @@ import Beyond from '../components/Beyond.astro';
 import Skills from '../components/Skills.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import BgTrial from '../components/BgTrial.astro';
 ---
 <Base>
   <Nav />
@@ -22,6 +23,7 @@ import Footer from '../components/Footer.astro';
     <Contact />
   </main>
   <Footer />
+  {import.meta.env.PUBLIC_BG_TRIAL && <BgTrial />}
 </Base>
 
 <script>
