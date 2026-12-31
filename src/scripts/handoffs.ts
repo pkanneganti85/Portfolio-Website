@@ -13,7 +13,7 @@ const ink = (path: SVGPathElement, total: number, drawn: number) => { path.style
 const margin = (wrapLeft: number) => wrapLeft - Math.min(30, wrapLeft / 2);
 
 const about = q<HTMLElement>('.about'), work = q<HTMLElement>('.experience'), rail = q<HTMLElement>('.rail');
-const beach = q<HTMLImageElement>('.p-espresso img'), seam = q<HTMLElement>('.p-stone'), gold = q<SVGPathElement>('[data-handoff="rail"] path');
+const beach = q<HTMLImageElement>('.p-oxblood img'), seam = q<HTMLElement>('.p-stone'), gold = q<SVGPathElement>('[data-handoff="rail"] path');
 const horizon = () => {
   if (!about || !work || !rail || !beach || !seam || !gold) return;
   const vh = window.innerHeight, top = work.getBoundingClientRect().top, r = rail.getBoundingClientRect();
