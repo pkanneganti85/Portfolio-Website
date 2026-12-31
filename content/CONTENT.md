@@ -38,6 +38,7 @@ Apr 2025 – Mar 2026 · Remote
 - Built a React + Firebase ticketing component with ticket creation, editing, search, pagination, and filtering.
 - Implemented three-level role-based access and Discord OAuth; shipped code via GitHub pull requests.
 - Repo: https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app
+- Pull requests (Prabhav's own, both merged; linked Dec 31 2026): https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app/pull/65 and https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app/pull/66
 
 ## Projects
 

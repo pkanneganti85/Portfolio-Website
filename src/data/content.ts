@@ -82,7 +82,11 @@ export const experience: Job[] = [
       'Built a React + Firebase ticketing component with ticket creation, editing, search, pagination, and filtering.',
       'Implemented three-level role-based access and Discord OAuth; shipped code via GitHub pull requests.',
     ],
-    links: [{ label: 'Repo on GitHub', href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app' }],
+    links: [
+      { label: 'Ticketing app PR', href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app/pull/65' },
+      { label: 'Ticketing nav PR', href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app/pull/66' },
+      { label: 'Repo on GitHub', href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app' },
+    ],
   },
 ];
 
