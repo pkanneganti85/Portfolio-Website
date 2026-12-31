@@ -1,7 +1,6 @@
 // The two drawn joins between sections. Both lines keep to the same left margin and are drawn by scrolling.
 // 01 to 02: the horizon in the beach photo runs out of the picture, turns down the margin and becomes the timeline's gold line.
-// 03 to 04: the last ink stroke sweeps left, turns gold as it enters the green, runs down the side like the straight of a
-//           track and merges into the bend under 04.
+// 03 to 04: the last ink stroke sweeps left, turns gold as it enters the green and fades out beside the track badge.
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pinned = window.matchMedia('(min-width: 1000px) and (min-height: 640px)'); // when About has its moving panels
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -42,23 +41,23 @@ const horizon = () => {
   ink(gold, total, lead + (total - lead) * clamp((pen - y - R) / (end - y - R)));
 };
 
-const paper = q<HTMLElement>('.projects'), works = q<HTMLElement>('.works'), green = q<HTMLElement>('.beyond'), bend = q<SVGElement>('.bend');
+const paper = q<HTMLElement>('.projects'), works = q<HTMLElement>('.works'), stage = q<HTMLElement>('.beyond .stage'), seal = q<SVGElement>('.seal');
 const stroke = [...document.querySelectorAll<SVGPathElement>('[data-handoff="lane"] path')], fade = q<SVGLinearGradientElement>('#ink-to-gold');
 let lane = { y: 0, R: 0, lead: 0, end: 0, total: 0 };
 const layLane = () => {
-  if (!paper || !works || !green || !bend || !fade) return;
+  if (!paper || !works || !stage || !seal || !fade) return;
   const s = paper.getBoundingClientRect(), wr = works.getBoundingClientRect(), vw = document.documentElement.clientWidth;
-  const pad = s.bottom - wr.bottom, y = wr.bottom - s.top + pad * 0.42, lx = margin(wr.left), mid = vw / 2, R = Math.min(120, pad * 0.62);
-  const bh = bend.getBoundingClientRect().height, base = s.height + green.offsetHeight - 1;
-  const track = (x: number) => { const u = x / vw; return base + (bh / 120) * (-24 + 284 * u * (1 - u)); }; // the first lane of the bend
-  const mx = lx + Math.max(80, vw * 0.11), slope = (track(mx) - track(mx - 20)) / 20;
-  const sweep = (o: number, from: number) => `M${mid + from} ${y + o}C${mid} ${y - 7 + o} ${mid - (mid - lx) * 0.25} ${y + 7 + o} ${mid - (mid - lx) * 0.45} ${y + o * 0.6}S${lx + R * 1.5} ${y - 5 + o * 0.3} ${lx + R} ${y + 2}C${lx + R * 0.4} ${y + 9} ${lx} ${y + R * 0.45} ${lx} ${y + R}`;
+  const pad = s.bottom - wr.bottom, y = wr.bottom - s.top + pad * 0.42, lx = margin(wr.left), mid = vw / 2, R = Math.min(120, pad * 0.62, vw * 0.12);
+  // measured inside the stage, which is pinned while 04 plays; on phones the badge sits on the margin, so the line stops above it
+  const b = seal.getBoundingClientRect(), end = s.height + b.top - stage.getBoundingClientRect().top + (b.left < lx + 8 ? -6 : b.height * 0.6);
+  const joint = mid - (mid - lx) * 0.45, gap = (joint - lx - R) * 0.4, wave = Math.min(7, gap * 0.08); // the wave flattens on phones, where there is little room
+  const sweep = (o: number, from: number) => `M${mid + from} ${y + o}C${mid} ${y - wave + o} ${joint + gap} ${y + wave + o} ${joint} ${y + o * 0.6}C${joint - gap} ${y - wave + o * 0.3} ${lx + R + gap} ${y - wave} ${lx + R} ${y}C${lx + R * 0.4} ${y + wave * ((R * 0.6) / gap)} ${lx} ${y + R * 0.45} ${lx} ${y + R}`;
   stroke[0].setAttribute('d', sweep(0, 62)); // measured first without the straight
   const lead = stroke[0].getTotalLength();
-  stroke[0].setAttribute('d', `${sweep(0, 62)}L${lx} ${track(lx) - 90}C${lx} ${track(lx) - 20} ${mx - 60} ${track(mx) - slope * 60} ${mx} ${track(mx)}`);
+  stroke[0].setAttribute('d', `${sweep(0, 62)}L${lx} ${end}`);
   stroke[1].setAttribute('d', sweep(-3.4, 70)); stroke[2].setAttribute('d', sweep(3.6, 54));
-  fade.setAttribute('y1', String(s.height - 12)); fade.setAttribute('y2', String(s.height + 40));
-  lane = { y, R, lead, end: track(mx), total: stroke[0].getTotalLength() };
+  fade.setAttribute('y1', String(s.height - 12)); fade.setAttribute('y2', String(end));
+  lane = { y, R, lead, end, total: stroke[0].getTotalLength() };
 };
 const track = () => {
   if (!paper || !stroke.length) return;
