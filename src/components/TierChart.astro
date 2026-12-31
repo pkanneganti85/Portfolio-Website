@@ -3,10 +3,10 @@
 // Numbers: src/data/critic-tiers.json (scripts/critic-tiers.py). No chart library.
 import { data, isHigh, logY, type Tier } from '../lib/tiers';
 import { wobPath } from '../lib/ink';
-interface Props { report: string }
-const { report } = Astro.props;
+interface Props { report: string; frame: string }
+const { report, frame } = Astro.props;
 
-const W = 460, H = 356, L = 42, R = 456, T = 58, B = 312, BW = 44;
+const W = 560, H = 350, L = 54, R = 556, T = 62, B = 298, BW = 54;
 const y = logY(B, T);
 const tiers = data.tiers as Tier[];
 const step = (R - L) / tiers.length;
@@ -29,12 +29,13 @@ const finding = `Box plot of global sales by critic score for ${games} games: ga
 ---
 <figure class="tc" data-tier-chart data-reveal="chart">
   <div class="tc-plot">
-    <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={finding}>
+    <svg class="ink-frame" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"><path d={frame} /></svg>
+    <svg class="plot" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={finding}>
       <g class="axes" aria-hidden="true">
         {[0.1, 1, 10].map((v) => (<><path class="grid" d={wobPath(Math.round(v * 40), [[L, y(v)], [R, y(v)]], 0.7, 20)} /><text x={L - 7} y={y(v) + 4} text-anchor="end">{v}M</text></>))}
         <path class="base" d={wobPath(5, [[L, B], [R, B]], 1, 16)} />
-        {cols.map((c) => <text x={c.x} y={B + 19} text-anchor="middle">{c.t.label}</text>)}
-        <text x={(L + R) / 2} y={B + 39} text-anchor="middle" class="ax-t">Critic score</text>
+        {cols.map((c) => <text x={c.x} y={B + 21} text-anchor="middle" class="tick-x">{c.t.label}</text>)}
+        <text x={(L + R) / 2} y={B + 44} text-anchor="middle" class="ax-t">Critic score</text>
         <text x="0" y={T - 14} class="ax-t">Copies sold</text>
       </g>
       {cols.map((c) => (
@@ -48,8 +49,8 @@ const finding = `Box plot of global sales by critic score for ${games} games: ga
         </g>
       ))}
       <g class="note" aria-hidden="true">
-        <text x={R} y="15" text-anchor="end" class="note-a">80+ sells about {Math.round(hi80.median / lo80.median)}× the median</text>
-        <text x={R} y="34" text-anchor="end">Top seller {hi80.max}M, median {hi80.median}M vs {lo80.median}M</text>
+        <text x={R} y="12" text-anchor="end" class="note-a">80+ sells about {Math.round(hi80.median / lo80.median)}× the median</text>
+        <text x={R} y="36" text-anchor="end">Top seller {hi80.max}M, median {hi80.median}M vs {lo80.median}M</text>
       </g>
     </svg>
     <dl class="tip" data-tip hidden aria-hidden="true"></dl>
@@ -63,22 +64,23 @@ const finding = `Box plot of global sales by critic score for ${games} games: ga
 
 <style>
   .tc { margin: 0; color: var(--ink-c); }
-  .tc-plot { position: relative; }
+  .tc-plot { position: relative; container-type: inline-size; padding: 7% 8% 5%; background: var(--apricot); }
+  .tc-plot .ink-frame { position: absolute; inset: 0; height: 100%; stroke-width: 1.6; pointer-events: none; }
+  .ink-frame path { vector-effect: non-scaling-stroke; }
   svg { width: 100%; height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  text { fill: var(--pmuted); stroke: none; font-family: var(--font-label); font-size: 12px; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
+  text { fill: var(--pmuted); stroke: none; font-family: var(--font-label); font-size: 10.5px; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
   .note text { fill: var(--ink-c); }
-  .note .note-a { font-size: 14px; }
   .grid { stroke-width: 0.7; opacity: 0.28; }
   .base { stroke-width: 1.3; }
   .hit { fill: transparent; stroke: none; }
   .tier { cursor: pointer; outline: none; }
-  .fill { fill: rgba(18, 18, 18, 0.07); }
+  .fill { fill: rgba(36, 26, 22, 0.07); }
   .med { stroke-width: 2.6; }
   .hi { stroke: var(--pgold); }
-  .hi .fill { fill: rgba(138, 109, 47, 0.24); }
+  .hi .fill { fill: rgba(107, 74, 22, 0.24); }
   .fill, .tier path { transition: fill 200ms; }
-  .tier:hover .fill, .tier:focus .fill, .tier.is-on .fill { fill: rgba(18, 18, 18, 0.2); }
-  .hi:hover .fill, .hi:focus .fill, .hi.is-on .fill { fill: rgba(138, 109, 47, 0.45); }
+  .tier:hover .fill, .tier:focus .fill, .tier.is-on .fill { fill: rgba(36, 26, 22, 0.2); }
+  .hi:hover .fill, .hi:focus .fill, .hi.is-on .fill { fill: rgba(107, 74, 22, 0.45); }
   .tier:focus-visible .hit { stroke: var(--ink-c); stroke-width: 1.4; }
 
   /* draws once on view: axes fade, boxes grow out of the median, whiskers extend, then the note writes in */
@@ -94,16 +96,20 @@ const finding = `Box plot of global sales by critic score for ${games} games: ga
 
   .tip {
     position: absolute; z-index: 3; top: 16%; translate: -50% 0; display: grid; grid-template-columns: auto auto; gap: 0.1rem 1rem; padding: 0.7rem 0.9rem;
-    background: var(--ink-c); color: var(--paper); font-family: var(--font-label); font-size: 0.8rem; line-height: 1.4; pointer-events: none; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums;
+    background: var(--ink-c); color: var(--paper); font-family: var(--font-label); font-size: var(--step-label); line-height: 1.4; pointer-events: none; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums;
   }
   .tip[hidden] { display: none; }
   .tip :global(dt), .tip :global(dd) { margin: 0; }
   .tip :global(dd) { text-align: right; }
   .tip :global(.h) { grid-column: 1 / -1; text-align: left; font-weight: 500; }
-  figcaption { margin-top: 1rem; font-family: var(--font-label); font-size: 0.85rem; line-height: 1.5; color: var(--pmuted); }
-  figcaption a { color: var(--ink-c); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  figcaption { margin-top: 1rem; font-size: var(--step-label); line-height: 1.5; color: var(--pmuted); }
+  figcaption a { color: var(--ink-c); text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
 
-  @media (max-width: 560px) { text { font-size: 15px; } .note .note-a { font-size: 16px; } }
+  /* 13px on screen at every width */
+  @container (max-width: 700px) { text { font-size: 13px; } }
+  @container (max-width: 540px) { text { font-size: 16px; } }
+  @container (max-width: 440px) { text { font-size: 20px; } .tick-x { font-size: 18px; } }
+  @media (max-width: 600px) { .tc-plot { padding-inline: 4%; } }
 </style>
 
 <script>

@@ -12,14 +12,13 @@ const covers = { site, slide } as const;
 
 const edge = dryEdge(31);
 const stroke = swash(47, 1000, 170);
-const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
 ---
 <section class="section projects" id="projects" aria-labelledby="proj-title">
   <svg class="edge edge-top" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path id="dry-edge" d={edge} /></svg>
   <svg class="edge edge-bot" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><use href="#dry-edge" /></svg>
   <svg class="handoff" data-handoff="lane" aria-hidden="true">
-    <defs><linearGradient id="ink-to-gold" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#121212" /><stop offset="0.25" stop-color="#c9a94e" /><stop offset="0.5" stop-color="#c9a94e" /><stop offset="1" stop-color="#c9a94e" stop-opacity="0" /></linearGradient></defs>
-    <path stroke="url(#ink-to-gold)" stroke-width="2.4" /><path stroke="#121212" stroke-width="1.5" /><path stroke="#121212" stroke-width="1.2" />
+    <defs><linearGradient id="ink-to-gold" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#241a16" /><stop offset="0.25" stop-color="#c6a15b" /><stop offset="0.5" stop-color="#c6a15b" /><stop offset="1" stop-color="#c6a15b" stop-opacity="0" /></linearGradient></defs>
+    <path stroke="url(#ink-to-gold)" stroke-width="2.4" /><path stroke="#241a16" stroke-width="1.5" /><path stroke="#241a16" stroke-width="1.2" />
   </svg>
   <div class="ghost-box"><p class="ghost" aria-hidden="true" data-word="Work" data-depth="0.9"></p></div>
   <div class="wrap">
@@ -36,35 +35,35 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
 
     <ol class="works" role="list">
       {projects.map((p, i) => (
-        <li class={`work ${i % 2 ? 'work-flip' : ''} card`}>
+        <li class="work card">
           {i > 0 && <svg class="divider" viewBox="0 0 120 12" aria-hidden="true"><path d={wobPath(60 + i * 7, [[3, 6], [60, 5], [117, 7]], 2, 6)} /></svg>}
-          <article class="card-inner">
+          <article class="card-inner grid">
             <div class="media">
-              <span class="w-num" aria-hidden="true" data-depth="-0.16">0{i + 1}</span>
-              {p.image === 'chart' ? <TierChart report={p.links[0].href} /> : (
+              {p.image === 'chart' ? <TierChart report={p.links[0].href} frame={framePath(80, 400, 250)} /> : (
               <figure class={`cover cover-${p.image}`} data-reveal>
-                <Picture src={covers[p.image]} formats={['avif', 'webp']} widths={[480, 720, 960, 1200]} sizes="(max-width: 760px) 92vw, 560px" alt={p.imageAlt ?? ''} loading="lazy" decoding="async" />
-                <svg class="ink-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d={framePath(80 + i * 11, 400, 300)} /></svg>
-                {p.badge && <span class="badge">{p.badge}</span>}
+                <Picture src={covers[p.image]} formats={['avif', 'webp']} widths={[480, 720, 960, 1200]} sizes="(max-width: 999px) 84vw, 700px" alt={p.imageAlt ?? ''} loading="lazy" decoding="async" />
+                <svg class="ink-frame" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"><path d={framePath(80 + i * 11, 400, 250)} /></svg>
               </figure>
               )}
             </div>
-            <div class="body" data-reveal style="--d:1" data-depth="0.1">
-              <p class="meta"><span>{p.context}</span><span class="dotsep" aria-hidden="true">·</span><span>{p.date}</span></p>
-              <h3 class="title"><a class="ink-u" data-peek-for href={p.links[0].href} target="_blank" rel="noopener">{p.title}<span class="sr-only"> ({p.links[0].label}, opens in a new tab)</span><svg viewBox="0 0 200 9" preserveAspectRatio="none" aria-hidden="true"><path d={underline} /></svg></a></h3>
-              <p class="summary">{p.summary}</p>
+            <div class="body" data-reveal>
+              <span class="w-num" aria-hidden="true">0{i + 1}</span>
+              <p class="meta label"><span>{p.context}</span><span>{p.date}</span></p>
+              <h3 class="title"><a data-peek-for href={p.links[0].href} target="_blank" rel="noopener">{p.title}<span class="sr-only"> ({p.links[0].label}, opens in a new tab)</span></a></h3>
+              {p.badge && <p class="badge">{p.badge}</p>}
+              <p>{p.summary}</p>
               {p.facts && (
-                <ul class="facts" role="list" aria-label="Key findings">
+                <ul class="dash" role="list" aria-label="Key findings">
                   {p.facts.map((f) => <li>{f}</li>)}
                 </ul>
               )}
-              <p class="mine"><b>My part</b>{p.mine}</p>
-              <p class="chips" aria-label="Tools and topics">{p.tags.map((t) => t.replaceAll(' ', '\u00a0')).join('\u00a0· ')}</p>
+              <p class="mine"><b class="label">My part</b>{p.mine}</p>
+              <p class="chips label" aria-label="Tools and topics">{p.tags.map((t) => t.replaceAll(' ', '\u00a0')).join('\u00a0· ')}</p>
               {p.links.length > 0 && (
-                <div class="links">
+                <div class="lks">
                   {p.links.map((l) => (
-                    <a href={l.href} target="_blank" rel="noopener" class="plink">
-                      <span class="ink-u">{l.label}<svg viewBox="0 0 200 9" preserveAspectRatio="none" aria-hidden="true"><path d={underline} /></svg></span><span class="sr-only"> for {p.title} (opens in a new tab)</span> <Icon name="arrow" />
+                    <a href={l.href} target="_blank" rel="noopener" class="lk">
+                      {l.label}<span class="sr-only"> for {p.title} (opens in a new tab)</span> <Icon name="arrow" />
                     </a>
                   ))}
                 </div>
@@ -82,23 +81,23 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
 
 <style>
   .projects {
-    --paper: #efebe0; --ink-c: #121212; --pgold: #8a6d2f; --pmuted: #5c574e; --pbody: #3a362f;
-    --label: var(--pmuted); --label-num: var(--ink-c);
-    z-index: 2; background: var(--paper); color: var(--pbody); isolation: isolate;
+    --paper: var(--ivory); --ink-c: var(--ink); --pgold: var(--gold-ink); --pmuted: var(--ink-muted); --accent: var(--gold-ink);
+    --label: var(--pmuted); --label-num: var(--gold-ink);
+    z-index: 2; background: var(--paper); color: var(--ink-body); isolation: isolate;
   }
   /* paper grain */
   .projects::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('/grain.png') 0 0 / 128px; opacity: 0.04; pointer-events: none; }
   .projects :global(:focus-visible) { outline-color: var(--ink-c); }
-  .edge { position: absolute; left: 0; width: max(100%, 1000px); max-width: none; height: 56px; fill: #ebe7dc; /* paper with the grain averaged in, so there is no seam */ pointer-events: none; }
+  .edge { position: absolute; left: 0; width: max(100%, 1000px); max-width: none; height: 56px; fill: #ede5d9; /* paper with the grain averaged in, so there is no seam */ pointer-events: none; }
   .edge-top { bottom: calc(100% - 1px); }
   .edge-bot { top: calc(100% - 1px); rotate: 180deg; }
   /* faint print on the paper; drawn from an attribute so it is not read or contrast-checked as text */
   .ghost-box { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; } /* keeps the word off the section above */
-  .ghost { position: absolute; right: var(--gutter); top: 0.12em; z-index: -1; font-family: var(--font-serif); font-size: clamp(9rem, 30vw, 27rem); line-height: 0.8; text-transform: uppercase; letter-spacing: -0.02em; color: rgba(18, 18, 18, 0.035); pointer-events: none; }
+  .ghost { position: absolute; right: var(--gutter); top: 0.12em; z-index: -1; font-family: var(--font-serif); font-size: clamp(9rem, 30vw, 27rem); line-height: 0.8; text-transform: uppercase; letter-spacing: -0.02em; color: rgba(36, 26, 22, 0.035); pointer-events: none; }
   .ghost::before { content: attr(data-word); }
 
   /* the title is lettered in paper on one dry-brush stroke of ink */
-  .p-head { margin-bottom: 6rem; }
+  .p-head { margin-bottom: 4rem; }
   .p-title { position: relative; width: fit-content; margin: 1.5rem 0 0 -0.75rem; padding: 0.8rem 7rem 1.2rem 2rem; }
   .p-title svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--ink-c); }
   .paint { fill: none; stroke: #fff; stroke-width: 230; stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -109,45 +108,27 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
 
   .divider { width: 120px; height: 12px; margin: 6rem auto; overflow: visible; fill: none; stroke: var(--ink-c); stroke-width: 2.4; stroke-linecap: round; }
 
-  /* hand-drawn underline: draws in on hover or focus, erases on the way out */
-  .ink-u { position: relative; display: inline-block; }
-  .ink-u svg { position: absolute; left: 0; bottom: -0.16em; width: 100%; height: 9px; max-width: none; overflow: visible; fill: none; stroke: var(--ink-c); stroke-width: 2.2; stroke-linecap: round; clip-path: inset(-6px 100% -6px 0); transition: clip-path 350ms var(--ease-out); }
-  .ink-u path { vector-effect: non-scaling-stroke; }
-  .ink-u:hover svg, .ink-u:focus-visible svg, .plink:hover .ink-u svg, .plink:focus-visible .ink-u svg { clip-path: inset(-6px -4px -6px -4px); }
+  /* text on column 1, picture from column 5, the same for all three */
+  .card-inner { position: relative; align-items: center; }
+  .body { grid-column: 1 / span 4; display: grid; gap: 1rem; }
+  .media { grid-column: 5 / -1; }
+  .w-num { font-family: var(--font-serif); font-size: var(--step-h2); line-height: 0.8; color: var(--pgold); }
+  .meta { display: grid; gap: 0.25rem; color: var(--pmuted); }
+  .title { color: var(--ink-c); }
+  .title a { text-decoration: underline transparent 1px; text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-2); }
+  .title a:hover { text-decoration-color: currentColor; }
+  .badge { font-weight: 500; color: var(--pgold); }
+  .mine { color: var(--ink-c); }
+  .mine b { display: block; color: var(--pmuted); }
+  .chips { color: var(--pmuted); }
 
-  /* one project per spread, image and text alternating sides */
-  .card-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 0 4rem; align-items: center; }
-  .work-flip .card-inner { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
-  .work-flip .media { order: 2; }
-  .work-flip .body { order: 1; }
-
-  .media { display: grid; gap: 1rem; }
-  .cover { position: relative; margin: 0; aspect-ratio: 4 / 3; }
-  .cover :global(picture) { position: absolute; inset: 3px; overflow: hidden; }
-  .cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .cover-site :global(img) { object-position: 50% 0; }
-  .cover-slide { aspect-ratio: 16 / 9; }
+  /* one mount for every picture: apricot, inked round the edge. Screenshots are printed on it in ink and show their own colours on hover. */
+  .cover { position: relative; display: grid; place-items: center; margin: 0; aspect-ratio: 16 / 10; background: var(--apricot); }
+  .cover :global(picture) { position: relative; width: 84%; background: var(--ivory); overflow: hidden; }
+  .cover :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; filter: sepia(0.35) saturate(0.3) contrast(1.06); transition: filter 500ms var(--ease-out); }
+  .cover:hover :global(img) { filter: none; }
   .ink-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink-c); stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
   .ink-frame path { vector-effect: non-scaling-stroke; }
-  .badge { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; padding: 0.5rem 1rem; background: var(--ink-c); color: var(--paper); font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
-  .w-num { display: block; font-family: var(--font-serif); font-size: clamp(3.6rem, 7vw, 6.4rem); line-height: 0.8; color: var(--pgold); font-weight: 400; margin-left: -0.04em; }
-  .work-flip .w-num { text-align: right; margin: 0 -0.04em 0 0; }
-
-  .body { display: grid; gap: 1rem; align-content: center; }
-  .meta { display: flex; flex-wrap: wrap; gap: 0 0.5rem; font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--pmuted); }
-  .title { color: var(--ink-c); font-weight: 500; font-size: var(--step-title); line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
-  .summary { max-width: 52ch; }
-  .mine { max-width: 52ch; color: var(--ink-c); }
-  .mine b { display: block; font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pmuted); }
-  .facts { display: grid; gap: 0.5rem; max-width: 52ch; }
-  .facts li { position: relative; padding-left: 1.5rem; }
-  .facts li::before { content: ''; position: absolute; left: 0; top: 0.78em; width: 0.7rem; height: 1.5px; background: var(--pgold); }
-  .chips { font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--pmuted); }
-  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-  .plink { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-family: var(--font-label); color: var(--ink-c); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
-  .plink .ink-u svg { bottom: -0.5em; }
-  .plink > :global(svg) { width: 1rem; height: 1rem; transition: transform var(--dur-2) var(--ease-out); }
-  .plink:hover > :global(svg) { transform: translate(2px, -2px); }
 
   /* title hover preview: one element, reused; mouse only (see the script) */
   .peek { position: fixed; left: 0; top: 0; z-index: 5; width: 264px; pointer-events: none; will-change: transform; }
@@ -158,19 +139,14 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
   .peek-pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .peek-pic :global(svg) { width: 92%; height: 92%; fill: none; stroke: var(--ink-c); stroke-width: 2; stroke-linecap: round; }
   .peek-pic :global(.hi) { stroke: var(--pgold); }
-  .peek-pic :global(.fill) { fill: rgba(18, 18, 18, 0.07); }
-  .peek-pic :global(.hi .fill) { fill: rgba(138, 109, 47, 0.24); }
+  .peek-pic :global(.fill) { fill: rgba(36, 26, 22, 0.07); }
+  .peek-pic :global(.hi .fill) { fill: rgba(107, 74, 22, 0.24); }
 
-  @media (max-width: 480px) { .badge { padding-inline: 0.75rem; letter-spacing: 0.04em; } }
-  @media (max-width: 860px) {
-    .p-head { margin-bottom: 4rem; }
+  @media (max-width: 999px) {
     .p-title { padding: 0.7rem 4rem 1rem 1.4rem; }
     .divider { margin-block: 4rem; }
-    .meta { flex-direction: column; gap: 0.25rem; }
-    .meta .dotsep { display: none; }
-    .card-inner, .work-flip .card-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-    .work-flip .media, .work-flip .body { order: 0; }
-    .w-num, .work-flip .w-num { text-align: left; margin: 0; font-size: 3.4rem; }
+    .body, .media { grid-column: 1 / -1; }
+    .card-inner { row-gap: 1.5rem; }
   }
 </style>
 
@@ -201,11 +177,11 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
           if (img.complete && img.currentSrc) take(); else img.addEventListener('load', take, { once: true });
           pics.set(a, copy);
         } else { // the chart: copy its marks, without the axes, labels or focus stops
-          const svg = card.querySelector('.tc-plot svg')!.cloneNode(true) as SVGElement;
+          const svg = card.querySelector('.tc-plot .plot')!.cloneNode(true) as SVGElement;
           svg.querySelectorAll('.axes, .note, .hit').forEach((n) => n.remove());
           svg.querySelectorAll('.tier').forEach((n) => { n.removeAttribute('tabindex'); n.removeAttribute('role'); n.removeAttribute('aria-label'); });
           svg.querySelectorAll<SVGElement>('.bx, .wh, .med').forEach((n) => { n.style.transform = 'none'; n.style.opacity = '1'; n.style.transition = 'none'; }); // always the finished chart
-          svg.setAttribute('viewBox', '30 44 440 276');
+          svg.setAttribute('viewBox', '30 44 540 276');
           pics.set(a, svg);
         }
       });
