@@ -60,20 +60,24 @@ const first = years[0], last = years[years.length - 1];
 </section>
 
 <style>
-  .experience { --l: 0.35; background: var(--bg); isolation: isolate; }
+  /* blue hour: midnight navy with the last warm light through a window */
+  .experience {
+    --bg: #101c30; --text: #edeae4; --muted: #b1bbc9; --dim: #8b97a8; --gold: #cfab66; --champagne: #e0c48c; --line: rgba(200, 214, 235, 0.14); --line-strong: rgba(200, 214, 235, 0.28);
+    --l: 0.35; background: var(--bg); color: #d6d9dd; isolation: isolate;
+  }
   /* --l runs from 0 (first role) to 1 (last role); see scripts/interactions.ts */
   .dusk { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 22rem, #000 calc(100% - 24rem), transparent); mask-image: linear-gradient(transparent, #000 22rem, #000 calc(100% - 24rem), transparent); }
   .dusk-view { position: sticky; top: 0; height: 100svh; }
   .window {
     position: absolute; right: 5vw; top: 12svh; width: min(34vw, 32rem); height: 62svh; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.1rem;
-    filter: blur(13px); opacity: calc(0.2 - 0.09 * var(--l)); will-change: transform; transform-origin: 70% 0;
+    filter: blur(13px); opacity: calc(0.21 - 0.08 * var(--l)); will-change: transform; transform-origin: 70% 0;
     transform: translate3d(calc(var(--l) * -13vw), calc(var(--l) * 20svh), 0) skew(calc(-13deg - 17deg * var(--l)), -9deg) scaleY(calc(0.9 + 0.28 * var(--l)));
   }
   .window i { background: linear-gradient(200deg, #ffe2b4, #d99a55); }
   /* the role being read keeps its full brightness; the others step back a little but stay readable */
   .when, .role, .org, .bullets, .job-link { transition: opacity 600ms var(--ease-out); }
-  .timeline.has-now .job:not(.is-now, :hover, :focus-within) :is(.when, .role, .bullets, .job-link) { opacity: 0.72; }
-  .timeline.has-now .job:not(.is-now, :hover, :focus-within) .org { opacity: 0.86; } /* its grey text has less to give */
+  .timeline.has-now .job:not(.is-now, :hover, :focus-within) :is(.when, .role, .bullets, .job-link) { opacity: 0.78; }
+  .timeline.has-now .job:not(.is-now, :hover, :focus-within) .org { opacity: 0.92; } /* its grey text has less to give */
   .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: max(100%, 1000px); max-width: none; height: 56px; fill: var(--bg); pointer-events: none; }
   .exp-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'head years' 'jobs years'; gap: 4rem; }
   .exp-head { grid-area: head; display: grid; gap: 1.5rem; }
@@ -94,10 +98,10 @@ const first = years[0], last = years[years.length - 1];
   .rail-fill { position: absolute; inset: 0; background: var(--gold); transform-origin: top; transform: scaleY(var(--p, 1)); }
   .job::after {
     content: ''; position: absolute; left: calc(-1 * var(--pad) - 3.5px); top: 2.95rem; width: 8px; height: 8px; border-radius: 50%;
-    background: #000; border: 1px solid var(--line-strong); transition: background-color 400ms, border-color 400ms, box-shadow 400ms;
+    background: var(--bg); border: 1px solid var(--line-strong); transition: background-color 400ms, border-color 400ms, box-shadow 400ms;
   }
-  :global(.js-motion) .job:not(.is-lit)::after { background: #000; }
-  .job.is-lit::after, :global(html:not(.js-motion)) .job::after { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px rgba(198, 161, 91, 0.14); }
+  :global(.js-motion) .job:not(.is-lit)::after { background: var(--bg); }
+  .job.is-lit::after, :global(html:not(.js-motion)) .job::after { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px rgba(207, 171, 102, 0.16); }
   .jobs { border-top: 1px solid var(--line-strong); }
   .job {
     position: relative;
@@ -117,7 +121,7 @@ const first = years[0], last = years[years.length - 1];
   }
   .now::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--champagne); }
   .role { font-size: var(--step-title); font-weight: 500; letter-spacing: 0; line-height: 1.12; }
-  .org { margin-top: 0.5rem; font-weight: 500; color: var(--gold); line-height: 1.5; }
+  .org { margin-top: 0.5rem; font-weight: 500; color: #ddbf82; line-height: 1.5; } /* a lighter gold, so it holds up where the light crosses it */
   .org-note { color: var(--muted); }
   .bullets { margin-top: 1rem; padding-left: 1rem; display: grid; gap: 0.5rem; max-width: 66ch; }
   .bullets li::marker { color: var(--dim); }
@@ -131,7 +135,7 @@ const first = years[0], last = years[years.length - 1];
     .window { right: -6vw; width: 62vw; height: 54svh; opacity: calc(0.15 - 0.06 * var(--l)); }
     .exp-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'years' 'jobs'; gap: 1.5rem; }
     .years { display: contents; }
-    .years-in { grid-area: years; top: 0; z-index: 2; justify-content: flex-end; padding-block: 0.5rem; background: var(--bg); font-size: clamp(2.6rem, 9vw, 3.6rem); }
+    .years-in { grid-area: years; top: 0; z-index: 2; justify-content: flex-end; padding-block: 0.5rem; background: var(--bg); box-shadow: 0 0 14px 8px var(--bg); font-size: clamp(2.6rem, 9vw, 3.6rem); }
   }
   @media (max-width: 640px) {
     .timeline { --pad: 1.4rem; }
