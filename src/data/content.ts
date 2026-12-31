@@ -25,7 +25,7 @@ export type Job = {
   current?: boolean;
   location: string;
   bullets: string[];
-  link?: { label: string; href: string };
+  links?: { label: string; href: string }[];
 };
 
 export const experience: Job[] = [
@@ -54,6 +54,11 @@ export const experience: Job[] = [
       'Built the backend endpoint (20-case test script) and JavaScript form for a new bug-report feature; fixed shared login and API auth handling.',
       'The feature is for BoilerCrib, a Purdue housing platform with pricing, maps, and student reviews.',
     ],
+    // Prabhav's own pull requests, both open when linked (Dec 31 2026)
+    links: [
+      { label: 'Backend PR', href: 'https://github.com/Purdue-ACM-SIGAPP/boilercrib-backend/pull/102' },
+      { label: 'Frontend PR', href: 'https://github.com/Purdue-ACM-SIGAPP/boilercrib-frontend/pull/99' },
+    ],
   },
   {
     role: 'FinTech Intern',
@@ -74,13 +79,13 @@ export const experience: Job[] = [
     end: 'Mar 2026',
     location: 'Remote',
     bullets: [
-      'Built a React + Firebase ticketing component with ticket creation, editing, search, pagination, and filtering.',
-      'Implemented three-level role-based access and Discord OAuth; shipped code via GitHub pull requests.',
+      'Turned the team’s HTML ticket form and table into a React page, and wrote the form’s required-field checks and submit handling.',
+      'Part of a team building a React + Firebase ticketing system for a nonprofit; shipped code via GitHub pull requests.',
     ],
-    link: {
-      label: 'Repo',
-      href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app',
-    },
+    links: [
+      { label: 'Ticketing form code', href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app/commit/54d17d20f9c8c9c083eacae29749c4188044ac97' },
+      { label: 'Repo on GitHub', href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app' },
+    ],
   },
 ];
 
@@ -178,7 +183,7 @@ const videoGames: Use = { where: 'What Makes a Video Game Sell?', what: 'Cleaned
 const llms: Use = { where: 'Unbiased LLMs, Inspirit AI', what: 'Wrote notebook code with my teammates.' };
 const csClub: Use = { where: 'Computer Science Club, North Hunterdon High School', what: 'Taught it to peers as a club officer.' };
 const planet: Use = { where: 'Planet Protector, HackMCST X', what: 'Built the Earth Day site that took 1st in the themed track.' };
-const stemE: Use = { where: 'Digital Product Developer Intern, STEM.E', what: 'Built the ticketing component.' };
+const stemE: Use = { where: 'Digital Product Developer Intern, STEM.E', what: 'Built the ticket form page.' };
 const sigapp = 'Software Development Contributor, ACM SIGAPP';
 export const usedIn: Record<string, Use[]> = {
   Python: [videoGames, llms],
@@ -186,7 +191,7 @@ export const usedIn: Record<string, Use[]> = {
   Celonis: [{ where: 'FinTech Intern, Breakthrough Life Sciences', what: 'Helped identify duplicate invoices.' }],
   JavaScript: [{ where: sigapp, what: 'Built the bug-report form for BoilerCrib.' }, planet],
   React: [stemE],
-  Firebase: [stemE],
+  Firebase: [{ where: stemE.where, what: 'Used by the team’s ticketing system.' }],
   Java: [csClub],
   HTML: [planet],
   CSS: [planet],
