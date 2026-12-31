@@ -1,7 +1,7 @@
 // The one drawn join between sections, drawn by scrolling.
 // 01 to 02: the horizon in the beach photo runs out of the picture, turns down the margin and becomes the rule on top of the list of roles.
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const wide = window.matchMedia('(min-width: 1000px)'); // when the two photos of 01 sit side by side on the page grid
+const wide = window.matchMedia('(min-width: 1000px), (max-width: 760px)'); // where the line can start at the horizon of the beach photo
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const PEN = 0.62; // how far down the screen the pen has come by the time it reaches the list
 const HORIZON = [0.5926, 0.0118]; // in beach.jpg: height of the horizon at the left edge, and how far it drops by the right edge
@@ -18,7 +18,7 @@ const horizon = () => {
   if (!calm && (top > vh * 3 || r.top < -vh)) return; // nowhere near
   const end = r.top - top + 0.5, lx = margin(r.left), bend = Math.min(28, (r.left - lx) * 1.4);
   const jog = `L${lx} ${end - bend}Q${lx} ${end} ${lx + bend} ${end}L${r.right} ${end}`;
-  if (calm || !wide.matches) { // phones and still pages: a plain line from the top of the section
+  if (calm || !wide.matches) { // tablets and still pages: a plain line from the top of the section
     gold.setAttribute('d', `M${lx} -14${jog}`);
     const total = gold.getTotalLength();
     ink(gold, total, calm ? total : total * clamp((PEN * vh - top + 14) / (end + 14)));
