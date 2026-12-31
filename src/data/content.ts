@@ -79,12 +79,11 @@ export const experience: Job[] = [
     end: 'Mar 2026',
     location: 'Remote',
     bullets: [
-      'Built a React + Firebase ticketing component with ticket creation, editing, search, pagination, and filtering.',
-      'Implemented three-level role-based access and Discord OAuth; shipped code via GitHub pull requests.',
+      'Turned the team’s HTML ticket form and table into a React page, and wrote the form’s required-field checks and submit handling.',
+      'Part of a team building a React + Firebase ticketing system for a nonprofit; shipped code via GitHub pull requests.',
     ],
     links: [
-      { label: 'Ticketing app PR', href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app/pull/65' },
-      { label: 'Ticketing nav PR', href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app/pull/66' },
+      { label: 'Ticketing form code', href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app/commit/54d17d20f9c8c9c083eacae29749c4188044ac97' },
       { label: 'Repo on GitHub', href: 'https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app' },
     ],
   },
@@ -184,7 +183,7 @@ const videoGames: Use = { where: 'What Makes a Video Game Sell?', what: 'Cleaned
 const llms: Use = { where: 'Unbiased LLMs, Inspirit AI', what: 'Wrote notebook code with my teammates.' };
 const csClub: Use = { where: 'Computer Science Club, North Hunterdon High School', what: 'Taught it to peers as a club officer.' };
 const planet: Use = { where: 'Planet Protector, HackMCST X', what: 'Built the Earth Day site that took 1st in the themed track.' };
-const stemE: Use = { where: 'Digital Product Developer Intern, STEM.E', what: 'Built the ticketing component.' };
+const stemE: Use = { where: 'Digital Product Developer Intern, STEM.E', what: 'Built the ticket form page.' };
 const sigapp = 'Software Development Contributor, ACM SIGAPP';
 export const usedIn: Record<string, Use[]> = {
   Python: [videoGames, llms],
@@ -192,7 +191,7 @@ export const usedIn: Record<string, Use[]> = {
   Celonis: [{ where: 'FinTech Intern, Breakthrough Life Sciences', what: 'Helped identify duplicate invoices.' }],
   JavaScript: [{ where: sigapp, what: 'Built the bug-report form for BoilerCrib.' }, planet],
   React: [stemE],
-  Firebase: [stemE],
+  Firebase: [{ where: stemE.where, what: 'Used by the team’s ticketing system.' }],
   Java: [csClub],
   HTML: [planet],
   CSS: [planet],

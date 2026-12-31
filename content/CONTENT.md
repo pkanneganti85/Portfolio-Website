@@ -35,10 +35,11 @@ Jul 2025 – Sep 2026 · Princeton, NJ (Remote)
 
 ### Digital Product Developer Intern, STEM.E (nonprofit)
 Apr 2025 – Mar 2026 · Remote
-- Built a React + Firebase ticketing component with ticket creation, editing, search, pagination, and filtering.
-- Implemented three-level role-based access and Discord OAuth; shipped code via GitHub pull requests.
+- Turned the team’s HTML ticket form and table into a React page, and wrote the form’s required-field checks and submit handling.
+- Part of a team building a React + Firebase ticketing system for a nonprofit; shipped code via GitHub pull requests.
 - Repo: https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app
-- Pull requests (Prabhav's own, both merged; linked Dec 31 2026): https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app/pull/65 and https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app/pull/66
+- Form code (Prabhav's commit, linked Dec 31 2026): https://github.com/STEM-E-Youth-Career-Development-Program/volunteer-app/commit/54d17d20f9c8c9c083eacae29749c4188044ac97
+- Reworded Dec 31 2026 to what the repo history shows as Prabhav's, who no longer remembers the details. Do not claim editing, search, pagination, filtering, role-based access or Discord login unless Prabhav confirms them.
 
 ## Projects
 
