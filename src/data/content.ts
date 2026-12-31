@@ -172,17 +172,23 @@ const videoGames: Use = { where: 'What Makes a Video Game Sell?', what: 'Cleaned
 const csClub: Use = { where: 'Computer Science Club, North Hunterdon High School', what: 'Taught it to peers as a club officer.' };
 const planet: Use = { where: 'Planet Protector, HackMCST X', what: 'Built the Earth Day site that took 1st in the themed track.' };
 const stemE: Use = { where: 'Digital Product Developer Intern, STEM.E', what: 'Built the ticketing component.' };
+const sigapp = 'Software Development Contributor, ACM SIGAPP';
 export const usedIn: Record<string, Use[]> = {
   Python: [videoGames, csClub],
   pandas: [videoGames],
   Celonis: [{ where: 'FinTech Intern, Breakthrough Life Sciences', what: 'Helped identify duplicate invoices.' }],
-  JavaScript: [{ where: 'Software Development Contributor, ACM SIGAPP', what: 'Built the bug-report form for BoilerCrib.' }, planet],
+  JavaScript: [{ where: sigapp, what: 'Built the bug-report form for BoilerCrib.' }, planet],
   React: [stemE],
   Firebase: [stemE],
   Java: [csClub],
   HTML: [planet],
   CSS: [planet],
-  GitHub: [{ where: 'Digital Product Developer Intern, STEM.E', what: 'Shipped code through pull requests.' }],
+  GitHub: [{ where: stemE.where, what: 'Shipped code through pull requests.' }],
+  Jupyter: [{ where: 'CS 17600, Purdue', what: 'Coursework.' }, { where: 'The Data Mine Seminar, Purdue', what: 'Coursework.' }],
+  Git: [{ where: stemE.where, what: 'Version control.' }, { where: sigapp, what: 'Version control.' }],
+  'VS Code': [{ where: planet.where, what: 'Wrote the Earth Day site in it.' }],
+  Figma: [{ where: stemE.where, what: 'Used during the internship.' }],
+  LaTeX: [{ where: videoGames.where, what: 'Used for the CS 17600 project.' }],
 };
 
 // 04 Outside class: three slides. Each pairs a running photo with one other thing done outside class.

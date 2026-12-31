@@ -73,6 +73,7 @@ Apr 2025 – Mar 2026 · Remote
 - Languages: Python, Java, JavaScript, HTML, CSS
 - Frameworks & technologies: React, Firebase, pandas
 - Tools: Git, GitHub, VS Code, Jupyter, LaTeX, Celonis, Figma
+- Where used (told by Prabhav, Dec 30 2026): Jupyter in CS 17600 and The Data Mine; Git in the STEM.E internship and ACM SIGAPP; VS Code for the Planet Protector site; Figma in the STEM.E internship; LaTeX for the CS 17600 project.
 
 ## Leadership & outside class
 - Computer Science Club Officer, North Hunterdon High School (2022–2026): organized meetings and taught Python and Java to peers.
