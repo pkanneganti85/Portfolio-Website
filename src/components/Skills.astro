@@ -26,19 +26,19 @@ import { skills } from '../data/content';
   /* graphite and silver: the ash loop's own colours, a shade up from the black around it */
   .skills {
     --graphite: #1c1d1f; --silver: #c9cbce;
-    --label: var(--silver); --label-num: #fff;
+    --label: #fff; --label-num: #fff; /* white, so small text holds 4.5:1 over the brightest ash */
     overflow: hidden; isolation: isolate; z-index: 0; background: var(--graphite); color: var(--silver);
     padding: calc(8vw + clamp(56px, 6vw, 88px)) 0 clamp(72px, 7vw, 104px); /* 8vw: the bend of the track above */
   }
   .skills :global(:focus-visible) { outline-color: #fff; }
   .s-bg { position: absolute; inset: 0; z-index: -1; }
-  .s-video { position: absolute; top: -18%; width: 100%; height: 136%; object-fit: cover; opacity: 0.3; }
-  .s-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(28, 29, 31, 0.3) 40%, var(--graphite)); }
+  .s-video { position: absolute; top: -18%; width: 100%; height: 136%; object-fit: cover; opacity: 0.42; }
+  .s-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(28, 29, 31, 0.1) 60%, var(--graphite)); }
   .s-in { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); gap: 2.5rem 4rem; align-items: end; }
   .skills h2 { margin-top: 1.5rem; color: #eceded; font-size: clamp(3rem, 5.8vw, 5.2rem); font-weight: 400; line-height: 0.95; letter-spacing: -0.02em; }
   .s-row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.35rem 1.5rem; align-items: baseline; padding: 1.1rem 0; border-top: 1px solid rgba(201, 203, 206, 0.26); }
   .s-row:last-child { border-bottom: 1px solid rgba(201, 203, 206, 0.26); }
-  .s-row dt { font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+  .s-row dt { font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--label); }
   .s-row dd { margin: 0; overflow: hidden; }
   /* each slash belongs to the word after it; at the start of a line it falls outside the box, so no line begins or ends with one */
   .s-row ul { display: flex; flex-wrap: wrap; margin-left: -1.4em; font-family: var(--font-serif); font-size: 1.75rem; line-height: 1.25; }
