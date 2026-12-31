@@ -10,6 +10,8 @@ const first = years[0], last = years[years.length - 1];
 ---
 <section class="section experience" id="experience" aria-labelledby="exp-title">
   <svg class="edge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d={dryEdge(77)} /></svg>
+  {/* evening light from a window: one soft patch that sinks, stretches and dims as the roles go by */}
+  <div class="dusk" aria-hidden="true"><div class="dusk-view"><div class="window">{[0, 1, 2, 3, 4, 5].map(() => <i />)}</div></div></div>
   <svg class="handoff" data-handoff="rail" aria-hidden="true"><path stroke="#c6a15b" stroke-width="1.75" /></svg>
   <div class="wrap">
     <div class="exp-grid">
@@ -58,7 +60,20 @@ const first = years[0], last = years[years.length - 1];
 </section>
 
 <style>
-  .experience { background: var(--bg); }
+  .experience { --l: 0.35; background: var(--bg); isolation: isolate; }
+  /* --l runs from 0 (first role) to 1 (last role); see scripts/interactions.ts */
+  .dusk { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 22rem, #000 calc(100% - 24rem), transparent); mask-image: linear-gradient(transparent, #000 22rem, #000 calc(100% - 24rem), transparent); }
+  .dusk-view { position: sticky; top: 0; height: 100svh; }
+  .window {
+    position: absolute; right: 5vw; top: 12svh; width: min(34vw, 32rem); height: 62svh; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.1rem;
+    filter: blur(13px); opacity: calc(0.2 - 0.09 * var(--l)); will-change: transform; transform-origin: 70% 0;
+    transform: translate3d(calc(var(--l) * -13vw), calc(var(--l) * 20svh), 0) skew(calc(-13deg - 17deg * var(--l)), -9deg) scaleY(calc(0.9 + 0.28 * var(--l)));
+  }
+  .window i { background: linear-gradient(200deg, #ffe2b4, #d99a55); }
+  /* the role being read keeps its full brightness; the others step back a little but stay readable */
+  .when, .role, .org, .bullets, .job-link { transition: opacity 600ms var(--ease-out); }
+  .timeline.has-now .job:not(.is-now, :hover, :focus-within) :is(.when, .role, .bullets, .job-link) { opacity: 0.72; }
+  .timeline.has-now .job:not(.is-now, :hover, :focus-within) .org { opacity: 0.86; } /* its grey text has less to give */
   .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: max(100%, 1000px); max-width: none; height: 56px; fill: var(--bg); pointer-events: none; }
   .exp-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'head years' 'jobs years'; gap: 4rem 6rem; }
   .exp-head { grid-area: head; display: grid; gap: 1.5rem; }
@@ -113,6 +128,7 @@ const first = years[0], last = years[years.length - 1];
 
   /* tablets and phones: the years ride along as a slim strip above the list */
   @media (max-width: 1100px) {
+    .window { right: -6vw; width: 62vw; height: 54svh; opacity: calc(0.15 - 0.06 * var(--l)); }
     .exp-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'years' 'jobs'; gap: 1.5rem; }
     .years { display: contents; }
     .years-in { grid-area: years; top: 0; z-index: 2; justify-content: flex-end; padding-block: 0.5rem; background: var(--bg); font-size: clamp(2.6rem, 9vw, 3.6rem); }

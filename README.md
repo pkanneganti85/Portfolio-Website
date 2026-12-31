@@ -23,7 +23,7 @@ npm run preview    # serves dist/
 - `src/scripts/interactions.ts`: scroll reveals, smooth scroll and the Experience timeline
 - `src/scripts/parallax.ts`: site-wide parallax (GSAP ScrollTrigger) and the name that travels from the hero into About
 - `src/scripts/panels.ts`, `deck.ts`, `ginkgo.ts`: the About panels, the Outside class slides and their ginkgo branch (leaf pictures: `scripts/ginkgo-leaves.py`)
-- `src/scripts/handoffs.ts`: the drawn lines that join 01 to 02 and 03 to 04
+- `src/scripts/handoffs.ts`: the drawn lines that lead from 01 into 02 and from 03 into 04
 - `src/components/TierChart.astro`: the critic-score chart, from `src/data/critic-tiers.json` (regenerate with `scripts/critic-tiers.py`)
 - `src/styles/global.css`: design tokens and shared styles
 - `src/assets/img/`: photos (Astro converts them to AVIF/WebP at build time)

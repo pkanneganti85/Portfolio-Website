@@ -37,6 +37,7 @@ if (!reduced && fine) {
 const timeline = document.querySelector<HTMLElement>('[data-timeline]');
 if (timeline) {
   const jobs = [...timeline.querySelectorAll<HTMLElement>('.job')];
+  const room = timeline.closest<HTMLElement>('.experience');
   // The big years: start on the full range, then tick to the role the line has just reached
   const box = document.querySelector<HTMLElement>('[data-years]');
   const slot = (k: string) => box?.querySelector<HTMLElement>(`[data-y="${k}"]`);
@@ -75,6 +76,9 @@ if (timeline) {
         j.classList.toggle('is-lit', lit);
         if (lit) at = j;
       }
+      jobs.forEach((j) => j.classList.toggle('is-now', j === at));
+      timeline.classList.toggle('has-now', Boolean(at));
+      room?.style.setProperty('--l', p.toFixed(3)); // the evening light follows the same line
       if (box) showYears(at);
     };
     timeline.style.setProperty('--p', '0');
