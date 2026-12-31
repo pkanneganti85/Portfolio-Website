@@ -5,10 +5,10 @@ import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import TierChart from './TierChart.astro';
 import site from '../assets/img/planet-protector.jpg';
-import certificate from '../assets/img/inspirit-certificate.jpg';
+import slide from '../assets/img/unbiased-llms-results.png';
 import { projects } from '../data/content';
 import { dryEdge, framePath, swash, wobPath } from '../lib/ink';
-const covers = { site, certificate } as const;
+const covers = { site, slide } as const;
 
 const edge = dryEdge(31);
 const stroke = swash(47, 1000, 170);
@@ -58,7 +58,8 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
                   {p.facts.map((f) => <li>{f}</li>)}
                 </ul>
               )}
-              <p class="chips" aria-label="Tools and topics">{p.tags.join(' · ')}</p>
+              <p class="mine"><b>My part</b>{p.mine}</p>
+              <p class="chips" aria-label="Tools and topics">{p.tags.map((t) => t.replaceAll(' ', '\u00a0')).join('\u00a0· ')}</p>
               {p.links.length > 0 && (
                 <div class="links">
                   {p.links.map((l) => (
@@ -92,7 +93,7 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
   .edge-top { bottom: calc(100% - 1px); }
   .edge-bot { top: calc(100% - 1px); rotate: 180deg; }
   /* faint print on the paper; drawn from an attribute so it is not read or contrast-checked as text */
-  .ghost { position: absolute; right: var(--gutter); top: 0.12em; z-index: -1; font-family: var(--font-serif); font-size: clamp(9rem, 30vw, 27rem); line-height: 0.8; text-transform: uppercase; letter-spacing: -0.02em; color: rgba(18, 18, 18, 0.06); pointer-events: none; }
+  .ghost { position: absolute; right: var(--gutter); top: 0.12em; z-index: -1; font-family: var(--font-serif); font-size: clamp(9rem, 30vw, 27rem); line-height: 0.8; text-transform: uppercase; letter-spacing: -0.02em; color: rgba(18, 18, 18, 0.035); pointer-events: none; }
   .ghost::before { content: attr(data-word); }
 
   /* the title is lettered in paper on one dry-brush stroke of ink */
@@ -124,7 +125,7 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
   .cover :global(picture) { position: absolute; inset: 3px; overflow: hidden; }
   .cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .cover-site :global(img) { object-position: 50% 0; }
-  .cover-certificate :global(img) { object-fit: contain; padding: 1.5rem; }
+  .cover-slide { aspect-ratio: 16 / 9; }
   .ink-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink-c); stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
   .ink-frame path { vector-effect: non-scaling-stroke; }
   .badge { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; padding: 0.5rem 1rem; background: var(--ink-c); color: var(--paper); font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
@@ -135,6 +136,8 @@ const underline = wobPath(12, [[1, 5], [100, 4], [199, 5.5]], 1.5, 10);
   .meta { display: flex; flex-wrap: wrap; gap: 0 0.5rem; font-family: var(--font-label); font-size: var(--step-label); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--pmuted); }
   .title { color: var(--ink-c); font-weight: 500; font-size: var(--step-title); line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
   .summary { max-width: 52ch; }
+  .mine { max-width: 52ch; color: var(--ink-c); }
+  .mine b { display: block; font-size: var(--step-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pmuted); }
   .facts { display: grid; gap: 0.5rem; max-width: 52ch; }
   .facts li { position: relative; padding-left: 1.5rem; }
   .facts li::before { content: ''; position: absolute; left: 0; top: 0.78em; width: 0.7rem; height: 1.5px; background: var(--pgold); }

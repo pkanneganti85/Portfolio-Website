@@ -47,10 +47,12 @@ Apr 2025 – Mar 2026 · Remote
 - Findings: games with critic scores of 80+ have a much higher sales ceiling (median sales in the 90–100 tier are several times those below 80); North America (40.4%) and Europe (40.9%) account for over 81% of global sales.
 - My part (from the Dec 2026 resume): designed the project's research questions and hypotheses; built the final presentation and revised the final report.
 - Report PDF: public/files/cs17600-video-game-sales-report.pdf (copy with the three teammates' email addresses removed; their names stay as co-authors)
+- Notebook: projects/cs176-video-game-sales/Video_Game_Sales_Analysis.ipynb (the team's Jupyter notebook, sent by Prabhav, Dec 30 2026)
 - Chart: "Sales Distribution by Critic Score Tier" (Fig. 2), redrawn live from src/data/critic-tiers.json. Recomputed with scripts/critic-tiers.py from Video Game Sales 2024, complete rows only (282 games), same tier cuts as the report. Median sales: 1.63M for games scoring above 80, 0.54M for the rest; top seller 19.39M (Grand Theft Auto V, PS4).
 
 ### Planet Protector: 1st Place Themed Award, HackMCST X Hackathon (Morris County, NJ, April 2025)
 - Built an Earth Day site with a live carbon-emissions API and a Scratch mini-game; 1st in the themed track (40 teams).
+- Prabhav built the whole site by himself.
 - Live: https://pkanneganti85.github.io/Hackathon-Apr-2025/HomePage.HTML
 - Code: https://github.com/pkanneganti85/Hackathon-Apr-2025
 - Image: screenshot of the live home page, taken Dec 30 2026 (src/assets/img/planet-protector.jpg); the award photo (hackmcstx-award.jpg) is no longer shown
@@ -58,7 +60,8 @@ Apr 2025 – Mar 2026 · Remote
 ### Inspirit AI Scholars (Remote, Jun – Jul 2024)
 - Tested ChatGPT outputs for gender bias and studied neural network training in a mentored project.
 - Project name: "Unbiased LLMs: Safe ChatGPT". Certificate of completion, AI Scholars Program, issued July 7, 2024.
-- Image: certificate (src/assets/img/inspirit-certificate.jpg)
+- Team project (from the deck): an app that uses GPT-3 to answer sensitive questions, then GPT-4 to evaluate the answers for bias; the team built a simple web app showing this. Prabhav and group members all contributed to the coding (Python, in a notebook) and made the slides (told by Prabhav, Dec 30 2026).
+- Image: deck slide 18, “Results” (src/assets/img/unbiased-llms-results.png); the certificate (inspirit-certificate.jpg) is no longer shown
 - Slides: https://docs.google.com/presentation/d/1JwUtzJ9NfvPROUmWET3JoiIPQxgBTGCzblMhdNNz4Do/edit?usp=sharing
 
 ## Education
@@ -95,4 +98,4 @@ Apr 2025 – Mar 2026 · Remote
 - The PDF's GitHub link was corrected to github.com/pkanneganti85 (text and link), matching the site.
 
 ## Footer quote
-- “Shoot for the stars, so if you fall, you land on a cloud” — Kanye West (chosen by Prabhav, Dec 2026; shown over the gold laser loop at the bottom of the page)
+- “Always felt like my vision been bigger than the bigger picture.” — Drake (chosen by Prabhav, Dec 30 2026, replacing the Kanye West quote; shown over the gold laser loop at the bottom of the page)

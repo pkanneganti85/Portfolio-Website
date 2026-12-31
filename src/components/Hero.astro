@@ -4,6 +4,7 @@ import me from '../assets/img/me.jpg'; // to swap the portrait, replace this one
 import Icon from './Icon.astro';
 import { framePath, wobPath } from '../lib/ink';
 import { data, logY } from '../lib/tiers';
+import { links } from '../data/content';
 // the Projects chart in miniature: just the boxes, on the same log scale
 const my = logY(112, 14, 0.2, 7);
 const mini = data.tiers.map((t, i) => {
@@ -48,13 +49,15 @@ const mini = data.tiers.map((t, i) => {
 
     <p class="cap-m" aria-hidden="true" data-layer="0.2"><span class="cap-m-dot"></span>A day in college, in ink <span>0:31</span></p>
     <a class="cap-m cap-m2" href="#projects" data-layer="0.2"><span class="cap-m-dot"></span>Critic scores vs. sales — see work</a>
-    <p class="ident" data-layer="0.28">
-      Artificial Intelligence at Purdue.<br />
-      The data side of machine learning:<br />
-      datasets, evaluation, backend.
-    </p>
-
-    <a href="#about" class="cue" aria-label="Scroll to About" data-layer="0.28"><Icon name="arrow-down" /></a>
+    <div class="ident" data-layer="0.28">
+      <p>Artificial Intelligence at Purdue, class of 2029.</p>
+      <p>The data side of machine learning: datasets, evaluation, backend.</p>
+      <p class="open">Open to Summer 2027 internships.</p>
+      <div class="acts">
+        <a class="btn btn-primary" href={links.resume} target="_blank" rel="noopener"><Icon name="doc" />Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+        <a href="#about" class="cue" aria-label="Scroll to About"><Icon name="arrow-down" /></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -130,11 +133,14 @@ const mini = data.tiers.map((t, i) => {
   @keyframes draw { from { stroke-dashoffset: 1; } }
 
   .ident {
-    position: absolute; left: 1.8%; top: 72%; z-index: 2; max-width: 26%;
-    font-family: var(--font-label); font-size: 1.0625rem; line-height: 1.5; font-weight: 500; color: var(--text);
+    position: absolute; left: 1.8%; bottom: 0; z-index: 2; width: 30%; display: grid; gap: 0.25rem;
+    font-family: var(--font-label); font-size: 1.0625rem; line-height: 1.4; font-weight: 500; color: var(--text);
   }
+  .ident p { text-wrap: balance; }
+  .open { color: var(--gold); }
+  .acts { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
   .cue {
-    position: absolute; left: 1.8%; bottom: 0; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center;
+    width: 48px; height: 48px; display: grid; place-items: center;
     border: 1px solid var(--line-strong); border-radius: 50%; color: var(--muted); transition: color var(--dur-2), border-color var(--dur-2);
   }
   .cue:hover { color: var(--gold); border-color: var(--gold); }
@@ -155,7 +161,6 @@ const mini = data.tiers.map((t, i) => {
   :global(.js-motion) .tile-play { animation-delay: 620ms; }
   :global(.js-motion) .tile-art { animation-delay: 720ms; }
   :global(.js-motion) .ident { animation: fade 1s var(--ease-out) 880ms backwards; }
-  :global(.js-motion) .cue { animation: fade 1s var(--ease-out) 1000ms backwards; }
   @keyframes hairline {
     0% { opacity: 1; transform: scaleX(0); }
     55% { opacity: 1; transform: scaleX(1); }
@@ -168,12 +173,19 @@ const mini = data.tiers.map((t, i) => {
   @keyframes fade { from { opacity: 0; transform: translateY(10px); } }
 
   /* laptops and tablets: the caption would reach the photo, so it stacks into two deliberate lines */
-  @media (max-width: 1280px) and (min-width: 761px) {
-    .tile-cap { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
-    .tile-play { top: 38%; }
+  @media (min-width: 761px) {
+    @container (max-width: 1130px) {
+      .tile-cap { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .tile-play { top: 28%; }
+    }
+    @container (max-width: 900px) {
+      .tile-play { top: 25%; }
+      .ident { width: 29%; bottom: -5%; }
+      .ident p { font-size: 0.8125rem; }
+    }
   }
   @media (max-width: 1100px) and (min-width: 761px) {
-    .ident { max-width: none; white-space: nowrap; font-size: 0.875rem; }
+    .ident { width: 29%; font-size: 0.875rem; }
     .art-cap { white-space: normal; }
     .ring { width: 36px; height: 36px; }
   }
@@ -206,7 +218,7 @@ const mini = data.tiers.map((t, i) => {
     .cap-m > span:last-child:not(.cap-m-dot) { color: var(--gold); }
     .cap-m2 { grid-area: c2; margin-top: 0; min-height: 44px; }
     .cap-m-dot { width: 1.6rem; height: 1px; background: var(--gold); }
-    .ident { position: relative; inset: auto; grid-area: id; max-width: none; margin-top: 0.9rem; }
+    .ident { position: relative; inset: auto; grid-area: id; width: auto; margin-top: 0.9rem; }
     .cue { display: none; }
   }
 
