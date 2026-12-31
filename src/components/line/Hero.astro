@@ -1,0 +1,47 @@
+---
+import { Picture } from 'astro:assets';
+import me from '../../assets/img/me.jpg';
+import { links } from '../../data/content';
+---
+<section class="hero on-black" id="top" data-hero data-ground="black" aria-labelledby="name">
+  <svg class="ln" data-seg="hero" aria-hidden="true"><path /><circle r="5" /></svg>
+  <div class="wrap names">
+    <h1 id="name" class="d"><span class="sr-only">Prabhav Kanneganti</span><span class="w w1" aria-hidden="true"><span>PRABHAV</span></span><span class="w w2" aria-hidden="true"><span>KANNEGANTI</span></span></h1>
+  </div>
+  <div class="turn" data-turn></div>
+  <div class="wrap g facts">
+    <p class="a in">Artificial Intelligence at Purdue, class of 2029. The data side of machine learning: datasets, evaluation, backend.</p>
+    <figure class="bb"><Picture src={me} formats={['avif', 'webp']} widths={[320, 642]} sizes="(max-width: 999px) 60vw, 300px" alt="Prabhav Kanneganti in a dark suit and tie" loading="eager" fetchpriority="high" /></figure>
+    <div class="c in">
+      <p>Open to Summer 2027 internships.</p>
+      <p class="lks"><a class="lk" href={links.resume} target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a><a class="lk" href={`mailto:${links.email}`}>Email</a></p>
+    </div>
+  </div>
+</section>
+<style>
+  .hero { position: relative; display: flex; flex-direction: column; height: 100svh; min-height: max(620px, min(62vw, 56rem)); padding-top: 5.25rem; overflow: clip; }
+  .names { container-type: inline-size; }
+  h1 { display: grid; }
+  /* both lines are set to exactly the width of the page grid */
+  .w { display: block; overflow: hidden; padding-top: 0.06em; margin-inline: -0.02em; }
+  .w > span { display: block; }
+  .w1 { font-size: 22.2cqw; } .w2 { font-size: 15.45cqw; margin-top: 0.08em; }
+  .turn { height: clamp(2.5rem, 7svh, 4.5rem); flex: none; }
+  .facts { flex: 1; min-height: 0; padding-top: 2.5rem; }
+  figure { margin: 0; align-self: stretch; min-height: 0; position: relative; }
+  figure :global(img) { position: absolute; left: 0; bottom: 0; height: 100%; width: auto; aspect-ratio: 4 / 5; max-width: 100%; object-fit: cover; object-position: 50% 0; }
+  .c .lks { margin-top: 0.5rem; }
+  :global(.js-motion) .w > span { animation: up 1.1s var(--ease-out) both; }
+  :global(.js-motion) .w2 > span { animation-delay: 90ms; }
+  :global(.js-motion) figure { animation: open 1.1s var(--ease-out) 450ms both; }
+  :global(.js-motion) .in { animation: fade 800ms var(--ease-out) 700ms both; }
+  @keyframes up { from { transform: translateY(104%); } }
+  @keyframes open { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+  @keyframes fade { from { opacity: 0; } }
+  @media (max-width: 999px) {
+    .hero { padding-top: 5rem; }
+    .turn { height: 2.25rem; }
+    .facts { grid-template-rows: auto auto minmax(0, 1fr); row-gap: 1rem; padding-top: 1.75rem; }
+    figure { order: 3; }
+  }
+</style>

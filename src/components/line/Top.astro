@@ -1,0 +1,22 @@
+---
+import { links, site } from '../../data/content';
+---
+<header class="top on-black" data-top>
+  <div class="wrap g">
+    <a class="a name" href="#top" data-name>{site.name}</a>
+    <nav class="bb lks" aria-label="Main"><a class="lk" href="#work">Work</a><a class="lk" href="#about">About</a><a class="lk" href="#contact">Contact</a></nav>
+    <p class="c"><a class="lk" href={links.resume} target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in a new tab)</span></a></p>
+  </div>
+</header>
+<style>
+  .top { position: fixed; inset: 0 0 auto; z-index: var(--z-nav); padding-block: 0.75rem; transition: translate 350ms var(--ease-out); }
+  .top.on-ivory { background: var(--ivory); color: var(--dark); }
+  .top.is-away:not(:focus-within) { translate: 0 -101%; }
+  .name { padding-block: 0.3rem; font-weight: 500; }
+  .name, .c { transition: opacity 250ms, visibility 250ms; }
+  .top.is-first :is(.name, .c) { opacity: 0; visibility: hidden; }
+  @media (max-width: 999px) {
+    .top .wrap { display: flex; justify-content: space-between; gap: 1rem; }
+    .name { display: none; } .lks { gap: 0 1.1rem; }
+  }
+</style>

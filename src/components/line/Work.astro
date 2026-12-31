@@ -1,0 +1,77 @@
+---
+// Roles and projects in one list. One bar snaps from row to row as you scroll; the row inside it opens (scripts/line.ts).
+import { Picture } from 'astro:assets';
+import { experience, projects } from '../../data/content';
+import planet from '../../assets/img/planet-protector.jpg';
+import slide from '../../assets/img/unbiased-llms-results.png';
+const shots = { site: planet, slide } as const;
+const n = experience.length + projects.length;
+---
+<section class="work on-ivory" id="work" data-work data-ground="ivory" aria-labelledby="work-title" style={`--n:${n}`}>
+  <div class="stage" data-stage>
+    <svg class="ln" data-seg="work" aria-hidden="true"><path /><circle r="5" /></svg>
+    <header class="wrap g">
+      <h2 class="h a" id="work-title">Work</h2>
+      <p class="s bb sub">Four roles, three projects</p>
+    </header>
+    <div class="list" data-list>
+      <span class="bar" aria-hidden="true"></span>
+      <ol role="list">
+        {experience.map((j) => (
+          <li class="it" data-it>
+            <div class="wrap g row"><p class="s a">{j.start} – {j.end}</p><h3 class="t bb">{j.role}</h3><p class="s c">{j.org}</p></div>
+            <div class="more"><div class="wrap g in">
+              <p class="a">{j.location}</p>
+              <div class="bb">{j.bullets.map((b) => <p>{b}</p>)}{j.link && <p><a class="lk" href={j.link.href} target="_blank" rel="noopener">{j.link.label} on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>}</div>
+            </div></div>
+          </li>
+        ))}
+        {projects.map((p) => (
+          <li class="it" data-it>
+            <div class="wrap g row"><p class="s a">{p.date}</p><h3 class="t bb">{p.title}</h3><p class="s c">{p.context}</p></div>
+            <div class="more"><div class="wrap g in">
+              <p class="a">{p.badge}</p>
+              <div class="bb">
+                <p>{p.summary}</p><p>My part: {p.mine.charAt(0).toLowerCase() + p.mine.slice(1)}</p>
+                <p class="lks">{p.image === 'chart' && <a class="lk" href="#chart">See the chart</a>}{p.links.map((l) => <a class="lk" href={l.href} target="_blank" rel="noopener">{l.label}<span class="sr-only">, {p.title} (opens in a new tab)</span></a>)}</p>
+              </div>
+              {p.image !== 'chart' && <figure class="c"><Picture src={shots[p.image]} formats={['avif', 'webp']} widths={[320, 640]} sizes="(max-width: 999px) 100vw, 292px" alt={p.imageAlt!} loading="lazy" decoding="async" /></figure>}
+            </div></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+<style>
+  .work { position: relative; --row: clamp(42px, 6.2svh, 62px); padding-block: 6rem; }
+  .stage { position: relative; }
+  .sub { align-self: end; padding-bottom: 0.6rem; }
+  .list { position: relative; margin-top: clamp(1.5rem, 5svh, 3rem); }
+  .bar { position: absolute; inset: 0 0 auto; height: var(--bar-h, 0); translate: 0 var(--bar-y, 0px); background: var(--apricot); }
+  ol { position: relative; }
+  .row { align-items: center; min-height: var(--row); }
+  .in { padding: 0.4rem 0 1.75rem; }
+  .in .bb { display: grid; gap: 0.5rem; }
+  figure { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; }
+  /* the two screenshots take on the colour of the bar, so nothing on the page clashes */
+  figure :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; }
+
+  @media (min-width: 1000px) and (min-height: 700px) {
+    :global(.js-motion) .work { height: calc(100svh + var(--n) * 34svh); padding-block: 0; }
+    :global(.js-motion) .stage { position: sticky; top: 0; height: 100svh; padding-top: clamp(4.5rem, 9.5svh, 6rem); overflow: clip; }
+    :global(.js-motion) .it { color: var(--quiet); cursor: pointer; }
+    :global(.js-motion) .it.is-now { color: var(--dark); cursor: auto; }
+    :global(.js-motion) .more { height: 0; overflow: hidden; opacity: 0; }
+    .row .t { white-space: nowrap; }
+    :global(.js-motion) .in { padding: 0.4rem 0 0; }
+    :global(.js-motion) .is-now .more { height: var(--open); opacity: 1; transition: opacity 260ms linear; }
+    :global(.js-motion) .in figure { aspect-ratio: auto; height: 156px; }
+  }
+  @media (min-width: 1000px) and (min-height: 700px) and (max-height: 820px) { :global(.js-motion) .stage { padding-top: 3.75rem; } :global(.js-motion) .list { margin-top: 1.5rem; } }
+  @media (max-width: 999px) {
+    .row { row-gap: 0.35rem; padding-top: 1.5rem; } .row .t { order: -1; }
+    .in { padding-top: 0.6rem; row-gap: 0.75rem; }
+    .in p:empty { display: none; }
+  }
+</style>
